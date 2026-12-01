@@ -1,0 +1,418 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>第 2 章 程序怎么运行：从 CPU 到 Python 解释器｜开发学习</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f5f4ef;color:#202b29;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:19px;line-height:1.92}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a16b12;outline-offset:4px}.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:8px}.top{max-width:1240px;margin:auto;padding:24px 28px;border-bottom:1px solid #d7d9d1;display:flex;justify-content:space-between;gap:24px;align-items:center}.brand{font-weight:700;text-decoration:none;font-size:21px}.topnav{font-size:16px;display:flex;gap:22px;flex-wrap:wrap}.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:38px;padding:36px 28px 64px}.rail{font-size:16px;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:14px}.rail h2{font-size:17px;margin:0 0 15px}.rail ol{list-style:none;margin:0;padding:0}.rail li{margin:0 0 8px}.rail a{display:block;line-height:1.65;text-decoration:none;padding:8px 10px;border-left:3px solid transparent}.rail a[aria-current=page]{background:#fff;border-color:var(--accent);font-weight:700}.rail .num{display:block;font-size:12px;letter-spacing:1px;color:#66746c}.paper{min-width:0;background:#fff;padding:36px 44px 44px;border:1px solid #e0e1da;border-radius:8px}h1{font-size:35px;line-height:1.5;letter-spacing:-.5px;margin:10px 0 28px;overflow-wrap:anywhere}h2{font-size:26px;line-height:1.55;margin:46px 0 18px;padding-top:9px;border-top:1px solid #e3e5dd}h3{font-size:22px;line-height:1.65;margin:28px 0 12px}p{margin:0 0 21px}li{margin-bottom:8px}.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--accent);margin:0 0 10px}.lede{font-size:22px;color:#44594f}.meta{font-size:15px;color:#59675f}.toc{background:#f4f6f1;border:1px solid #dfe4da;padding:13px 18px;margin:24px 0 32px;border-radius:6px}.toc summary{cursor:pointer;font-size:17px;font-weight:600}.toc ol{font-size:16px;padding-left:24px;line-height:1.8}.equation{background:#f1f5f1;border-left:4px solid var(--accent);padding:20px 22px;margin:24px 0;font-family:"Cambria Math","Microsoft YaHei",serif;font-size:20px;overflow-wrap:anywhere;line-height:2}pre{background:#f1f3ef;border:1px solid #d7ded4;padding:18px;overflow-x:auto;font-size:15px;line-height:1.8}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.88em;overflow-wrap:anywhere}blockquote{border-left:4px solid #b6c1ae;margin:24px 0;padding:10px 22px;color:#4d5d52}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.75}th,td{border:1px solid #d8ddd4;text-align:left;vertical-align:top;padding:12px 13px;overflow-wrap:anywhere}th{background:#edf2ec;font-weight:700}tbody tr:nth-child(even){background:#fafbf8}.pager{display:flex;justify-content:space-between;gap:22px;padding-top:26px;margin-top:44px;border-top:1px solid #dce0d7;font-size:16px}.pager a{max-width:48%}.end{max-width:1240px;padding:0 28px 36px;margin:auto;color:#637067;font-size:14px}.cards{list-style:none;padding:0;display:grid;gap:15px}.cards li{margin:0;padding:19px 21px;border:1px solid #dce1d7;border-radius:6px}.cards a{font-size:21px;font-weight:600;text-decoration:none}.cards small{display:block;color:#647066;font-size:14px}.notice{background:#f6f2e7;border-left:4px solid #a67a2e;padding:18px 22px;font-size:17px;margin:24px 0}details>summary{cursor:pointer}.source-hash{font-size:12px;word-break:break-all}@media(max-width:1000px){.layout{grid-template-columns:210px minmax(0,1fr);gap:24px;padding:25px 20px}.paper{padding:28px}.rail{font-size:15px}h1{font-size:31px}}@media(max-width:760px){body{font-size:18px;line-height:1.9}.top{padding:20px;display:block}.topnav{margin-top:13px;gap:20px}.layout{display:block;padding:20px 12px}.rail{display:none}.paper{padding:23px 19px;border-radius:5px}h1{font-size:28px}h2{font-size:24px}h3{font-size:21px}.lede{font-size:20px}.equation{font-size:18px;padding:16px}.table-scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{border:1px solid #d8ddd4;margin-bottom:15px}td{border:0;border-bottom:1px solid #e3e8df;padding:10px 13px}td:last-child{border-bottom:0}td::before{content:attr(data-label);display:block;font-weight:700;color:#526557;font-size:14px}.pager{font-size:15px}.cards a{font-size:19px}}@media print{body{background:white;color:black;font-size:11pt;line-height:1.6}.top,.rail,.toc,.pager,.skip,.end{display:none}.layout{display:block;padding:0}.paper{padding:0;border:0}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}h3{font-size:13pt;break-after:avoid}.table-scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}.equation{break-inside:avoid}a{color:black}}.fig{margin:28px 0;padding:0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid #e0e3dc;border-radius:6px;background:#fff}.fig-narrow img{max-width:560px;width:100%}.fig figcaption,.figcap{font-size:15px;line-height:1.75;color:#4f5f56;text-align:left;margin-top:10px;padding:0 4px}.figcap{margin:-8px 0 24px}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 18px}.kanban .col{background:#f4f6f1;border:1px solid #dce1d7;border-radius:6px;padding:10px;min-height:150px}.kanban h4{margin:0 0 8px;font-size:15px;color:#33443b}.kanban p{margin:0 0 8px;background:#fff;border:1px solid #d8ddd4;border-radius:4px;padding:6px 8px;font-size:14px;line-height:1.5}.kanban .hot{background:#fbf1dc;border-color:#e2c98f}.kanban .done{background:#e5f2ea}
+details:not(.toc){border:1px solid #dfe4da;border-radius:6px;padding:10px 16px;margin:12px 0;background:#fafbf8}details:not(.toc)>summary{font-weight:600}details[open]:not(.toc)>summary{margin-bottom:10px}
+pre code{font-size:14px}
+@media(max-width:760px){.kanban{grid-template-columns:1fr 1fr}}
+
+.offline-note{font-size:.85em;opacity:.8;margin-inline:1rem}
+.offline-guide{font-size:.92em;color:var(--muted,#545e6a)}
+@media(max-width:760px){.rail{display:block;position:static;max-height:none;padding:10px 8px}.rail ol{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rail li{margin-bottom:0}.offline-note{margin-inline:0}}
+
+</style></head><body style="--accent:#1f5a8a"><a class="skip" href="#content">跳到正文</a><header class="top"><a class="brand" href="#book-chapters">开发学习 · 第二阶段：用 Python 做大模型应用与 Agent</a><span class="offline-note">离线 HTML · 六章放在同一文件夹可切换章节</span></header><div class="layout"><aside id="book-chapters" class="rail" aria-label="全书章节"><h2>阅读顺序</h2><ol><li><a href="%E7%AC%AC01%E7%AB%A0_%E6%95%B0%E6%8D%AE%E6%98%AF%E4%BB%80%E4%B9%88.html"><span class="num">第 1 章</span>数据是什么</a></li><li><a href="%E7%AC%AC02%E7%AB%A0_%E7%A8%8B%E5%BA%8F%E6%80%8E%E4%B9%88%E8%BF%90%E8%A1%8C.html" aria-current="page"><span class="num">第 2 章</span>程序怎么运行</a></li><li><a href="%E7%AC%AC03%E7%AB%A0_Python%E8%AF%AD%E8%A8%80.html"><span class="num">第 3 章</span>Python 语言</a></li><li><a href="%E7%AC%AC04%E7%AB%A0_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E5%A4%8D%E6%9D%82%E5%BA%A6.html"><span class="num">第 4 章</span>数据结构与复杂度</a></li><li><a href="%E7%AC%AC05%E7%AB%A0_%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.html"><span class="num">第 5 章</span>操作系统</a></li><li><a href="%E7%AC%AC06%E7%AB%A0_%E7%BD%91%E7%BB%9C%E4%B8%8EHTTP.html"><span class="num">第 6 章</span>网络与 HTTP</a></li></ol></aside><main class="paper" id="content"><p class="eyebrow">第一部分 · 从数据到第一次模型调用</p><h1>第 2 章 程序怎么运行：从 CPU 到 Python 解释器</h1><details class="toc"><summary>本章目录 · 15 节</summary><ol><li><a href="#section-1">2.1 硬件模型：CPU 和内存</a></li><li><a href="#section-2">2.2 存储层次：时间花在等数据上</a></li><li><a href="#section-3">2.3 从源代码到执行：编译和解释</a></li><li><a href="#section-4">2.4 对象的内存布局</a></li><li><a href="#section-5">2.5 名字、引用和对象的生命周期</a></li><li><a href="#section-6">2.6 调用栈</a></li><li><a href="#section-7">2.7 代价的累积：一个不够小心的循环</a></li><li><a href="#section-8">2.8 示例系统：消息历史、耗时和主循环</a></li><li><a href="#section-9">2.9 判断方法</a></li><li><a href="#section-10">2.10 算例：给采样缓存做内存预算</a></li><li><a href="#section-11">2.11 前沿研究：时间和内存问题的最新进展</a></li><li><a href="#section-12">2.12 知识串联</a></li><li><a href="#section-13">2.13 权威书籍</a></li><li><a href="#section-14">章末自查（可选）</a></li><li><a href="#section-15">参考来源</a></li></ol></details>
+<p class="offline-guide">配图与页面内演示随本文件打开。需要配套脚本的练习可结合正文示例自行复现。</p>
+<p>上一章讲了数据如何表示。这一章讲这些数据如何被处理：一行 Python 代码究竟做了什么，变量到底是什么，内存花在了哪里，为什么同一段代码有时快、有时慢。</p>
+<p>开发 Agent 时，下面的问题都要靠这些知识来解释：</p>
+<ul><li>一次模型调用要 3 秒，有人建议把 Python 换成 Go 来提速，这有用吗？</li><li>第 1 章算出 100 万条向量约需 6 GB，用 Python 列表存放时为什么可能接近 50 GB？</li><li>两个子 Agent 共用一份消息历史，一个的内容出现在另一个的上下文里，这是怎么发生的？</li><li>Agent 跑了很多步之后抛出 <code>RecursionError</code>，模型并没有出错，问题在哪？</li><li>一长串报错信息（traceback），应该从哪一行读起？</li></ul>
+<p>本章会依次建立三个模型：硬件怎样执行指令；Python 怎样在硬件之上运行；对象、引用和调用栈怎样组织程序的状态。最后把它们合起来，回答“时间和内存到底花在哪里”。章末还会讲相关的前沿研究、知识串联和权威书籍。</p>
+<p><strong>实验环境：</strong> Windows 上的 64 位 CPython 3.12.10。用时会随机器变化，字节码和对象大小也会随 Python 版本变化。</p>
+<h2 id="section-1">2.1 硬件模型：CPU 和内存</h2>
+<p>现代计算机的基本结构可以简化为两部分：</p>
+<p><strong>内存（memory）</strong>是一长串按字节编号的存储单元，每个编号叫一个<strong>地址（address）</strong>。程序运行时的数据都放在这里。它速度快，但断电后内容消失。</p>
+<p><strong>中央处理器（CPU）</strong>执行计算。它能直接操作的数据放在内部的<strong>寄存器（register）</strong>中。寄存器数量很少，每个通常 64 位，速度极快。</p>
+<p>这个结构有一个关键设计：<strong>指令也是数据。</strong> 程序的每条指令都编码成字节，和普通数据一样放在内存里。这种设计称为<strong>存储程序</strong>。它的好处是改变程序不用改硬件，后果是“安装软件”只是把一些字节写进存储器。上一章说字节的含义靠约定，这里也一样：同样的字节，CPU 执行时就是指令，程序读取时就是数据。</p>
+<p>CPU 不断重复一个循环：</p>
+<ol><li><strong>取指</strong>：根据一个专用寄存器（程序计数器）里的地址，从内存读取下一条指令。</li><li><strong>译码</strong>：判断这是什么操作、用到哪些寄存器。</li><li><strong>执行</strong>：完成运算，或者读写内存。</li><li>更新程序计数器，回到第 1 步。</li></ol>
+<p>每条指令做的事都非常小。假设要计算 <code>tokens * price</code>，CPU 执行的大致是下面这样的序列（简化的示意，不是某种真实处理器的指令）：</p>
+<pre><code class="language-text">LOAD  r1, [tokens 的地址]   ; 从内存读到寄存器 r1
+LOAD  r2, [price 的地址]    ; 从内存读到寄存器 r2
+MUL   r1, r2               ; r1 = r1 × r2
+STORE [结果的地址], r1      ; 写回内存</code></pre>
+<p>这种 CPU 能直接执行的二进制指令叫<strong>机器码（machine code）</strong>。不同架构的 CPU 指令不同。Windows 电脑常见的是 x86-64（日志中的 AMD64），手机和新款 Mac 是 ARM。这就是一个程序不能直接跨架构运行的原因。</p>
+<p>地址也有位数限制。日志显示这台机器的指针是 64 位，<strong>指针（pointer）</strong>就是存放地址的值。一个指针占 8 字节，后面分析内存时会用到这个数字。</p>
+<p><strong>时钟频率</strong>决定 CPU 的节奏。3 GHz 表示每秒 30 亿个周期，一个周期约 0.33 纳秒。纳秒（ns）是 10⁻⁹ 秒。现代 CPU 每周期常能完成多条简单指令，所以一条简单指令平均不到 1 纳秒；算上读写数据的等待，“一次简单运算约几纳秒”是偏保守的估算。</p>
+<h2 id="section-2">2.2 存储层次：时间花在等数据上</h2>
+<p>CPU 很快，内存相对很慢。如果每次运算都要等内存，CPU 大部分时间都会闲置。解决办法是在两者之间放几层容量小、速度快的<strong>缓存（cache）</strong>，把最近用过的数据和相邻的数据留在缓存里。</p>
+<p>缓存之所以有效，是因为程序普遍具有<strong>局部性</strong>：刚访问过的数据很可能再被访问（时间局部性），相邻的数据也很可能被访问（空间局部性）。CPU 每次会把一整块相邻数据（通常 64 字节，称为缓存行）读进缓存，所以顺序访问的后几次几乎不用等。</p>
+<p>下表是常用的典型量级。具体数值随硬件变化很大，这里只用于比较数量级（来源是业界常用的估算，我没有在这台机器上逐项测量）：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">操作</th><th scope="col">典型耗时</th><th scope="col">相当于 3 GHz CPU 的周期数</th></tr></thead><tbody><tr><td data-label="操作">一个 CPU 周期</td><td data-label="典型耗时">0.3 纳秒</td><td data-label="相当于 3 GHz CPU 的周期数">1</td></tr><tr><td data-label="操作">读一级缓存</td><td data-label="典型耗时">约 1 纳秒</td><td data-label="相当于 3 GHz CPU 的周期数">几个</td></tr><tr><td data-label="操作">读内存</td><td data-label="典型耗时">约 100 纳秒</td><td data-label="相当于 3 GHz CPU 的周期数">几百</td></tr><tr><td data-label="操作">读固态硬盘</td><td data-label="典型耗时">约 100 微秒</td><td data-label="相当于 3 GHz CPU 的周期数">几十万</td></tr><tr><td data-label="操作">同一地区的网络往返</td><td data-label="典型耗时">约 1 毫秒</td><td data-label="相当于 3 GHz CPU 的周期数">几百万</td></tr><tr><td data-label="操作">跨洋网络往返</td><td data-label="典型耗时">约 100 毫秒</td><td data-label="相当于 3 GHz CPU 的周期数">几亿</td></tr><tr><td data-label="操作">一次大模型调用</td><td data-label="典型耗时">约 1 到数十秒</td><td data-label="相当于 3 GHz CPU 的周期数">几十亿到上千亿</td></tr></tbody></table></div>
+<p>最后一行值得多看一眼。一次模型调用的耗时，比一次内存读取长七到八个数量级。这个差距决定了后面很多优化决策。</p>
+<p>下面的实验用真实程序观察缓存效应：在不同大小的数组上各读取 100 万次，取 5 次的中位数，比较四种访问方式。</p>
+<ul><li><strong>固定读同一位置：</strong> 每次都读第 0 个字节，作为基线。</li><li><strong>跨全数组顺序：</strong> 从头到尾均匀地读完整个数组。步长随数组大小变化，64 KB 时不到 1 字节，200 MB 时是 200 字节。</li><li><strong>步长 64 字节：</strong> 每次前进 64 字节，一共跨越 64 MB。数组较小时会回绕多遍，200 MB 的数组只读前 64 MB。</li><li><strong>全数组随机：</strong> 在整个数组上随机选位置。</li></ul>
+<p>运行结果：</p>
+<pre><code class="language-text">数组 64000 字节: 固定读同一位置 18.3 纳秒/次；跨全数组顺序 18.2 纳秒/次；步长 64 字节 17.6 纳秒/次；全数组随机 17.2 纳秒/次
+数组 1000000 字节: 固定读同一位置 17.4 纳秒/次；跨全数组顺序 17.6 纳秒/次；步长 64 字节 17.7 纳秒/次；全数组随机 17.8 纳秒/次
+数组 20000000 字节: 固定读同一位置 17.6 纳秒/次；跨全数组顺序 18.2 纳秒/次；步长 64 字节 17.6 纳秒/次；全数组随机 58.4 纳秒/次
+数组 200000000 字节: 固定读同一位置 17.9 纳秒/次；跨全数组顺序 20.3 纳秒/次；步长 64 字节 17.7 纳秒/次；全数组随机 66.2 纳秒/次</code></pre>
+<p>如何解释这组数字？约 18 纳秒是 Python 解释一次循环的开销（2.3 节解释），“固定读同一位置”就是这个基线。数组较小时，四种方式没有明显差别。访问范围扩大后，随机访问明显变慢，每次多出约 40 到 50 纳秒，这与缓存未命中的解释一致。</p>
+<p>有规律的访问却几乎不变，连每次跨越 64 字节（通常每次都是新的缓存行）的访问也一样。这说明除了“相邻数据一起读入”之外还有别的机制。现代 CPU 有<strong>硬件预取器</strong>，它能识别固定步长的访问规律，提前把数据读进缓存。这是我对这个现象的解释，实验本身没有直接观察预取器。</p>
+<p>这个实验有三点局限。Python 的开销是一个固定的加项，它压低了相对倍数，但不影响差值；差值小于上表的 100 纳秒，可能因为部分访问仍命中了较大的缓存，或者 CPU 能在等待时继续做别的事，这些我没有测。这台机器的缓存容量我也没有测，所以不能断定 20 MB 超过了哪一级缓存。另外，这份实验是重做的：第一版的顺序组因为脚本错误，实际只读了数组的前 1 MB，审稿时才发现。<strong>对照组是否真的在测你以为的东西，要专门检查。</strong></p>
+<p><strong>这和你的工作有什么关系？</strong> 向量检索要在大量浮点数上计算。如果数据在内存中连续存放，就能利用空间局部性，这也是下一节 NumPy 这类库比 Python 列表快得多的原因之一。</p>
+<h2 id="section-3">2.3 从源代码到执行：编译和解释</h2>
+<p>CPU 只懂机器码，而你写的是 Python。中间有两种基本的转换方式：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">方式</th><th scope="col">做法</th><th scope="col">优点</th><th scope="col">代价</th></tr></thead><tbody><tr><td data-label="方式"><strong>编译（compilation）</strong></td><td data-label="做法">运行前把整个程序翻译成机器码</td><td data-label="优点">执行快</td><td data-label="代价">要针对每种架构分别编译；修改后要重新编译</td></tr><tr><td data-label="方式"><strong>解释（interpretation）</strong></td><td data-label="做法">另有一个程序（解释器）边读边执行</td><td data-label="优点">灵活，跨平台</td><td data-label="代价">每一步都有额外开销</td></tr></tbody></table></div>
+<p>这两种方式并不互斥。我们平时用的 Python 实现叫 <strong>CPython</strong>，它是用 C 语言写的，而且结合了两者：先把源代码编译成<strong>字节码（bytecode）</strong>，这是一种为 Python 虚拟机设计的中间指令，不是机器码；然后由 CPython 中的一个循环逐条解释执行。这个循环本身已被编译成机器码。它像 CPU 一样取指、译码、执行，只不过执行的是字节码，所以称为<strong>虚拟机（virtual machine）</strong>。</p>
+<p><code>.pyc</code> 文件和 <code>__pycache__</code> 目录保存的就是被导入模块编译好的字节码，下次导入时可以省去编译这一步。所以“Python 是解释型语言”的说法并不完整。</p>
+<h3>看一个函数的字节码</h3>
+<p>下面是一个计算费用的函数：</p>
+<pre><code class="language-python">def total_cost(tokens, price):
+    return tokens * price</code></pre>
+<p>用标准库 <code>dis</code> 查看，运行结果：</p>
+<pre><code class="language-text">字节码原始字节: 97 00 7c 00 7c 01 7a 05 00 00 53 00
+局部变量名: (&#x27;tokens&#x27;, &#x27;price&#x27;)
+  偏移   0 RESUME               
+  偏移   2 LOAD_FAST            tokens
+  偏移   4 LOAD_FAST            price
+  偏移   6 BINARY_OP            *
+  偏移  10 RETURN_VALUE         </code></pre>
+<p>字节码同样是字节。每条指令通常 2 字节：操作码和参数。比如 <code>7c 00</code> 的 <code>7c</code> 表示 <code>LOAD_FAST</code>，<code>00</code> 表示第 0 个局部变量，也就是 <code>tokens</code>。<code>BINARY_OP</code> 从偏移 6 到偏移 10 占了 4 个字节，它后面跟着的 <code>00 00</code> 不是一条指令，而是解释器用来记录运行信息的内联缓存，用于加速下一次执行（2.11 节讲它的来历）。</p>
+<p>CPython 虚拟机使用一个<strong>操作数栈</strong>。<strong>栈（stack）</strong>是一种只能在顶部放入和取出的结构，最后放入的最先取出。这样，指令不用写明操作数的位置，都从栈顶取。设 <code>tokens = 1000</code>，<code>price = 3</code>：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">指令</th><th scope="col">动作</th><th scope="col">执行后的操作数栈</th></tr></thead><tbody><tr><td data-label="指令"><code>LOAD_FAST tokens</code></td><td data-label="动作">把 tokens 指向的对象压入栈</td><td data-label="执行后的操作数栈"><code>[1000]</code></td></tr><tr><td data-label="指令"><code>LOAD_FAST price</code></td><td data-label="动作">把 price 指向的对象压入栈</td><td data-label="执行后的操作数栈"><code>[1000, 3]</code></td></tr><tr><td data-label="指令"><code>BINARY_OP *</code></td><td data-label="动作">弹出两个值，相乘，结果压入栈</td><td data-label="执行后的操作数栈"><code>[3000]</code></td></tr><tr><td data-label="指令"><code>RETURN_VALUE</code></td><td data-label="动作">弹出栈顶，作为返回值</td><td data-label="执行后的操作数栈"><code>[]</code></td></tr></tbody></table></div>
+<p>（<code>RESUME</code> 是解释器内部用于管理运行状态的指令，不影响这里的计算。）</p>
+<h3>为什么解释执行更慢</h3>
+<p>对比 2.1 节那段机器码，<code>BINARY_OP *</code> 这一条字节码背后要做的事多得多：看这两个对象是什么类型；找到对应的乘法实现；如果是整数，判断是否需要更多位数（Python 整数不限位数）；为结果创建一个新对象；管理引用计数（2.5 节）。</p>
+<p>这也是 Python 灵活的原因。<code>tokens * price</code> 不限定类型：两个整数可以相乘，字符串乘整数可以重复，NumPy 数组相乘则逐元素计算。这些都由运行时根据实际类型决定。<strong>运行时才决定操作如何执行，这种灵活性的代价就是额外开销。</strong></p>
+<p>运行结果：</p>
+<pre><code class="language-text">Python 循环求和 5000000 个数: 0.1114 秒；每次约 22.3 纳秒
+内置 sum: 0.0367 秒；每次约 7.3 纳秒；相差 3.0 倍</code></pre>
+<p>每次循环约 22 纳秒，也就是几十个 CPU 周期。内置 <code>sum</code> 的循环是 C 语言写的，省去了逐条解释字节码的开销，快了 3 倍，但仍然要处理 Python 整数对象。如果数据已经放在连续数组中，由 NumPy 这样的库用编译好的代码处理，通常能快得多（本章没有测 NumPy，因为这台机器的环境没有安装它）。</p>
+<p>这就是 Python 生态的基本分工：<strong>Python 负责组织流程，计算密集的部分交给用 C、C++ 或 Rust 写的扩展。</strong> NumPy、PyTorch、常见的分词器都是如此。</p>
+<h3>为什么这对模型应用通常不是问题</h3>
+<p>回到开头的问题：把 Python 换成 Go，能让 Agent 快多少？可以用<strong>阿姆达尔定律（Amdahl's law）</strong>估算。设程序总耗时中可被加速的比例是 p，这部分被加速 k 倍，那么总耗时变为：</p>
+<pre><code class="language-text">新耗时 / 原耗时 = (1 − p) + p/k</code></pre>
+<p>推理很直接：不可加速的部分 (1 − p) 不变，可加速的部分 p 缩小为 p/k。</p>
+<p>用一组教学数字来算（实际比例要在你的系统上测量）：一次 Agent 步骤共 3 秒，其中 Python 自身的计算约 5 毫秒，所以 p ≈ 0.00167。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">Python 部分加速倍数 k</th><th scope="col">新耗时占原耗时的比例</th><th scope="col">节省的时间</th></tr></thead><tbody><tr><td data-label="Python 部分加速倍数 k">10</td><td data-label="新耗时占原耗时的比例">99.85%</td><td data-label="节省的时间">4.5 毫秒</td></tr><tr><td data-label="Python 部分加速倍数 k">100</td><td data-label="新耗时占原耗时的比例">99.84%</td><td data-label="节省的时间">约 5 毫秒</td></tr><tr><td data-label="Python 部分加速倍数 k">无穷大</td><td data-label="新耗时占原耗时的比例">99.83%</td><td data-label="节省的时间">5 毫秒</td></tr></tbody></table></div>
+<p>所以就算 Python 部分的耗时降为零，总耗时也只减少不到 0.2%。这个例子的结论不是“Python 一定够快”，而是<strong>优化之前先测量，把时间花在占比最大的部分</strong>。</p>
+<p>本章的实验想直接测量这个比例，但遇到了一个问题。用 <code>time.sleep</code> 模拟等待模型，每次等待后解析一段 JSON 并计算一次哈希，同时用 <code>time.process_time</code> 记录 CPU 时间：</p>
+<pre><code class="language-text">每次等待 0.1 秒，调用 3 次: 墙钟 0.3013 秒；CPU 0.000000 秒；CPU 占比 0.00%
+每次等待 1.0 秒，调用 3 次: 墙钟 3.0016 秒；CPU 0.000000 秒；CPU 占比 0.00%</code></pre>
+<p>这里有两个不同的时间概念。<strong>墙钟时间（wall-clock time）</strong>是实际流逝的时间，用户感受到的就是它。<strong>CPU 时间</strong>是程序真正占用 CPU 执行的时间。等待时，程序不占用 CPU。</p>
+<p>但 CPU 时间显示为 0 不能照字面理解。Windows 上这个计时器的分辨率较低（通常十几毫秒），被测代码又太短，小于分辨率就显示为 0 了。<strong>测量工具的精度不够时，结果就不能用。</strong> 所以换一种方法，把 JSON 解析这一步重复多次，再算出单次的耗时：</p>
+<pre><code class="language-text">解析一条约 6076 字节的 JSON: 19.8 微秒</code></pre>
+<p>一条 6 KB 的响应，解析只要约 20 微秒。如果模型响应要等 1 秒，两者相差约 5 万倍。这里的等待是模拟的，真实比例在第 6 章接入网络后还会再测。</p>
+<p>这种程序大部分时间在等外部响应的情况，叫 <strong>I/O 密集型</strong>（I/O 指输入输出，这里主要是网络）。大部分时间在计算的，叫 <strong>CPU 密集型</strong>。调用远程模型、工具又比较轻量的 Agent 服务通常属于前者（这是我的判断，你的服务要实测，2.11 节的几项测量结果并不一致）。这决定了第 10 章的并发方案：等待时 CPU 是空闲的，所以一个<strong>进程</strong>（一个运行中的程序，第 5 章详讲）可以同时等很多个请求。</p>
+<p><strong>这条结论什么时候不成立：</strong> 阿姆达尔定律的结论完全取决于比例 p。运行结果（下面的时间都是假设值）：</p>
+<pre><code class="language-text">总耗时 3.0 秒，Python 50 毫秒（p=0.0167），加速 10 倍: 新耗时比例 0.9850
+总耗时 0.2 秒，Python 50 毫秒（p=0.2500），加速 10 倍: 新耗时比例 0.7750
+总耗时 0.05 秒，Python 40 毫秒（p=0.8000），加速 10 倍: 新耗时比例 0.2800</code></pre>
+<p>同样是 Python 部分加速 10 倍，比例不同，效果可以从不到 2% 到超过 70%。所以下列场景中，Python 的计算开销可能确实是瓶颈：在本地用 Python 循环计算大量向量相似度；切分和预处理几 GB 的文档；在本地运行模型推理；响应很快的小型模型或缓存命中的请求。此时要先测量，再考虑换成<strong>向量化计算</strong>（用 NumPy 这样的库一次处理整个数组，而不是用 Python 循环逐个处理）或编译型扩展。</p>
+<h2 id="section-4">2.4 对象的内存布局</h2>
+<h3>一切都是对象</h3>
+<p>Python 中，整数、字符串、函数都是<strong>对象（object）</strong>，也就是内存中一块带有类型信息的数据。CPython 中每个对象至少有两个字段：<strong>引用计数</strong>（2.5 节）和指向类型信息的指针，各 8 字节，共 16 字节，这部分称为<strong>对象头</strong>。这就是 <code>None</code> 的大小。运行结果：</p>
+<pre><code class="language-text">None: 16 字节
+浮点数 0.1: 24 字节
+整数 1: 28 字节
+整数 2**100: 40 字节
+布尔 True: 28 字节
+空列表: 56 字节
+3 元素列表: 88 字节
+空字典: 64 字节
+单键字典: 184 字节</code></pre>
+<p>用第 1 章的知识可以解释这些数字。</p>
+<ul><li><strong>浮点数</strong> = 16 字节对象头 + 8 字节 IEEE 754 数值 = 24 字节。</li><li><strong>整数</strong>没有固定位数，所以要额外记录长度（8 字节），并按需增加存储单元。CPython 每个单元占 4 字节，存放 30 位。于是 <code>1</code> 需要 1 个单元：16 + 8 + 4 = 28 字节；<code>2**100</code> 有 101 位，需要 4 个单元：16 + 8 + 16 = 40 字节。</li><li>布尔值 <code>True</code> 也是 28 字节，因为布尔类型是整数的子类。</li><li><strong>字典</strong>要维护一张查找表，所以即使只有一个键也占 184 字节。第 4 章讲它的结构。</li></ul>
+<p>一个 64 位的 C 语言整数只要 8 字节，Python 的 <code>1</code> 要 28 字节。这就是灵活性的存储代价。</p>
+<p><code>sys.getsizeof</code> 只统计对象自身。3 元素列表的 88 字节 = 56 字节列表头 + 4 × 8 字节指针槽，其中 3 个在用，1 个是预留的空位（2.7 节解释为什么预留），并不包括 3 个整数对象本身。这一点下面就会用到。下面直接读取 CPython 列表内部的字段来验证：</p>
+<pre><code class="language-text">[1, 2]: getsizeof 72；长度 2；已分配槽位 2
+[1, 2, 3]: getsizeof 88；长度 3；已分配槽位 4
+[1, 2, 3, 4]: getsizeof 88；长度 4；已分配槽位 4</code></pre>
+<h3>字符串的内部表示</h3>
+<p>第 1 章说，<code>len</code> 数的是码点。Python 字符串内部既不是 UTF-8，也不是 UTF-16。运行结果：</p>
+<pre><code class="language-text">空字符串: 41 字节
+字符串 &#x27;a&#x27;*100: 141 字节
+字符串 &#x27;一&#x27;: 60 字节
+字符串 &#x27;一&#x27;*100: 258 字节
+字符串 &#x27;😀&#x27;: 64 字节
+字符串 &#x27;😀&#x27;*100: 460 字节</code></pre>
+<p>可以从差值算出每个字符占多少字节：(141 − 41) / 100 = 1；(258 − 60) / 99 = 2；(460 − 64) / 99 = 4。CPython 根据整个字符串中码点最大的字符，选择一种固定宽度来存储（这一设计见 PEP 393，<strong>PEP</strong> 是 Python 的改进提案文档）。为什么要固定宽度？因为 <code>text[i]</code> 这样的索引操作可以直接算出位置，不必像变长的 UTF-8 那样从头数。后果是：一个字符就可能改变整个字符串的存储宽度。运行结果：</p>
+<pre><code class="language-text">混合字符串 &#x27;abc一&#x27;: 66 字节；加一个表情后 80 字节</code></pre>
+<p>一条很长的纯英文消息如果混入一个表情，内存占用可能变成 4 倍。这一般不是问题，但在内存中缓存大量文档时要知道这种可能。另外也要区分：这是 Python 内部的表示，写入文件或发送到网络时，仍然要按第 1 章的方式编码成 UTF-8 字节。</p>
+<h3>回到向量：为什么接近 50 GB</h3>
+<p>第 1 章算的 6 GB 假设了每个分量 4 字节。如果用 Python 列表存放，每个分量是一个独立的浮点对象。下面用 <code>tracemalloc</code>（标准库的内存追踪工具）实际测量 1000 条 1536 维向量。运行结果：</p>
+<pre><code class="language-text">Python 列表套浮点对象: 49600856 字节；每分量 32.3 字节
+array(&#x27;d&#x27;): 13184984 字节；每分量 8.6 字节
+array(&#x27;f&#x27;): 6636984 字节；每分量 4.3 字节
+按此外推 100 万条: 列表 49.6 GB；array(&#x27;f&#x27;) 6.6 GB</code></pre>
+<p>可以按结构解释每分量的 32.3 字节：列表中的 8 字节指针 + 24 字节浮点对象 = 32 字节，加上少量列表开销。<code>array</code> 是标准库的紧凑数组，直接连续存放数值。类型码 <code>&#x27;d&#x27;</code> 表示 64 位浮点数，<code>&#x27;f&#x27;</code> 表示 32 位。每分量略高于 8 字节和 4 字节，多出的部分来自每个数组自身的开销和增长时的预留空间。</p>
+<p>这个差距有两重含义。第一是存储：同为 64 位时，差约 4 倍，这是对象结构的开销；再降到 32 位又减半，合计约 8 倍。第二是访问：列表的每个分量都要先经指针跳到对象，访问时又可能错过缓存，而连续存放的数组则相反。所以，<strong>向量要放在 NumPy 数组或向量库中，不要长期放在 Python 列表中。</strong></p>
+<p>（外推假设内存占用与条数成正比。实际运行还受内存分配器影响，外推值只用来判断量级。）</p>
+<h2 id="section-5">2.5 名字、引用和对象的生命周期</h2>
+<h3>赋值不复制</h3>
+<p>Python 的变量不是存放数据的盒子，而是绑定到对象上的<strong>名字</strong>。赋值语句 <code>b = a</code> 只让 <code>b</code> 指向 <code>a</code> 所指的对象，不复制任何数据。对象可以被多个名字指向，这些名字称为<strong>引用（reference）</strong>。</p>
+<p>这个模型解释了开头的第三个问题。下面用消息历史来演示（这是教学例子）：</p>
+<pre><code class="language-python">history = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;查天气&quot;}]
+alias = history
+alias.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;好的&quot;})</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">alias is history: True；id 相同: True
+通过 alias 追加后 history 长度: 2</code></pre>
+<p><code>is</code> 判断两个名字是否指向同一对象；<code>id</code> 返回对象的标识。如果你把 <code>history</code> 传给两个子 Agent，它们拿到的就是同一个列表，一个的改动另一个立刻能看到。这既可能是有意的共享，也可能是错误。函数传参也是同样的绑定，所以函数内部修改传入的列表，会影响调用方。</p>
+<h3>浅拷贝和深拷贝</h3>
+<p>要避免共享，就要复制。但复制有两个层次：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">操作</th><th scope="col">复制什么</th><th scope="col">共享什么</th></tr></thead><tbody><tr><td data-label="操作"><strong>浅拷贝</strong>（<code>copy.copy</code>、<code>list(x)</code>、<code>x[:]</code>）</td><td data-label="复制什么">只复制最外层容器</td><td data-label="共享什么">内层对象仍然共享</td></tr><tr><td data-label="操作"><strong>深拷贝</strong>（<code>copy.deepcopy</code>）</td><td data-label="复制什么">递归复制所有层</td><td data-label="共享什么">不共享任何可变对象</td></tr></tbody></table></div>
+<p>消息历史是“列表套字典”，这个差别就很重要。运行结果：</p>
+<pre><code class="language-text">浅拷贝追加后 history 长度: 2；浅拷贝长度: 3
+改写浅拷贝的第 1 条消息后 history[0]: &#x27;被浅拷贝改写&#x27;
+改写深拷贝后 history[1]: &#x27;好的&#x27;</code></pre>
+<p>第一行说明，向浅拷贝追加不影响原列表，看起来已经安全。第二行说明，修改其中一条消息的内容，原列表也变了，因为两个列表指向同一批字典。第三行说明，深拷贝的改动不影响原列表。这是一种隐蔽的错误：简单测试只追加消息，不会发现问题。</p>
+<p><strong>如何选择：</strong> 深拷贝更安全，但开销和数据量成正比。如果消息历史很长又要频繁复制，也可以约定消息一经写入就不再修改，这样浅拷贝就够了。这是一种设计约定，用类型系统强制它的方法在第 3 章讲。</p>
+<h3>可变默认参数</h3>
+<p>下面是 Python 中的一个经典错误，你在 Codex 写的代码里也可能见到：</p>
+<pre><code class="language-python">def bad_add(message, messages=[]):
+    messages.append(message)
+    return messages</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">默认参数第 1 次调用: [&#x27;a&#x27;]
+默认参数第 2 次调用: [&#x27;a&#x27;, &#x27;b&#x27;]
+函数保存的默认值: ([&#x27;a&#x27;, &#x27;b&#x27;],)</code></pre>
+<p>原因是：默认值在 <code>def</code> 语句执行时创建一次，并保存在函数对象上，之后每次调用都使用同一个列表。如果这是一个 Agent 的函数，不同用户的消息就可能混在一起。正确写法是默认值用 <code>None</code>，在函数内部新建列表。</p>
+<h3>对象何时被释放</h3>
+<p>对象不再需要时，它占用的内存要收回。CPython 主要依靠<strong>引用计数</strong>：每个对象记录有多少个引用指向它，计数降到 0 时立即释放。运行结果：</p>
+<pre><code class="language-text">多一个名字前后的引用计数: 2 -&gt; 3</code></pre>
+<p>从 2 而不是 1 开始，是因为调用 <code>sys.getrefcount</code> 时参数本身也算一个临时引用。</p>
+<p>引用计数有一个固有缺陷：如果 A 引用 B、B 又引用 A，就算外部已经没有引用，两者的计数也不会降到 0。这叫<strong>引用环</strong>。所以 CPython 还有一个<strong>垃圾回收器（garbage collector）</strong>，定期寻找这种无法访问的环。运行结果：</p>
+<pre><code class="language-text">1000 对互相引用的对象，手动回收发现不可达对象: 2000</code></pre>
+<h3>Python 的内存泄漏</h3>
+<p>有垃圾回收，就不会内存泄漏了吗？不是。垃圾回收只回收<strong>不可达</strong>的对象，而程序逻辑上不再需要、但仍被引用的对象，是回收不了的。下面把 5 个 1 MB 的字符串放进一个列表，再清空列表，运行结果：</p>
+<pre><code class="language-text">保留在列表中的内存: 5.00 MB
+清空列表后: 0.00 MB</code></pre>
+<p>只要列表还引用着它们，内存就不会释放。Agent 服务中，可能出现这类泄漏的地方有：按会话编号保存历史的全局字典从不清理；缓存没有上限；日志对象保留了完整的请求和响应。第 12 章和第 20 章还会讨论怎么发现和避免它们。</p>
+<p><strong>常见误判：</strong> 对象释放后，Python 进程占用的内存不一定立刻下降，因为内存分配器可能保留这些空间以便复用，所以看操作系统的内存数字不能直接断定是泄漏。要用 <code>tracemalloc</code> 这样的工具比较一段时间内的增长。</p>
+<h2 id="section-6">2.6 调用栈</h2>
+<h3>函数调用如何工作</h3>
+<p>函数 A 调用函数 B 时，A 要暂停，等 B 返回后再继续。这就需要保存 A 当时的局部变量和执行位置。每次调用都会创建一个<strong>栈帧（stack frame）</strong>来保存这些信息。所有活动的栈帧按调用顺序形成<strong>调用栈（call stack）</strong>。调用时压入一帧，返回时弹出一帧。之所以用栈，是因为函数调用的顺序正好是后进先出：最后调用的函数最先返回。</p>
+<h3>读懂 traceback</h3>
+<p><strong>traceback</strong> 是程序出错时打印的调用栈。下面三层函数调用，最内层抛出异常。运行结果（路径已简写）：</p>
+<pre><code class="language-text">Traceback (most recent call last):
+  File &quot;&lt;项目&gt;\labs\ch02_runtime.py&quot;, line 164, in &lt;module&gt;
+    level_a()
+  File &quot;&lt;项目&gt;\labs\ch02_runtime.py&quot;, line 160, in level_a
+    level_b()
+  File &quot;&lt;项目&gt;\labs\ch02_runtime.py&quot;, line 156, in level_b
+    level_c()
+  File &quot;&lt;项目&gt;\labs\ch02_runtime.py&quot;, line 152, in level_c
+    raise ValueError(&quot;工具返回了错误&quot;)
+ValueError: 工具返回了错误</code></pre>
+<p><code>most recent call last</code> 的意思是最近的调用排在最后，所以顺序是从最外层到最内层。阅读顺序是：</p>
+<ol><li><strong>先看最后一行：</strong> 什么类型的错误，错误信息是什么。</li><li><strong>再从下往上看：</strong> 找到第一个属于你自己代码的栈帧。真实项目中，下面几层常常是 SDK 或框架的内部代码，错误通常由你传入的内容引起。</li><li><strong>看这一帧的代码。</strong> traceback 默认不显示变量值，需要用日志或调试器查看，再判断原因。</li></ol>
+<p>如果 traceback 中出现 <code>During handling of the above exception, another exception occurred</code>，说明处理一个异常时又发生了新异常，这时根本原因通常在前面那一段。</p>
+<p>向 Codex 或其他 AI 反馈错误时，要提供完整的 traceback，只给最后一行往往不足以定位问题。</p>
+<h3>递归和栈的上限</h3>
+<p>调用栈不能无限增长。每一帧都要占用内存，CPython 默认把递归深度限制在 1000。运行结果：</p>
+<pre><code class="language-text">默认递归上限: 1000
+递归 900 层: 结果 900
+递归 2000 层: RecursionError: maximum recursion depth exceeded</code></pre>
+<p><strong>这和 Agent 有关。</strong> Agent 的逻辑是“调用模型，执行工具，再调用模型……”。有人会写成函数在结束时调用自己，这样写起来很自然，但每一步都增加一层调用栈，下面的实验就说明了问题：</p>
+<pre><code class="language-text">递归写法的 Agent 循环 5000 步: RecursionError: maximum recursion depth exceeded
+循环写法的 Agent 循环 5000 步: 5000</code></pre>
+<p>一个真实的 Agent 很少跑几千步，但如果包装层让一步消耗好几层栈帧，上限就会提前到来。此外，递归写法在栈帧里保留了每一步的局部变量，占用的内存也不能及时释放。Python 并不优化尾递归（函数结尾调用自身这种形式），所以 <strong>Agent 主循环应该用循环，而不是递归。</strong> 第 9 章的实现就是这样。</p>
+<h3>写这一章时发现的真实漏洞</h3>
+<p>递归上限还关系到输入安全。第 1 章的 <code>parse_tool_arguments</code> 只捕获了 <code>ValueError</code>。这一章的实验让 <code>json.loads</code> 解析了 10 万层嵌套的数组：</p>
+<pre><code class="language-text">解析 10 万层嵌套 JSON: RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string</code></pre>
+<pre><code class="language-text">json.loads 抛出: RecursionError ；是否 ValueError: False</code></pre>
+<p>这里触发的并不是上面那个 1000 的上限。<code>json</code> 的解析器是 C 语言写的，受另一种递归保护。下面的实验测了不同深度，还改动了 Python 的递归上限：</p>
+<pre><code class="language-text">嵌套 1000 层（2000 字节）: 通过
+嵌套 2000 层（4000 字节）: 通过
+嵌套 3000 层（6000 字节）: RecursionError
+把递归上限改为 200 后，嵌套 500 层: 通过
+把递归上限改为 100000 后，嵌套 10000 层: RecursionError</code></pre>
+<p>可见在这台机器的 Python 3.12 上，<code>sys.setrecursionlimit</code> 对它不起作用。这种行为和具体的深度界限都取决于 Python 版本和平台，不要依赖它。值得注意的是，只要 6 KB 文本就能触发这个错误。</p>
+<p><code>RecursionError</code> 不是 <code>ValueError</code>，所以第 1 章的代码拦不住它。工具参数来自模型输出，而模型输出可能受网页内容、用户输入等外部内容影响（第 16 章的提示注入）。如果有人诱导模型生成这样的参数，这个异常就会越过参数校验继续向上抛。上层没有捕获时进程退出，有捕获时本次任务失败，都不会按“参数错误”反馈给模型。</p>
+<p>这个漏洞是我写本章实验时才发现的，上一章两轮审稿也没有发现。修复只需要多捕获一种异常（见 2.8 节）。这说明一个方法：<strong>处理外部数据时，要问的不只是“格式错了怎么办”，还要问“解析器本身会以哪些方式失败”。</strong> 限制输入长度可以减少内存消耗，但几 KB 的文本就可能触发这个错误，而写文件工具的正常参数往往比这更长，所以捕获异常不能省。</p>
+<h2 id="section-7">2.7 代价的累积：一个不够小心的循环</h2>
+<p>很多性能问题并不是因为 Python 慢，而是因为每一步做了不必要的工作。下面几个实验在第 4 章还会详细分析，这里先看现象。</p>
+<p><strong>反复拼接：</strong></p>
+<pre><code class="language-text">字节串反复拼接 2 万次: 3.5148 秒；join: 0.0012 秒</code></pre>
+<p>字节串不可变，每次 <code>+=</code> 都要新建一块内存，把已有内容全部复制过去。第 n 次复制的量与 n 成正比，总量因此与 n² 成正比。<code>join</code> 先算总长度，一次分配，所以是线性的。相差了近 3000 倍。流式输出如果用这种方式累积，内容越长越慢。（Python 的 <code>str</code> 在部分情况下对 <code>+=</code> 做了优化，但这是实现细节，不要依赖它，要用 <code>&#x27;&#x27;.join</code> 或 <code>io.StringIO</code>。）</p>
+<p><strong>头部插入：</strong></p>
+<pre><code class="language-text">列表尾部追加 100000 次: 0.0027 秒；头部插入: 1.2830 秒</code></pre>
+<p>列表内部的指针存放在一块连续内存中（对象本身是分散的）。头部插入要把后面所有指针后移一位，追加则基本不用移动。反复调用 <code>messages.pop(0)</code> 淘汰最老的消息，也有同样的问题。但这个代价要结合规模看。下面测量弹出头部再追加到尾部这样一轮操作，长度保持不变：</p>
+<pre><code class="language-text">100 个元素: list 弹出头部并追加 49 纳秒/轮；list 弹出尾部并插入头部 64 纳秒/轮；deque 弹出头部并追加 27 纳秒/轮
+1000 个元素: list 弹出头部并追加 78 纳秒/轮；list 弹出尾部并插入头部 239 纳秒/轮；deque 弹出头部并追加 27 纳秒/轮
+1500 个元素: list 弹出头部并追加 2585 纳秒/轮；list 弹出尾部并插入头部 341 纳秒/轮；deque 弹出头部并追加 27 纳秒/轮
+10000 个元素: list 弹出头部并追加 18039 纳秒/轮；list 弹出尾部并插入头部 1910 纳秒/轮；deque 弹出头部并追加 29 纳秒/轮
+100000 个元素: list 弹出头部并追加 167759 纳秒/轮；list 弹出尾部并插入头部 28224 纳秒/轮；deque 弹出头部并追加 26 纳秒/轮</code></pre>
+<p><code>collections.deque</code> 是专门支持两端快速操作的队列（第 4 章），耗时不随规模变化。<code>list</code> 的耗时大致和长度成正比，符合“搬动所有指针”的推理。</p>
+<p>但数据也有理论没有预料到的地方：弹出头部这一项在 1000 到 1500 个元素之间突然升高了约 30 倍，而插入头部没有这个断崖。这可能和底层内存搬移函数的实现有关，我没有查明原因，它也不一定适用于别的平台。这个现象提醒我们，复杂度只能说明增长趋势，具体数字要实测。</p>
+<p>结论是：几百条消息的历史，<code>list</code> 的开销相对几秒的模型调用测不出来，不值得为此改代码。条数达到上万或操作非常频繁时，才值得换 <code>deque</code>。</p>
+<p><strong>列表的增长方式：</strong></p>
+<pre><code class="language-text">列表增长时占用变化（元素数, 字节）: [(0, 56), (1, 88), (5, 120), (9, 184), (17, 248), (25, 312), (33, 376)]</code></pre>
+<p>列表并不是每追加一个元素就重新分配，而是一次多留一些空位。所以 1000 条数据的列表并不会分配 1000 次，这就是追加这么快的原因。</p>
+<h2 id="section-8">2.8 示例系统：消息历史、耗时和主循环</h2>
+<p>第 1 章已有处理数据的部件。这一章增加三个部件，并修复上面发现的漏洞：</p>
+<pre><code class="language-python">import copy
+import json
+import time
+from typing import Callable
+
+
+def parse_tool_arguments(text: str) -&gt; dict | None:
+    &quot;&quot;&quot;第 1 章版本的修正：嵌套过深时同样返回 None，不让程序崩溃。&quot;&quot;&quot;
+
+    def reject_constant(name: str):
+        raise ValueError(f&quot;不允许 {name}&quot;)
+
+    try:
+        value = json.loads(text, parse_constant=reject_constant)
+    except (ValueError, RecursionError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+class Conversation:
+    &quot;&quot;&quot;保存消息历史。对外只给副本，防止别处改动内部状态。&quot;&quot;&quot;
+
+    def __init__(self, system_prompt: str):
+        self._messages = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: system_prompt}]
+
+    def add(self, role: str, content: str) -&gt; None:
+        self._messages.append({&quot;role&quot;: role, &quot;content&quot;: content})
+
+    def snapshot(self) -&gt; list[dict]:
+        return copy.deepcopy(self._messages)
+
+    def __len__(self) -&gt; int:
+        return len(self._messages)
+
+
+def timed(function: Callable, *args):
+    &quot;&quot;&quot;返回函数结果和墙钟耗时（秒）。&quot;&quot;&quot;
+    start = time.perf_counter()
+    result = function(*args)
+    return result, time.perf_counter() - start
+
+
+def run_loop(step: Callable[[int], bool], max_steps: int) -&gt; tuple[str, int]:
+    &quot;&quot;&quot;反复执行 step，直到它返回 True 或达到步数上限。用循环而不是递归。&quot;&quot;&quot;
+    for number in range(1, max_steps + 1):
+        if step(number):
+            return &quot;finished&quot;, number
+    return &quot;step_limit&quot;, max_steps</code></pre>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">部件</th><th scope="col">依据的知识</th><th scope="col">设计理由</th></tr></thead><tbody><tr><td data-label="部件"><code>Conversation.snapshot</code></td><td data-label="依据的知识">2.5 节的引用和深拷贝</td><td data-label="设计理由">外部拿到的是副本，不会改动内部历史</td></tr><tr><td data-label="部件"><code>timed</code></td><td data-label="依据的知识">2.3 节的墙钟时间</td><td data-label="设计理由">记录每步耗时，这样优化前有数据可依</td></tr><tr><td data-label="部件"><code>run_loop</code></td><td data-label="依据的知识">2.6 节的调用栈</td><td data-label="设计理由">用循环，并且有步数上限。Agent 可能陷入循环，上限是最基本的保护</td></tr></tbody></table></div>
+<p>运行结果：</p>
+<pre><code class="language-text">json.loads 抛出: RecursionError ；是否 ValueError: False
+修正后解析深层嵌套: None
+修正后解析正常参数: {&#x27;city&#x27;: &#x27;北京&#x27;}
+外部改动后内部第 2 条: 查天气 ；内部长度: 2
+等待 0.05 秒的测量结果是否在 0.05 到 0.2 之间: True
+第 3 步完成: (&#x27;finished&#x27;, 3)
+永不完成: (&#x27;step_limit&#x27;, 10)
+5000 步上限不会触发递归错误: (&#x27;step_limit&#x27;, 5000)</code></pre>
+<p>已知不足：<code>snapshot</code> 每次都深拷贝，消息很多时有开销，第 12 章讨论上下文管理时会再考虑。<code>run_loop</code> 的 <code>step</code> 现在还是一个普通函数，第 9 章才会接入模型和工具。</p>
+<h2 id="section-9">2.9 判断方法</h2>
+<p>分析“慢”或“占内存”的问题时：</p>
+<ol><li><strong>先分清时间花在哪里。</strong> 是等网络和模型（I/O），还是在计算（CPU）？用墙钟时间分段测量，不要猜。</li><li><strong>估算上限。</strong> 用阿姆达尔定律判断：优化这一部分最多能节省多少？</li><li><strong>确认测量工具的精度。</strong> 被测时间短于工具的分辨率时，结果不可信。</li><li><strong>看数据的存放方式。</strong> 大量数值放在 Python 对象中，内存开销约是同精度紧凑数组的 4 倍，也不利于缓存。</li><li><strong>看重复操作的代价。</strong> 循环里每次复制或搬移全部数据，而数据又随循环增长时，总代价就是平方级的。</li></ol>
+<p>审查 Codex 写的 Python 代码时，可以重点看这些地方：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">代码特征</th><th scope="col">要问的问题</th></tr></thead><tbody><tr><td data-label="代码特征">把列表或字典直接传给多个 Agent 或存入多处</td><td data-label="要问的问题">是有意共享吗？谁可以修改？</td></tr><tr><td data-label="代码特征"><code>copy.copy</code> 或 <code>list(x)</code> 复制嵌套结构</td><td data-label="要问的问题">内层对象是否仍然共享？</td></tr><tr><td data-label="代码特征">默认参数是 <code>[]</code>、<code>{}</code></td><td data-label="要问的问题">不同调用之间会共享状态吗？</td></tr><tr><td data-label="代码特征">Agent 主流程用递归实现</td><td data-label="要问的问题">长任务会不会达到递归上限？</td></tr><tr><td data-label="代码特征">没有步数上限的循环</td><td data-label="要问的问题">模型一直不结束怎么办？</td></tr><tr><td data-label="代码特征">全局字典或缓存只增不减</td><td data-label="要问的问题">什么时候清理？有上限吗？</td></tr><tr><td data-label="代码特征">循环中对字节串或字符串反复 <code>+=</code></td><td data-label="要问的问题">内容很长时会变慢吗？</td></tr><tr><td data-label="代码特征">用 Python 列表保存大量向量</td><td data-label="要问的问题">为什么不用数组或向量库？</td></tr><tr><td data-label="代码特征">只捕获 <code>ValueError</code> 解析外部输入</td><td data-label="要问的问题">解析器还会抛出哪些异常？输入长度有限制吗？</td></tr><tr><td data-label="代码特征">为提速而把代码改得很复杂</td><td data-label="要问的问题">优化之前测量过吗？这部分占总耗时多少？</td></tr></tbody></table></div>
+<p>这些也是审查线索，并非一律错误。比如子 Agent 确实可以有意共享只读的消息；一个只运行一次的小脚本也不必为性能过度设计。</p>
+<h2 id="section-10">2.10 算例：给采样缓存做内存预算</h2>
+<p>假设一个传感器每秒产生 1000 个 16 位读数。要保留最近 10 秒，一共有 10000 个读数。按 2 字节一个数字紧凑存放，只需要 20000 字节的读数空间。</p>
+<p>用 64 位 CPython 的列表为每个读数持有一个独立整数对象时，按每个引用 8 字节、每个整数对象约 28 字节粗算，合计约 360000 字节。实际大小还与整数是否复用、列表预留空间和 Python 的版本有关。两种表示记录同样的读数，占用的内存却不同。</p>
+<p>把这一项预算乘以同时保留的缓存数，才能估算常驻内存。需要逐个访问的数字也可以用定长数值数组保存，一样可以按照下标读写。</p>
+<h2 id="section-11">2.11 前沿研究：时间和内存问题的最新进展</h2>
+<p>阅读说明和第 1 章相同：论文都用中文讲解，每篇读到的程度列在本节末尾。</p>
+<h3>研究一：Agent 的时间真的都花在等模型上吗</h3>
+<p><strong>对应基础：</strong> 2.3 节的阿姆达尔定律，以及 I/O 密集型和 CPU 密集型的区分。</p>
+<p><strong>问题。</strong> 大模型系统的优化大多集中在 GPU 上。但 Agent 还要运行工具，而工具大多在 CPU 上执行或由 CPU 调度。Raj 等（arXiv 2511.00739，2026 年第 3 版，页面未注明发表信息）想知道：CPU 是不是被忽视的瓶颈？</p>
+<p><strong>方法。</strong> 他们选取了五类有代表性的 Agent 负载，在两套硬件上测量各阶段占总延迟的比例。这里的模型是在他们自己的 GPU 上运行的。</p>
+<p><strong>结果（第一套硬件，配高性能 CPU 和低性能 GPU）：</strong></p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">负载</th><th scope="col">工具</th><th scope="col">主要瓶颈</th></tr></thead><tbody><tr><td data-label="负载">RAG 问答（115 GB 语料）</td><td data-label="工具">精确近邻检索</td><td data-label="主要瓶颈">检索占 81–83%</td></tr><tr><td data-label="负载">Toolformer（调用外部工具的模型）</td><td data-label="工具">WolframAlpha 等</td><td data-label="主要瓶颈">模型推理约占 88%</td></tr><tr><td data-label="负载">SWE-Agent（编程 Agent）</td><td data-label="工具">执行命令和 Python</td><td data-label="主要瓶颈">工具占 25–38%</td></tr><tr><td data-label="负载">联网问答 Agent</td><td data-label="工具">网页抓取、基于统计的文本摘要 LexRank（不用模型）</td><td data-label="主要瓶颈">摘要工具占 48–55%；抓取耗时波动很大</td></tr><tr><td data-label="负载">化学 Agent（ChemCrow），分子较大</td><td data-label="工具">分子构象生成</td><td data-label="主要瓶颈">工具占 85%</td></tr><tr><td data-label="负载">化学 Agent，分子中等</td><td data-label="工具">同上</td><td data-label="主要瓶颈">模型推理占 58%</td></tr></tbody></table></div>
+<p>这张表最值得注意的是，同一个 Agent 换了任务，瓶颈就可能转移。换硬件也会转移：换到高性能 GPU 后，Toolformer 的模型推理占比从 88% 降到 77%，SWE-Agent 的工具占比最高升到 65%。论文还发现，工具主导的负载上，低性能 GPU 配高性能 CPU 的系统，延迟可以和高性能 GPU 的系统接近。</p>
+<p>他们据此设计了两种调度策略。其中 COMB 在单独批处理时把中位延迟（第 20 章讲）降到约 1/1.7，代价是部分负载的尾部延迟变差；MAS 在混合负载下，把少数类型请求的中位延迟最多降到约 1/2.4。</p>
+<p><strong>局限。</strong> 模型是本地部署的小型模型，和调用云端大模型接口的情况不同。摘要工具 LexRank 是作者有意选的，占比不能套用到用模型做摘要的场景。论文的 RAG 用的是<strong>精确</strong>近邻检索，也就是逐条比较所有向量，这本身就很慢，而实际系统常用近似索引（第 14 章），所以 80% 这个比例不能直接外推。这篇论文来自芯片厂商和大学的合作，研究问题本身就关注 CPU，读的时候也要留意这一点（这是我的提醒，并不说明结论有误）。</p>
+<p><strong>另外两项测量，结论不一样。</strong> 只看这一篇，你可能会以为模型已经不是主要耗时了。再看两篇 2026 年的论文：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">研究</th><th scope="col">测的是什么</th><th scope="col">怎么部署模型</th><th scope="col">结果</th></tr></thead><tbody><tr><td data-label="研究">Yuan 等（作者标注 IISWC 2026）</td><td data-label="测的是什么">Claude Code 跑 5 组基准任务（数据分析、通用助手、软件工程、终端操作）</td><td data-label="怎么部署模型">在两张 H100 GPU 上自部署开源模型（约 270 亿到 310 亿参数）</td><td data-label="结果">模型占总时间 71–98%，工具占 2–29%（论文提醒并发会影响这个占比，这组结果的并发值我没有查到）</td></tr><tr><td data-label="研究">Chang 等（AgentSysBench，页面未注明发表信息）</td><td data-label="测的是什么">10 个应用，另有一天 178799 个线上会话的数据</td><td data-label="怎么部署模型">一个编程 Agent（Mini-SWE）自部署，RAG 用本地 GPU，其余调用云端接口</td><td data-label="结果">5 个应用的时间主要或大致一半花在模型之外；桌面操作 Agent 的沙箱超过 70%，自动做机器学习实验的 Agent 约 90% 花在运行实验上</td></tr></tbody></table></div>
+<p>（<strong>基准</strong>指大家公用的一组标准任务，方便比较。<strong>沙箱</strong>是隔离的运行环境，Agent 在里面执行命令，不影响外部系统。）</p>
+<p>这三项研究不矛盾，只是测的东西不同。以下是我的判断：一项训练实验本来就要跑很久，所以模型占比小；读文件、改代码这类工具很快，模型占比就大。部署方式也有影响：Yuan 等的表格显示，单个请求的生成速度只有每秒约 30 个 token，模型慢，占比自然高。统计口径也不同：Yuan 等把子 Agent 的运行时间算进了工具时间，所以它的“工具占比”不全是工具自身的耗时。</p>
+<p>Chang 等把这一点写成了公式 <code>Y = Φ(W, S)</code>：测到的结果 Y 同时取决于负载 W（任务、工具、模型、<strong>编排方式</strong>，也就是多个步骤和工具如何组织）和服务系统 S（硬件、各组件的运行方式、部署位置）。他们的结论是，瓶颈不是应用本身的属性，而是在某种部署和负载下才出现的结果。他们也批评了此前的测量研究（引用中包括上面的 Raj 等和 Yuan 等）：都只在一套固定环境上做，测到的瓶颈可能只属于那套环境。</p>
+<p>只改任务也会这样。Chang 等让同一个 Claude Code 处理六类请求，有的类别模型最高占 90%，有的类别工具最高占 84%。RAG 这种流程固定的应用也一样：文档小时瓶颈在写入向量数据库，文档大时变成文本转向量（文档大小从 64 KB 到 2048 KB）。所以他们认为应用级的平均值会掩盖这种变化。Choi 等（arXiv 2609.19947）的摘要也报告，模型响应更快或 CPU 核心更多，并不总能让 Agent 变快，这一篇我只读了摘要。</p>
+<p><strong>对你的意义。</strong> 这正是 2.3 节那条结论的边界。别记“模型占百分之多少”，这个数字离开任务和部署方式就没有意义。一个读写文件为主、调用慢模型的 Agent，确实主要在等模型；一个要跑测试、开浏览器、查大型向量库的 Agent，就不一定了。判断的方法是给模型、工具、检索分别计时，也就是 2.8 节 <code>timed</code> 的用途，并且要看每个请求的分布，不能只看总平均。</p>
+<h3>研究二：模型服务里的内存层次</h3>
+<p><strong>对应基础：</strong> 2.2 节的存储层次和局部性。第 7 章会详细讲下面的 <strong>KV 缓存</strong>，这里只需要知道：模型生成下一个 token 时，要用到前面所有 token 的中间结果。把这些结果保存下来就不用重算，保存它们的内存就是 KV 缓存。它会随着对话变长而增长，并且占用大量显存。</p>
+<p><strong>vLLM 和 PagedAttention（Kwon 等，SOSP 2023）。</strong> 当时的系统中，每个请求的 KV 缓存又大、大小又不断变化，内存被<strong>碎片</strong>（空闲内存被切成很多小段，放不下需要连续存放的大块数据）和重复数据大量浪费，能同时处理的请求数因此受限。他们借鉴了操作系统几十年前就有的<strong>虚拟内存和分页</strong>（第 5 章），把缓存切成固定大小的块，不要求连续存放。结果是 KV 缓存的内存浪费接近于零，相同延迟下<strong>吞吐量</strong>（单位时间处理的请求数）提高到 2 到 4 倍。这个例子很能说明基础知识的价值：解决前沿问题的，是一个操作系统教材里的经典思想。</p>
+<p><strong>UNISON（He 等，2026）。</strong> 这篇论文关注 Agent 带来的新问题。多轮对话也保留 KV 缓存，但对话的停顿之后用户可能不再回来；Agent 等工具时几乎一定会回来，而且很多会话同时占着同一块内存。现有的策略看到一段时间没有动静，就可能把它当成可以丢弃的冷数据，等工具返回后只能重算。他们设计了一个调度器，根据 Agent 的等待规律决定谁留在快速存储中。</p>
+<p>实验用模拟器回放 6 组由公开基准构造的单 Agent 轨迹（1415 个会话、33596 轮）。和常用的 LRU 策略（优先淘汰最久未访问的数据）相比，<strong>命中率</strong>（需要的数据恰好在缓存中的比例）高 0.3 到 23.1 个百分点，平均内存访问时间降低 22% 到 51%。在长任务轨迹上，当额外计算恰好影响延迟时，<strong>首 token 延迟</strong>（从发出请求到收到第一个 token 的时间）降低 58% 到 89%。</p>
+<p><strong>局限。</strong> 这是未注明发表信息的论文，上面的数字来自模拟器。放到真实的 vLLM 上，论文只验证了其中的淘汰策略，收益小得多：命中率高 1.6 到 3.4 个百分点，平均首 token 延迟降低 1% 到 35%；还有一组配置的命中率反而下降 6.6 个百分点。论文的硬件部分也只是设计层面的结果。所以这项研究的问题值得关注，具体收益不能照搬。</p>
+<p><strong>对你的意义（我的判断）。</strong> 云端模型的<strong>提示缓存</strong>（服务方保存前面内容的计算结果，下次请求相同前缀时可以复用）有类似的问题。如果工具运行时间比缓存保留时间还长，下一步就可能失去缓存，费用和延迟都会上升。第 12 章讨论上下文时会展开，并用当时的接口文档核实。</p>
+<p><strong>缓存有多重要（Yuan 等，同上）。</strong> Agent 每一轮都要把全部历史重新发给模型，但大部分内容上一轮已经算过。模型处理输入、算出 KV 的阶段叫<strong>预填充</strong>（prefill），逐个生成输出 token 的阶段叫<strong>解码</strong>（decode）。这篇论文在缓存不被挤掉的条件下测得：缓存命中率 84.6–99.5%，模型时间的 91.0–98.6% 花在解码上。也就是说，只要缓存还在，长历史在时间上的代价并不高，不过内存占用仍在增长。</p>
+<p>但这个条件很脆弱。他们逐步提高同时运行的 Agent 数量，结果如下：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">基准</th><th scope="col">最大并发</th><th scope="col">前缀缓存命中率</th><th scope="col">预填充占请求时间</th><th scope="col">每个请求的生成速度（token/秒）</th></tr></thead><tbody><tr><td data-label="基准">Terminal-Bench 2.0（终端操作）</td><td data-label="最大并发">15</td><td data-label="前缀缓存命中率">98.85%</td><td data-label="预填充占请求时间">4.42%</td><td data-label="每个请求的生成速度（token/秒）">30.08</td></tr><tr><td data-label="基准">Terminal-Bench 2.0（终端操作）</td><td data-label="最大并发">20</td><td data-label="前缀缓存命中率">16.78%</td><td data-label="预填充占请求时间">8.38%</td><td data-label="每个请求的生成速度（token/秒）">16.96</td></tr><tr><td data-label="基准">Terminal-Bench 2.0（终端操作）</td><td data-label="最大并发">25</td><td data-label="前缀缓存命中率">19.21%</td><td data-label="预填充占请求时间">7.81%</td><td data-label="每个请求的生成速度（token/秒）">10.30</td></tr><tr><td data-label="基准">DABStep（数据分析）</td><td data-label="最大并发">5</td><td data-label="前缀缓存命中率">98.53%</td><td data-label="预填充占请求时间">5.07%</td><td data-label="每个请求的生成速度（token/秒）">34.13</td></tr><tr><td data-label="基准">DABStep（数据分析）</td><td data-label="最大并发">10</td><td data-label="前缀缓存命中率">25.17%</td><td data-label="预填充占请求时间">6.57%</td><td data-label="每个请求的生成速度（token/秒）">22.21</td></tr><tr><td data-label="基准">DABStep（数据分析）</td><td data-label="最大并发">15</td><td data-label="前缀缓存命中率">26.60%</td><td data-label="预填充占请求时间">7.27%</td><td data-label="每个请求的生成速度（token/秒）">14.82</td></tr></tbody></table></div>
+<p>命中率是断崖式下跌。这种现象叫<strong>抖动</strong>（thrashing）：内存放不下所有正在用的数据，数据刚写进去就被挤出去，用到时只能重新算。第 5 章讲操作系统时还会遇到它。</p>
+<p>这张表还有两点值得细看。第一，预填充自身仍不到请求时间的 10%，论文认为更重要的代价是额外的预填充拖慢了同批正在生成的请求，生成速度最多下降 66%。第二，命中率跌完以后，并发再加，生成速度还在降，比如从 20 到 25 时命中率略有回升，速度却继续下降。所以速度下降不全是缓存失效造成的，并发增加本身也有影响（这是我的推断）。</p>
+<p><strong>命中率为什么会塌：工作集（Shao 等，EfficientAgent，arXiv 2609.33762，页面未注明发表信息）。</strong> GPU 内存（显存）不够时，一个常见办法是把 KV 缓存转存到 CPU 内存，用时再读回来。在他们测的 H20 GPU 上，读回一个 token 的 KV 比重算至少便宜 6 倍，看起来转存应该很划算。可实际结果并不一致：转存在 RTX 3090 GPU 上让任务变快，在 H800 GPU 上的每次运行都变慢（用时是不转存的 1.08 到 1.87 倍），在 H20 上，CPU 内存层太小时没有变快。</p>
+<p>论文给出两个因素。一是硬件：H800 的算力相对于它和 CPU 之间的传输带宽太高（每传输一字节对应的峰值算力是另外两种 GPU 的约 7 倍），重算很快，读回就不划算了。二是容量相对于工作集的大小，这是下面要讲的。</p>
+<p>第二个因素用到了两个几十年前的概念。一个是 Denning 1968 年提出的<strong>工作集</strong>：一个程序近期会反复用到的那部分数据。多个程序的工作集加起来超过内存时，系统就会抖动。另一个是 Mattson 等 1970 年提出的<strong>栈距离</strong>：同一份数据前后两次被使用之间，还用到了多少<strong>不同的</strong>其他数据（重复用的只算一次）。对 LRU 策略来说，栈距离小于缓存容量，数据就还在；否则就已经被淘汰。</p>
+<p>上面 Yuan 等的断崖，我认为可以用同样的思路理解，不过这是我的推断：那个实验只用显存，两篇论文的设置也不同。</p>
+<p>放到 Agent 上：当一个 Agent 等工具时，服务器在处理其他 Agent，它们的上下文会把旧数据挤出去。所以，一个 Agent 回来时缓存是否还在，不取决于它等了多久，而取决于这段时间里服务器处理了多少其他内容。假设有 A 个 Agent，平均上下文长 N 个 token，每个 token 的 KV 占 β 字节，那么缓存至少要装下其他 A−1 个 Agent 的上下文：</p>
+<pre><code class="language-text">需要的容量 ≈ (A − 1) × N × β</code></pre>
+<p>用论文的配置代入。β 由模型结构和 GPU 分摊方式决定，公式是 <code>β = 2 × 层数 × 每个头的维度 × 每个数的字节数 × max(1, ⌈KV 头数 ÷ GPU 数⌉)</code>，系数 2 是因为 K 和 V 各存一份。<strong>头</strong>是注意力机制的分组，第 7 章详讲，这里只把它当作模型的结构参数。⌈ ⌉ 表示向上取整。这里是 48 层、128 维、每个数 2 字节、4 个 KV 头、8 张 GPU，所以 ⌈4 ÷ 8⌉ = 1，β = 2 × 48 × 128 × 2 × 1 = 24576 字节 = 24 KiB。这批记录共 4427 次调用，每次的提示平均 33234 个 token。同时运行 A = 16 个 Agent：</p>
+<pre><code class="language-text">15 × 33234 × 24576 字节 ≈ 1.225 × 10^10 字节 ≈ 11.4 GiB（每张 GPU）</code></pre>
+<p>然后他们固定显存里的缓存，只改变 CPU 内存层的容量，回放完全相同的调用记录：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">每张 GPU 配的 CPU 内存层</th><th scope="col">工作集估算 ÷ CPU 内存层容量</th><th scope="col">需要重算的提示 token</th><th scope="col">全部任务完成用时</th></tr></thead><tbody><tr><td data-label="每张 GPU 配的 CPU 内存层">不用这一层</td><td data-label="工作集估算 ÷ CPU 内存层容量">不适用</td><td data-label="需要重算的提示 token">约 8970 万</td><td data-label="全部任务完成用时">212 分钟</td></tr><tr><td data-label="每张 GPU 配的 CPU 内存层">5 GiB</td><td data-label="工作集估算 ÷ CPU 内存层容量">2.3</td><td data-label="需要重算的提示 token">7670 万</td><td data-label="全部任务完成用时">209 分钟</td></tr><tr><td data-label="每张 GPU 配的 CPU 内存层">10 GiB</td><td data-label="工作集估算 ÷ CPU 内存层容量">1.1</td><td data-label="需要重算的提示 token">2350 万</td><td data-label="全部任务完成用时">161 分钟</td></tr><tr><td data-label="每张 GPU 配的 CPU 内存层">20 GiB</td><td data-label="工作集估算 ÷ CPU 内存层容量">0.57</td><td data-label="需要重算的提示 token">530 万</td><td data-label="全部任务完成用时">128 分钟</td></tr></tbody></table></div>
+<p>论文把 5 到 20 GiB 之间称为过渡区，效果在比值接近 1 时明显好转；20 GiB 之后再加容量，重算量基本不再下降。他们在跑 10、20、80 GiB 之前就记录了预测（依据 5 和 40 GiB 两次参考运行的调用顺序）：20 和 80 GiB 的预测很准，10 GiB 实际重算 2353 万，比预测的 2764 万到 3120 万更少。</p>
+<p>5 GiB 那一行值得细看：重算少了约 14%，用时却几乎没变。这时 79.2% 写进去的数据，还没等到下次使用就被淘汰了，每读回 1 个 token 要写入 6.5 个。这引出一个反直觉的结论：缓存太小时，少写反而更好。他们据此设计了一条规则：判断容量不够且已在淘汰时，停止写入大段已被淘汰的内容，把位置留给下一轮还能用上的历史开头部分。</p>
+<p>另一个办法是减少同时运行的 Agent。同样不加 CPU 内存层，把 A 从 16 减到 8，工作集估算从 11.4 降到 5.3 GiB，用时从 212 分钟降到 159 分钟。</p>
+<p><strong>局限。</strong> 这是回放实验，而且集中在一种编程 Agent、一种模型和 H20 上（另有两种 GPU 和第二个模型的比较）。公式只是估算规模，假设队列一直满、前缀共享很少、上下文长度相近；论文的预测用的是根据调用记录计算栈距离的方法，不是这个公式。Yuan 等的并发实验也只用了一个模型和两组基准，且明确假设缓存失效后重新计算，没有使用转存。断崖位置取决于显存和上下文长度，15 或 5 这样的并发数不能照搬。</p>
+<p><strong>同方向的其他工作。</strong> 谷歌学术上这个方向已经有不少论文，引用较多的有 Continuum（Li 等，arXiv 2511.02230，谷歌学术显示引用 84 次，2026-11-02 查询）：为等工具的请求设定保留时限，到时自动释放；KVFlow（Pan 等，收录于 NeurIPS 论文集，引用 94 次）：提前根据工作流判断哪个 Agent 快要运行，保留并预先加载它的缓存。MORI（Xia 等，arXiv 2606.00866）按空闲程度把 Agent 排序，决定谁留在显存。这三篇我只读了摘要，它们的提升数字都来自各自的实验条件，这里不转述，第 7 章和第 12 章需要时再读原文。</p>
+<p><strong>对你的意义（我的判断）。</strong> 即使你只调用云端接口、不自己部署模型，也有两条可以直接用：</p>
+<ul><li><strong>历史消息只追加，不改写前面的内容。</strong> 缓存按前缀匹配，开头改了，后面没变的内容也用不上缓存。Chang 等测到，系统提示固定、只追加历史的应用命中率最高到 99%，每轮重排或动态换入上下文的应用可能只有 1% 甚至更低。Shao 等的附录比较了三种压缩历史的方法（RTX 3090、只用显存中的前缀缓存）：不压缩时命中率 96.50%，截断事件后降到 60.85%，遮蔽工具结果后降到 50.80%，用模型做摘要仍有 92.15%；但三种方法都让单个任务的推理时间变长。所以压缩上下文是有代价的取舍，而且方法之间差别很大，第 12 章详讲。2.8 节的 <code>Conversation</code> 用 <code>append</code> 追加，正好符合这一点。</li><li><strong>自部署模型时，不要只看显存够不够单个请求。</strong> 并发是按“所有 Agent 的上下文总量”来算的。上线前要逐步加并发，同时观察缓存命中率，留意断崖。</li></ul>
+<p>云端模型的提示缓存内部如何实现，服务方不一定公开，上面第一条是根据前缀匹配的原理推断的，第 12 章会用当时的接口文档核实。</p>
+<p>如果你想了解全貌，可以看 Pan 和 Li 2025 年的综述 <em>A Survey of LLM Inference Systems</em>（arXiv 2506.21901，全文已抓取，我没有通读）。</p>
+<h3>研究三：Python 解释器本身在变</h3>
+<p><strong>对应基础：</strong> 2.3 节的字节码和解释开销。</p>
+<p>本章做实验用的是 Python 3.12，但语言本身一直在变。下面三件事来自 Python 官方文档和 <strong>PEP</strong>：</p>
+<p><strong>自适应解释器（PEP 659，已完成）。</strong> 2.3 节说过，<code>BINARY_OP</code> 每次都要判断类型，这是开销的来源之一。但实际程序中，一处代码遇到的类型通常是稳定的。这项设计的思路是：执行几次后，把通用指令替换成针对当前类型的快速版本；如果类型变了，再退回通用版本。第 2.3 节看到的 <code>00 00</code> 内联缓存，就是存放这些信息的地方。PEP 说实验显示最多提速 50%，同时承认具体数字很难给出，因为取决于程序。</p>
+<p><strong>JIT 编译器（PEP 744，草案）。</strong> <strong>JIT（just-in-time，即时编译）</strong>指在程序运行时把代码编译成机器码，这是 2.3 节编译和解释之外的第三条路。CPython 已经有实验性的 JIT，但 PEP 明确说它不是“神奇的提速机器”，也不应该用于生产环境，转正的条件之一是性能提升约 5%。</p>
+<p><strong>去掉全局解释器锁（PEP 703、PEP 779）。</strong> <strong>线程</strong>是同一个进程内可以各自执行的控制流（第 5 章详讲）。CPython 传统上有一把<strong>全局解释器锁（GIL）</strong>，同一时刻只允许一个线程执行 Python 字节码，所以多线程不能同时利用多个 CPU 核心来运行 Python 代码。第 10 章会详讲它的影响。Python 3.14 开始，没有这把锁的版本成为官方支持的可选版本，单线程程序的性能代价约为 5% 到 10%，具体取决于平台和编译器。</p>
+<p><strong>无 GIL 版到底怎么样（Montoya Salazar，arXiv 2603.04782）。</strong> 这位独立研究者在一台笔记本上比较了 Python 3.14.2 的两个版本。这台电脑有 6 个物理核心（真实的处理器核心）。下表的比值是“无 GIL 版 ÷ 普通版”，用时比值小于 1 表示无 GIL 版更快；内存指进程实际占用的物理内存：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">负载</th><th scope="col">线程数</th><th scope="col">用时比值</th><th scope="col">内存比值</th></tr></thead><tbody><tr><td data-label="负载">NumPy 向量计算（Python 层不开线程，底层库自己用多核）</td><td data-label="线程数">不适用</td><td data-label="用时比值">约 1.00</td><td data-label="内存比值">约 1.00</td></tr><tr><td data-label="负载">纯 Python 冒泡排序（单线程）</td><td data-label="线程数">1</td><td data-label="用时比值">约 1.33 到 1.35</td><td data-label="内存比值">约 1.23 到 1.24</td></tr><tr><td data-label="负载">纯 Python 素数筛（单线程）</td><td data-label="线程数">1</td><td data-label="用时比值">约 1.13 到 1.17</td><td data-label="内存比值">约 1.12 到 1.19</td></tr><tr><td data-label="负载">多线程解析 JSON，各线程处理独立数据</td><td data-label="线程数">4</td><td data-label="用时比值">0.31</td><td data-label="内存比值">1.08</td></tr><tr><td data-label="负载">多线程解析 JSON，各线程处理独立数据</td><td data-label="线程数">12</td><td data-label="用时比值">0.28</td><td data-label="内存比值">1.08</td></tr><tr><td data-label="负载">多线程反复创建字符串，写入同一个共享列表</td><td data-label="线程数">1</td><td data-label="用时比值">5.22</td><td data-label="内存比值">2.31</td></tr><tr><td data-label="负载">多线程反复创建字符串，写入同一个共享列表</td><td data-label="线程数">4</td><td data-label="用时比值">4.52</td><td data-label="内存比值">2.28</td></tr><tr><td data-label="负载">多线程反复创建字符串，写入同一个共享列表</td><td data-label="线程数">12</td><td data-label="用时比值">12.18</td><td data-label="内存比值">2.31</td></tr></tbody></table></div>
+<p>三种情况对应三个结论。计算不在 Python 里的，用时没有变化，这正是 2.3 节的分析。各线程处理独立数据的，确实能用上多核，但作者也指出超过 6 个线程后提升有限，因为物理核心只有 6 个。线程反复修改同一个容器的最差：比值在 4 个线程前略降，8 个线程起明显上升，12 个线程时用时是普通版的 12 倍。</p>
+<p>你可能会问：锁不是去掉了吗？去掉的是全局那一把锁，无 GIL 版换成了每个对象各有一把小锁。<strong>同步</strong>指让多个线程按规则访问同一份数据，<strong>锁竞争</strong>指多个线程等同一把锁。但这一组只有 1 个线程时就已经慢了 5 倍多，所以不能全归因于锁竞争。作者的解释是对象管理和同步的额外开销，线程多了以后再叠加锁竞争。</p>
+<p><strong>局限。</strong> 这是未注明发表信息的论文，只在一台笔记本上测，作者自己也说结果不一定适用于其他平台。3.14.2 是第一个不再标注为实验性的无 GIL 版本，以后性能可能变化。单线程小循环的代价明显高于官方数字：论文测到冒泡排序慢 33–35%，曼德勃罗分形计算（表里没列）慢 40–43%，而论文引用的官方指南在 pyperformance 这套标准测试上报告平均慢约 1% 到 8%，上文的 3.14 更新说明则写 5% 到 10%。我的推测是这些小循环不能代表一般程序，论文没有查明原因。它也没有和多进程比较，第 10 章讲并发时要把这条路一起考虑。</p>
+<p><strong>对你的意义（我的判断）。</strong> 这些改进都有价值，但数量级和 2.2 节的差距无法相比：解释器快 50%，也改变不了等几秒模型响应的事实。解释器提速只影响纯 Python 的计算部分，C 或 C++ 实现的工具基本不受益。去掉 GIL 影响的则是多线程能否真正并行，研究一的作者就提到因为 GIL 才改用多进程。去掉 GIL 还有一个隐藏的代价：许多 C 扩展要适配，不是升级版本就能用。选择版本前要先检查依赖。</p>
+<h3>这一节的阅读范围</h3>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">来源</th><th scope="col">状态</th><th scope="col">我读到的程度</th></tr></thead><tbody><tr><td data-label="来源">Raj 等 2511.00739</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、引言、延迟分析部分</td></tr><tr><td data-label="来源">Kwon 等 2309.06180</td><td data-label="状态">SOSP 2023</td><td data-label="我读到的程度">摘要和引言</td></tr><tr><td data-label="来源">He 等 2609.09643</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、引言、实验设置和真实系统验证部分</td></tr><tr><td data-label="来源">Pan、Li 2506.21901</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">仅摘要片段</td></tr><tr><td data-label="来源">Yuan 等 2605.26297</td><td data-label="状态">作者在 arXiv 标注 IISWC 2026；我没有到会议官网核对</td><td data-label="我读到的程度">摘要、引言、方法、运行时间分析（含抖动表）、局限部分</td></tr><tr><td data-label="来源">Chang 等 2608.15127</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、引言、第 2 到 3 节、第 4.1 到 4.3 节开头、第 6 节开头和 6.1 节的请求部分；其余没读</td></tr><tr><td data-label="来源">Shao 等 2609.33762</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、第 1 到 4 节、第 5.1 到 5.3 节、5.7 节的结论段、附录 G；其余附录没读</td></tr><tr><td data-label="来源">Montoya Salazar 2603.04782</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、结果表（第 1 到 8 张）、结果中与上文有关的段落、效度威胁部分</td></tr><tr><td data-label="来源">Choi 等 2609.19947；Li 等 2511.02230；Pan 等 2507.07400；Xia 等 2606.00866</td><td data-label="状态">Pan 等来自 NeurIPS 论文集，其余页面未注明</td><td data-label="我读到的程度">仅摘要</td></tr><tr><td data-label="来源">PEP 659</td><td data-label="状态">状态：Final</td><td data-label="我读到的程度">摘要和动机部分</td></tr><tr><td data-label="来源">PEP 744</td><td data-label="状态">状态：Draft</td><td data-label="我读到的程度">动机和规范部分</td></tr><tr><td data-label="来源">PEP 779、Python 3.14 更新说明</td><td data-label="状态">状态：Final</td><td data-label="我读到的程度">相关段落</td></tr><tr><td data-label="来源">PEP 703</td><td data-label="状态">已抓取</td><td data-label="我读到的程度">只引用标题和 3.14 更新说明中的相关内容，未通读</td></tr></tbody></table></div>
+<p><strong>检索方式。</strong> 2026-11-02 用谷歌学术和 OpenAlex（一个公开的学术文献索引）检索了三个方向：Agent 的资源测量、KV 缓存调度、无 GIL 和 JIT 的评测，每个方向只看了第一页结果，所以不是系统综述。JIT 方向没有找到值得单独讲的 CPython 实测论文。发表信息来自论文页面和索引；大多数论文是新近的预印本，没有经过同行评审，引用次数会随时间变化。</p>
+<h2 id="section-12">2.12 知识串联</h2>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">线索</th><th scope="col">本章的表现</th><th scope="col">前后的联系</th></tr></thead><tbody><tr><td data-label="线索"><strong>位数和容量有限</strong></td><td data-label="本章的表现">指针占 8 字节；对象头 16 字节；递归上限</td><td data-label="前后的联系">第 1 章的位数；第 4 章的数据结构开销；第 12 章的上下文窗口</td></tr><tr><td data-label="线索"><strong>局部性和缓存</strong></td><td data-label="本章的表现">CPU 缓存、硬件预取、工作集和抖动</td><td data-label="前后的联系">第 4 章的数据结构选择；第 5 章的虚拟内存；第 7 章的 KV 缓存；第 12 章的提示缓存；第 14 章的索引</td></tr><tr><td data-label="线索"><strong>等待和计算要分开看</strong></td><td data-label="本章的表现">墙钟时间、CPU 时间、阿姆达尔定律</td><td data-label="前后的联系">第 5 章线程如何等待；第 10 章的并发；第 20 章的性能监控</td></tr><tr><td data-label="线索"><strong>引用决定共享和生命周期</strong></td><td data-label="本章的表现">名字、引用、深浅拷贝、泄漏</td><td data-label="前后的联系">第 3 章的类和数据类；第 10 章的竞态；第 12 章的记忆管理</td></tr><tr><td data-label="线索"><strong>调用栈记录程序走到了哪里</strong></td><td data-label="本章的表现">traceback、递归</td><td data-label="前后的联系">第 3 章的异常；第 9 章的 Agent 循环；第 20 章的链路追踪</td></tr><tr><td data-label="线索"><strong>测量本身可能出错</strong></td><td data-label="本章的表现">CPU 时间分辨率；缓存实验写错</td><td data-label="前后的联系">第 1 章的换行符；第 18、19 章的测试和评测</td></tr></tbody></table></div>
+<p>第 3 章会在这个基础上系统讲 Python 语言：本章的引用模型解释了可变对象和不可变对象的行为，栈帧解释了异常如何传播，字节码则解释了函数、类和装饰器在运行时究竟是什么。</p>
+<h2 id="section-13">2.13 权威书籍</h2>
+<p>有中文版的优先读中文版。我核实了 OSTEP 网站可访问，也读取了 Python 官方文档和 PEP。其他书的章节和中文版信息主要来自我的记忆，阅读前请对照目录确认。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">书或文献</th><th scope="col">读哪里</th><th scope="col">为什么读</th></tr></thead><tbody><tr><td data-label="书或文献">Bryant、O'Hallaron《深入理解计算机系统》</td><td data-label="读哪里">第 3 章程序的机器级表示；第 6 章存储器层次结构</td><td data-label="为什么读">第 6 章是本章 2.2 节最好的扩展阅读，含许多动手实验</td></tr><tr><td data-label="书或文献">Patterson、Hennessy《计算机组成与设计》</td><td data-label="读哪里">处理器和存储层次的章节</td><td data-label="为什么读">从硬件设计者的视角看 CPU</td></tr><tr><td data-label="书或文献">Hennessy、Patterson《计算机体系结构：量化研究方法》</td><td data-label="读哪里">第 1 章</td><td data-label="为什么读">阿姆达尔定律的标准出处之一，属于进阶读物</td></tr><tr><td data-label="书或文献">Ramalho《流畅的 Python》</td><td data-label="读哪里">对象引用、可变性和垃圾回收一章</td><td data-label="为什么读">和 2.5 节完全对应</td></tr><tr><td data-label="书或文献">Anthony Shaw，<em>CPython Internals</em></td><td data-label="读哪里">字节码和解释器部分</td><td data-label="为什么读">想看 CPython 源码时的导读</td></tr><tr><td data-label="书或文献">Gorelick、Ozsvald《高性能 Python》</td><td data-label="读哪里">性能分析和列表一章</td><td data-label="为什么读">怎样测量 Python 程序的时间和内存</td></tr><tr><td data-label="书或文献">Arpaci-Dusseau《操作系统导论》（OSTEP）</td><td data-label="读哪里">虚拟化部分</td><td data-label="为什么读">网上可免费读英文版，也是第 5 章的主要参考</td></tr><tr><td data-label="书或文献">Python 官方文档</td><td data-label="读哪里"><code>dis</code>、<code>tracemalloc</code>、数据模型</td><td data-label="为什么读">用到时查阅</td></tr></tbody></table></div>
+<p><strong>建议的顺序：</strong> 先读《流畅的 Python》的引用一章，它对你日常写代码帮助最直接；再读《深入理解计算机系统》第 6 章。</p>
+<h2 id="section-14">章末自查（可选）</h2>
+<details>
+<summary>1. Python 字节码和机器码有什么区别？谁执行它们？</summary>
+<p>机器码由 CPU 直接执行，和 CPU 架构有关。字节码是为 Python 虚拟机设计的中间指令，由 CPython 解释执行，CPython 本身则是编译好的机器码。</p>
+</details>
+<details>
+<summary>2. 一次 Agent 步骤 8 秒，其中 Python 计算占 40 毫秒。把这部分优化到原来的 1/10，总耗时变为多少？节省多少比例？</summary>
+<p>p = 0.04/8 = 0.005，k = 10。新耗时比例 = 0.995 + 0.0005 = 0.9955，即 7.964 秒，节省 36 毫秒，约 0.45%。</p>
+</details>
+<details>
+<summary>3. 为什么 1536 维向量用 Python 列表存放时，每个分量约占 32 字节？</summary>
+<p>列表中一个指针 8 字节，指向一个独立的浮点对象。浮点对象有 16 字节对象头加 8 字节数值，共 24 字节。合计约 32 字节。</p>
+</details>
+<details>
+<summary>4. 下面的代码有什么问题？<code>child = list(parent_messages); child[0][&quot;content&quot;] = &quot;新的系统提示&quot;</code></summary>
+<p><code>list()</code> 是浅拷贝，两个列表共享内部字典。修改 <code>child[0]</code> 的内容也改变了 <code>parent_messages[0]</code>。需要深拷贝，或者创建新字典替换 <code>child[0]</code>：<code>child[0] = {**child[0], &quot;content&quot;: &quot;新的系统提示&quot;}</code>。</p>
+</details>
+<details>
+<summary>5. traceback 的最后几帧都在模型 SDK 内部，错误信息是参数不合法。怎样排查？</summary>
+<p>先读最后一行的错误信息，再从下往上找到第一个属于你自己代码的栈帧，查看你传给 SDK 的参数。错误虽然在 SDK 内部抛出，原因通常是调用方传入的内容。SDK 自身有错误的可能性也有，但要在排除调用方问题之后再考虑。</p>
+</details>
+<details>
+<summary>6. 你的 Agent 总耗时 10 秒。分段计时显示：模型调用 1.5 秒，向量检索 8 秒，其余 0.5 秒。应该先升级到更快的模型，还是先处理检索？</summary>
+<p>先处理检索。设它占比 p = 0.8，即使模型快 10 倍，总耗时也只能从 10 秒降到约 8.65 秒；而如果检索快 10 倍，总耗时降到 2.8 秒。这也是 2.11 节研究一的意思：瓶颈要测出来，不能假定一定在模型上。</p>
+</details>
+<details>
+<summary>7. 服务运行一天后，操作系统显示内存持续升高。能直接断定内存泄漏吗？下一步怎么做？</summary>
+<p>不能。内存分配器可能保留释放的空间，缓存也可能尚未达到稳定状态。要用 <code>tracemalloc</code> 等工具比较不同时间点的分配情况，找出持续增长的位置。重点检查按会话保存的字典、没有上限的缓存，以及保留完整请求和响应的日志。</p>
+</details>
+<h2 id="section-15">参考来源</h2>
+<p><strong>论文（arXiv 编号）：</strong> Raj 等 2511.00739；Kwon 等 2309.06180；He 等 2609.09643；Pan、Li 2506.21901；Yuan 等 2605.26297；Chang 等 2608.15127；Shao 等 2609.33762；Montoya Salazar 2603.04782；Choi 等 2609.19947；Li 等 2511.02230；Pan 等 2507.07400；Xia 等 2606.00866。Denning（1968）和 Mattson 等（1970）是通过 Shao 等的论文引述的，我没有读原文；官方无 GIL 指南的 1% 到 8% 是通过 Montoya Salazar 的论文引述的。</p>
+<p><strong>Python 文档和提案：</strong> PEP 659、PEP 703、PEP 744、PEP 779 和 Python 3.14 更新说明已读取相关部分；<code>dis</code>、<code>sys</code>、<code>gc</code>、<code>tracemalloc</code>、<code>copy</code> 模块文档和 PEP 393 写作时未逐条核对原文，依据公认知识。</p>
+<p><strong>其他公认知识：</strong> 存储程序结构、存储层次和局部性、阿姆达尔定律（G. Amdahl，1967）。2.2 节的耗时表是业界常用的量级估算，不是本机测量值。</p>
+<p><strong>真实问题：</strong> 2.6 节的 <code>RecursionError</code> 漏洞来自本书第 1 章的示例代码，在写作第 2 章时发现。</p></main></div></body></html>

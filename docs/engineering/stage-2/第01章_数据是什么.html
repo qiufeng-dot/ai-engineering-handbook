@@ -1,0 +1,563 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>第 1 章 数据：计算机如何表示信息｜开发学习</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f5f4ef;color:#202b29;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:19px;line-height:1.92}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a16b12;outline-offset:4px}.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:8px}.top{max-width:1240px;margin:auto;padding:24px 28px;border-bottom:1px solid #d7d9d1;display:flex;justify-content:space-between;gap:24px;align-items:center}.brand{font-weight:700;text-decoration:none;font-size:21px}.topnav{font-size:16px;display:flex;gap:22px;flex-wrap:wrap}.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:38px;padding:36px 28px 64px}.rail{font-size:16px;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:14px}.rail h2{font-size:17px;margin:0 0 15px}.rail ol{list-style:none;margin:0;padding:0}.rail li{margin:0 0 8px}.rail a{display:block;line-height:1.65;text-decoration:none;padding:8px 10px;border-left:3px solid transparent}.rail a[aria-current=page]{background:#fff;border-color:var(--accent);font-weight:700}.rail .num{display:block;font-size:12px;letter-spacing:1px;color:#66746c}.paper{min-width:0;background:#fff;padding:36px 44px 44px;border:1px solid #e0e1da;border-radius:8px}h1{font-size:35px;line-height:1.5;letter-spacing:-.5px;margin:10px 0 28px;overflow-wrap:anywhere}h2{font-size:26px;line-height:1.55;margin:46px 0 18px;padding-top:9px;border-top:1px solid #e3e5dd}h3{font-size:22px;line-height:1.65;margin:28px 0 12px}p{margin:0 0 21px}li{margin-bottom:8px}.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--accent);margin:0 0 10px}.lede{font-size:22px;color:#44594f}.meta{font-size:15px;color:#59675f}.toc{background:#f4f6f1;border:1px solid #dfe4da;padding:13px 18px;margin:24px 0 32px;border-radius:6px}.toc summary{cursor:pointer;font-size:17px;font-weight:600}.toc ol{font-size:16px;padding-left:24px;line-height:1.8}.equation{background:#f1f5f1;border-left:4px solid var(--accent);padding:20px 22px;margin:24px 0;font-family:"Cambria Math","Microsoft YaHei",serif;font-size:20px;overflow-wrap:anywhere;line-height:2}pre{background:#f1f3ef;border:1px solid #d7ded4;padding:18px;overflow-x:auto;font-size:15px;line-height:1.8}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.88em;overflow-wrap:anywhere}blockquote{border-left:4px solid #b6c1ae;margin:24px 0;padding:10px 22px;color:#4d5d52}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.75}th,td{border:1px solid #d8ddd4;text-align:left;vertical-align:top;padding:12px 13px;overflow-wrap:anywhere}th{background:#edf2ec;font-weight:700}tbody tr:nth-child(even){background:#fafbf8}.pager{display:flex;justify-content:space-between;gap:22px;padding-top:26px;margin-top:44px;border-top:1px solid #dce0d7;font-size:16px}.pager a{max-width:48%}.end{max-width:1240px;padding:0 28px 36px;margin:auto;color:#637067;font-size:14px}.cards{list-style:none;padding:0;display:grid;gap:15px}.cards li{margin:0;padding:19px 21px;border:1px solid #dce1d7;border-radius:6px}.cards a{font-size:21px;font-weight:600;text-decoration:none}.cards small{display:block;color:#647066;font-size:14px}.notice{background:#f6f2e7;border-left:4px solid #a67a2e;padding:18px 22px;font-size:17px;margin:24px 0}details>summary{cursor:pointer}.source-hash{font-size:12px;word-break:break-all}@media(max-width:1000px){.layout{grid-template-columns:210px minmax(0,1fr);gap:24px;padding:25px 20px}.paper{padding:28px}.rail{font-size:15px}h1{font-size:31px}}@media(max-width:760px){body{font-size:18px;line-height:1.9}.top{padding:20px;display:block}.topnav{margin-top:13px;gap:20px}.layout{display:block;padding:20px 12px}.rail{display:none}.paper{padding:23px 19px;border-radius:5px}h1{font-size:28px}h2{font-size:24px}h3{font-size:21px}.lede{font-size:20px}.equation{font-size:18px;padding:16px}.table-scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{border:1px solid #d8ddd4;margin-bottom:15px}td{border:0;border-bottom:1px solid #e3e8df;padding:10px 13px}td:last-child{border-bottom:0}td::before{content:attr(data-label);display:block;font-weight:700;color:#526557;font-size:14px}.pager{font-size:15px}.cards a{font-size:19px}}@media print{body{background:white;color:black;font-size:11pt;line-height:1.6}.top,.rail,.toc,.pager,.skip,.end{display:none}.layout{display:block;padding:0}.paper{padding:0;border:0}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}h3{font-size:13pt;break-after:avoid}.table-scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}.equation{break-inside:avoid}a{color:black}}.fig{margin:28px 0;padding:0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid #e0e3dc;border-radius:6px;background:#fff}.fig-narrow img{max-width:560px;width:100%}.fig figcaption,.figcap{font-size:15px;line-height:1.75;color:#4f5f56;text-align:left;margin-top:10px;padding:0 4px}.figcap{margin:-8px 0 24px}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 18px}.kanban .col{background:#f4f6f1;border:1px solid #dce1d7;border-radius:6px;padding:10px;min-height:150px}.kanban h4{margin:0 0 8px;font-size:15px;color:#33443b}.kanban p{margin:0 0 8px;background:#fff;border:1px solid #d8ddd4;border-radius:4px;padding:6px 8px;font-size:14px;line-height:1.5}.kanban .hot{background:#fbf1dc;border-color:#e2c98f}.kanban .done{background:#e5f2ea}
+details:not(.toc){border:1px solid #dfe4da;border-radius:6px;padding:10px 16px;margin:12px 0;background:#fafbf8}details:not(.toc)>summary{font-weight:600}details[open]:not(.toc)>summary{margin-bottom:10px}
+pre code{font-size:14px}
+@media(max-width:760px){.kanban{grid-template-columns:1fr 1fr}}
+
+.offline-note{font-size:.85em;opacity:.8;margin-inline:1rem}
+.offline-guide{font-size:.92em;color:var(--muted,#545e6a)}
+@media(max-width:760px){.rail{display:block;position:static;max-height:none;padding:10px 8px}.rail ol{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rail li{margin-bottom:0}.offline-note{margin-inline:0}}
+
+</style></head><body style="--accent:#1f5a8a"><a class="skip" href="#content">跳到正文</a><header class="top"><a class="brand" href="#book-chapters">开发学习 · 第二阶段：用 Python 做大模型应用与 Agent</a><span class="offline-note">离线 HTML · 六章放在同一文件夹可切换章节</span></header><div class="layout"><aside id="book-chapters" class="rail" aria-label="全书章节"><h2>阅读顺序</h2><ol><li><a href="%E7%AC%AC01%E7%AB%A0_%E6%95%B0%E6%8D%AE%E6%98%AF%E4%BB%80%E4%B9%88.html" aria-current="page"><span class="num">第 1 章</span>数据是什么</a></li><li><a href="%E7%AC%AC02%E7%AB%A0_%E7%A8%8B%E5%BA%8F%E6%80%8E%E4%B9%88%E8%BF%90%E8%A1%8C.html"><span class="num">第 2 章</span>程序怎么运行</a></li><li><a href="%E7%AC%AC03%E7%AB%A0_Python%E8%AF%AD%E8%A8%80.html"><span class="num">第 3 章</span>Python 语言</a></li><li><a href="%E7%AC%AC04%E7%AB%A0_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E5%A4%8D%E6%9D%82%E5%BA%A6.html"><span class="num">第 4 章</span>数据结构与复杂度</a></li><li><a href="%E7%AC%AC05%E7%AB%A0_%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.html"><span class="num">第 5 章</span>操作系统</a></li><li><a href="%E7%AC%AC06%E7%AB%A0_%E7%BD%91%E7%BB%9C%E4%B8%8EHTTP.html"><span class="num">第 6 章</span>网络与 HTTP</a></li></ol></aside><main class="paper" id="content"><p class="eyebrow">第一部分 · 从数据到第一次模型调用</p><h1>第 1 章 数据：计算机如何表示信息</h1><details class="toc"><summary>本章目录 · 17 节</summary><ol><li><a href="#section-1">1.1 基本模型：字节和解释规则</a></li><li><a href="#section-2">1.2 整数：有限位数和溢出</a></li><li><a href="#section-3">1.3 小数：浮点数</a></li><li><a href="#section-4">1.4 文字：字符集和编码</a></li><li><a href="#section-5">1.5 Token：模型看到的文字</a></li><li><a href="#section-6">1.6 JSON 和 Base64：模型接口上的数据</a></li><li><a href="#section-7">1.7 向量：大模型应用里最常见的数值数组</a></li><li><a href="#section-8">1.8 声音：从连续信号到字节</a></li><li><a href="#section-9">1.9 信息量、压缩和摘要</a></li><li><a href="#section-10">1.10 容量和速率的单位</a></li><li><a href="#section-11">1.11 示例系统：第一段代码</a></li><li><a href="#section-12">1.12 判断方法</a></li><li><a href="#section-13">1.13 前沿研究：这些基础问题怎样出现在今天的研究中</a></li><li><a href="#section-14">1.14 知识串联：这一章在全书中的位置</a></li><li><a href="#section-15">1.15 权威书籍：想读得更深，读什么</a></li><li><a href="#section-16">章末自查（可选）</a></li><li><a href="#section-17">参考来源</a></li></ol></details>
+<p class="offline-guide">配图与页面内演示随本文件打开。需要配套脚本的练习可结合正文示例自行复现。</p>
+<p>开发大模型应用时，下面这些问题很常见：</p>
+<ul><li>模型的流式回复里偶尔出现“�”，刷新后又正常。</li><li>一段中文的字符数和接口返回的 token 数对不上，成本估算总有偏差。</li><li>一百万条文本的向量，还没建索引就占了约 6 GB 内存。</li><li>工具参数在流式过程中解析失败，等全部收到又解析成功了。</li></ul>
+<p>它们看起来分属编码、模型、存储、协议和测试，却都可以用两条原理来分析：</p>
+<ol><li><strong>含义靠约定。</strong> 计算机里只有字节，字节的含义来自解释规则。两段程序对规则的理解不一致，就会出错。</li><li><strong>位数有限。</strong> 用多少位表示一个量，决定了它能表示的范围和精度，也决定了存储成本。</li></ol>
+<p>这一章先建立这两条原理，再依次分析整数、小数、文字、token、JSON、向量和声音。读完后，遇到上面这类问题时，你应该能先判断是规则不一致还是位数不够，再去找具体原因。章末的 1.13 节讲这些基础问题在今天的研究中怎样出现，1.14 节讲它们和全书的联系，1.15 节列出权威书籍。</p>
+<p><strong>实验环境：</strong> Python 3.12.10、Windows、64 位。实验结果摘录在正文中，教学算例另有标注。</p>
+<h2 id="section-1">1.1 基本模型：字节和解释规则</h2>
+<p><strong>位（bit）</strong>是信息的最小单位，只有 0 和 1 两种取值。硬件用两种物理状态实现它，比如电压的高和低。选择两种状态而不是十种，主要是出于可靠性：状态之间的差距越大，电路越不容易把噪声误判成另一个值，电路也更简单。</p>
+<p><strong>字节（byte）</strong>是 8 个连续的位，也是内存和文件中最小的寻址单位，即每个字节都有自己的位置编号。8 位有 2⁸ = 256 种组合。更一般地，n 位正好有 2ⁿ 种组合。这个简单的计数结论后面反复用到：<strong>位数一旦固定，能区分的状态数就固定了</strong>，溢出和精度损失都由此而来。</p>
+<h3>位置记数和十六进制</h3>
+<p>二进制和十进制都是<strong>位置记数法</strong>，每一位的权重由它的位置决定。十进制的 1000 写成二进制是 <code>1111101000</code>，因为：</p>
+<pre><code class="language-text">1000 = 512 + 256 + 128 + 64 + 32 + 8
+     = 2⁹ + 2⁸ + 2⁷ + 2⁶ + 2⁵ + 2³</code></pre>
+<p>二进制写起来太长，所以技术资料常用<strong>十六进制</strong>：每位取值 0–9、a–f，代表 0 到 15。一位十六进制正好对应 4 个二进制位，一个字节正好写成两位十六进制。这就是工具显示字节时总用它的原因：它和二进制可以逐段转换，而十进制不行。</p>
+<p>运行结果：</p>
+<pre><code class="language-text">   255 二进制 11111111  十六进制 ff
+   256 二进制 100000000  十六进制 100
+  1000 二进制 1111101000  十六进制 3e8</code></pre>
+<h3>字节本身不带类型</h3>
+<p>下面两个字节在内存里是固定的，读法不同，结果不同：</p>
+<pre><code class="language-python">import struct
+struct.unpack(&quot;&lt;h&quot;, bytes([0xE8, 0x03]))[0]   # 按小端 16 位整数读
+struct.unpack(&quot;&gt;h&quot;, bytes([0xE8, 0x03]))[0]   # 按大端 16 位整数读</code></pre>
+<p>运行结果分别是 <code>1000</code> 和 <code>-6141</code>（负数的表示方法见 1.2 节）。</p>
+<p>这里用到了<strong>字节序（byte order）</strong>的概念：一个多字节的数，低位字节放在前面叫<strong>小端（little-endian）</strong>，高位字节放在前面叫<strong>大端（big-endian）</strong>。1000 的十六进制是 <code>03e8</code>，小端存为 <code>e8 03</code>，大端存为 <code>03 e8</code>。两种顺序都能工作，只要读写双方一致。</p>
+<p>由此可以给出本章的核心定义：<strong>编码（encoding）</strong>是一套约定，规定某类信息和字节序列之间怎样相互转换。整数、小数、文字、声音各有编码。字节自身并不记录它用的是哪一种，这个信息要靠程序约定、文件格式或通信协议另外传递。</p>
+<p>文件扩展名同样不决定内容。实验写了三个文件：</p>
+<pre><code class="language-text">a.txt: 6 字节，68 65 6c 6c 6f 0a
+b.png: 6 字节，68 65 6c 6c 6f 0a
+c.png: 12 字节，89 50 4e 47 0d 0a 1a 0a 00 00 00 00</code></pre>
+<p><code>a.txt</code> 和 <code>b.png</code> 的内容完全相同，都是文字 <code>hello</code> 加换行。扩展名只是文件名的一部分，操作系统用它来猜该用什么程序打开。<code>c.png</code> 开头的 8 个字节是 PNG 格式规定的<strong>文件签名</strong>，解析程序靠它确认格式。所以接收用户上传的文件时，只检查扩展名是不够的，这在给 Agent 增加文件工具时是一个安全问题（第 16 章）。</p>
+<h2 id="section-2">1.2 整数：有限位数和溢出</h2>
+<h3>负数怎样表示</h3>
+<p>无符号整数很直接：16 位可以表示 0 到 65535。要表示负数，最容易想到的办法是拿最高位当符号：0 为正，1 为负。这个方案有两个缺点：存在 +0 和 −0 两种写法；加法电路必须先判断符号，再决定做加法还是减法。</p>
+<p>实际采用的方案来自模运算。16 位加法的结果超过 65535 时，超出部分会被丢弃，相当于对 2¹⁶ 取余，数值在一个长度为 65536 的环上循环。既然如此，可以约定用环上 65536 − 5 这个位置代表 −5，因为任何数加上它，绕环一周后正好等于减 5。这种表示叫<strong>补码（two's complement）</strong>。</p>
+<p>为什么把 32768 到 65535 这一半分给负数？这样最高位为 1 的都是负数，判断符号很简单。两半各有 32768 个位置，但 0 占了最高位为 0 的那一半，所以正数少一个，范围是 −32768 到 32767。</p>
+<p>又因为 x 按位取反等于 65535 − x，所以：</p>
+<pre><code class="language-text">−x 的表示 = 65536 − x = (65535 − x) + 1 = 取反后加 1</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">5      = 0000000000000101
+取反   = 1111111111111010
+加 1   = 1111111111111011
+5 + (-5) 按 16 位 = 0000000000000000</code></pre>
+<p>这样，加法电路不用区分正负，零也只有一种写法。代价是范围不对称：−32768 取相反数没有对应的正数，实验中它仍然得到 <code>1000000000000000</code>，也就是它自己。</p>
+<h3>溢出</h3>
+<p><strong>溢出（overflow）</strong>指运算结果超出了这个类型能表示的范围。下面用 Python 标准库的 <code>ctypes</code> 调用真实的 16 位和 32 位整数类型：</p>
+<pre><code class="language-text">ctypes.c_int16(32767 + 1).value = -32768
+ctypes.c_int32(2147483647 + 1).value = -2147483648</code></pre>
+<p>这个结果就是环上的绕回。溢出后会发生什么，取决于所在系统的规定，并不都一样：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">后果</th><th scope="col">例子</th><th scope="col">风险</th></tr></thead><tbody><tr><td data-label="后果">静默绕回</td><td data-label="例子">部分语言和硬件的定长整数运算</td><td data-label="风险">结果错误且没有报错，最难发现</td></tr><tr><td data-label="后果">报错</td><td data-label="例子">数据库通常如此（具体取决于产品和配置）</td><td data-label="风险">写入失败，业务中断，但能被发现</td></tr><tr><td data-label="后果">自动扩展</td><td data-label="例子">Python 的 <code>int</code></td><td data-label="风险">没有溢出，但数据离开 Python 后仍受对方限制</td></tr></tbody></table></div>
+<p>Python 的 <code>int</code> 会按需增加存储空间，纯 Python 代码里不会溢出。这容易造成一种错觉，以为可以不关心范围。实际上，一旦数值进入别的系统，限制就回来了：数据库的 <code>INT</code> 列通常是 32 位，NumPy 数组有固定位数，其他语言的客户端也有自己的类型。</p>
+<p><strong>真实案例：波音 787 的 248 天。</strong> 2015 年，美国联邦航空管理局（FAA）发布警告：“连续通电 248 天的 787 飞机，可能因发电机控制单元同时进入故障保护模式而失去全部交流电”，并可能导致飞机失控（Engadget 2015 年报道，引用 FAA 原话）。同一篇报道转引了一条网友评论，指出 248 天等于 2³¹ 个百分之一秒。按本章的方法可以验算：</p>
+<pre><code class="language-text">2^31 个百分之一秒 = 248.55 天</code></pre>
+<p>这个吻合符合 32 位有符号计数器溢出的特征，但我们取得的 FAA 原话并没有说明这一点，所以它是一种外界解释。我的判断是：这类问题之所以能通过测试，往往是因为测试很少让系统连续运行这么久。</p>
+<p>用同样的方法可以算出其他边界：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">计数方式</th><th scope="col">上限</th><th scope="col">含义</th></tr></thead><tbody><tr><td data-label="计数方式">32 位有符号，毫秒</td><td data-label="上限">约 24.9 天</td><td data-label="含义">服务连续运行不到一个月</td></tr><tr><td data-label="计数方式">32 位无符号，毫秒</td><td data-label="上限">约 49.7 天</td><td data-label="含义">服务连续运行约 7 周</td></tr><tr><td data-label="计数方式">32 位有符号，秒，从 1970 年起</td><td data-label="上限">约 68.1 年</td><td data-label="含义">即 2038 年前后的“2038 年问题”</td></tr></tbody></table></div>
+<p><strong>大整数和 JSON。</strong> 64 位浮点数只能精确表示 2⁵³ 以内的所有整数（1.3 节解释原因），而 JavaScript 的普通数字就是这种类型。运行结果：</p>
+<pre><code class="language-text">大整数 9007199254740993: json 往返 9007199254740993；转成 float 9007199254740992</code></pre>
+<p>Python 内部没有丢失，但这个数一旦被转成浮点数就少了 1。所以很多 API 把长编号写成字符串而不是数字。设计 Agent 的工具参数时，订单号这类编号也应该用字符串。</p>
+<h2 id="section-3">1.3 小数：浮点数</h2>
+<h3>为什么 0.1 + 0.2 不等于 0.3</h3>
+<p>运行结果：</p>
+<pre><code class="language-text">0.1 + 0.2 = 0.30000000000000004
+0.1 + 0.2 == 0.3 -&gt; False</code></pre>
+<p>这是由二进制的表示能力决定的，不是 Python 的缺陷。十进制有限小数的分母只含因子 2 和 5，所以 1/3 无法写完。同理，二进制有限小数的分母只能是 2 的幂，而 1/10 的分母含因子 5，因此无法用有限位二进制精确表示。可以用“乘 2 取整数部分”的方法验证：</p>
+<pre><code class="language-text">0.1×2=0.2 → 0    0.2×2=0.4 → 0    0.4×2=0.8 → 0    0.8×2=1.6 → 1
+0.6×2=1.2 → 1    0.2×2=0.4 → 0    （回到 0.2，此后 0011 无限循环）</code></pre>
+<p>所以 0.1 的二进制是 0.0001100110011…。Python 官方文档也明确说明：无论用多少位二进制，0.1 都无法精确表示。</p>
+<h3>64 位浮点数的结构</h3>
+<p><strong>浮点数（floating-point number）</strong>是二进制版的科学记数法。十进制中可以把 1200 写成 1.2 × 10³，这样有效数字和数量级就分开了。二进制也一样，并且总可以调整到小数点前只有一个 1，这个步骤叫<strong>规格化</strong>。例如：</p>
+<pre><code class="language-text">0.1 = 0.0001100110011…（二进制）= 1.1001100110011… × 2⁻⁴ = 1.6 × 2⁻⁴</code></pre>
+<p>Python 的 <code>float</code> 使用 64 位，分成三段，这种布局由 IEEE 754 标准规定：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">段</th><th scope="col">位数</th><th scope="col">作用</th></tr></thead><tbody><tr><td data-label="段">符号</td><td data-label="位数">1</td><td data-label="作用">正或负</td></tr><tr><td data-label="段">指数字段</td><td data-label="位数">11</td><td data-label="作用">决定数量级。减去 1023 后才是实际指数，这样不用单独处理负指数</td></tr><tr><td data-label="段">尾数字段</td><td data-label="位数">52</td><td data-label="作用">决定精度。规格化后小数点前总是 1，不用存，所以实际有 53 位有效精度</td></tr></tbody></table></div>
+<p>指数字段为 1 到 2046 时，数值的计算公式是：</p>
+<pre><code class="language-text">值 = (−1)^符号 × (1 + 尾数/2⁵²) × 2^(指数字段−1023)</code></pre>
+<p>指数字段的两端留作特殊用途：全 0 表示 0 和极小的数，全 1 表示无穷大和 <strong>NaN</strong>（Not a Number，“不是一个数”）。NaN 用来表示没有意义的计算结果，如 0.0/0.0 的数学含义。运行结果：</p>
+<pre><code class="language-text">0.0: 指数字段 0；尾数字段 0000000000000
+inf: 指数字段 2047；尾数字段 0000000000000
+nan: 指数字段 2047；尾数字段 8000000000000
+nan == nan -&gt; False</code></pre>
+<p>NaN 和任何值比较都不相等，连它自己也不例外。1.6 节还会讲到它在 JSON 中造成的问题。</p>
+<p>普通数值的运行结果：</p>
+<pre><code class="language-text">1.0: 符号 0；指数字段 1023（减 1023 得 0）；尾数字段 0000000000000
+0.1: 符号 0；指数字段 1019（减 1023 得 -4）；尾数字段 999999999999a
+-2.5: 符号 1；指数字段 1024（减 1023 得 1）；尾数字段 4000000000000</code></pre>
+<p>0.1 = 1.6 × 2⁻⁴，所以实际指数是 −4。尾数表示的是 0.6，它的二进制是 0.1001 1001…，写成十六进制就是循环的 <code>9999…</code>。到第 52 位必须截止。被舍去的部分是二进制 0.1001…，超过末位的一半，按“取最接近的可表示数”的规则进位，所以末尾是 <code>a</code>。因此，变量里实际存的数并不是 0.1：</p>
+<pre><code class="language-text">0.1 的精确值 0.1000000000000000055511151231257827021181583404541015625
+0.2 的精确值 0.200000000000000011102230246251565404236316680908203125
+0.3 的精确值 0.299999999999999988897769753748434595763683319091796875</code></pre>
+<p>把 0.1 和 0.2 的精确值相加，得到约 0.30000000000000001665。它不是一个可表示的浮点数。离它最近的两个可表示数是约 0.29999999999999998890（也就是上面 0.3 的存储值）和约 0.30000000000000004441，而且它恰好落在正中间。此时标准规定选尾数末位为偶数的那个，也就是较大的数。这就是 <code>0.30000000000000004</code> 的来历。</p>
+<p>同样的道理可以解释 <code>round</code> 的表现：</p>
+<pre><code class="language-text">1.15 四舍五入到一位: 1.1; 2.675 到两位: 2.67</code></pre>
+<p>上面的“四舍五入”只是脚本打印的文字，结果并没有算错。1.15 实际存的是 1.14999999999999991…，2.675 实际存的是 2.67499999999999982…，都确实更接近下舍的结果。Python 的 <code>round</code> 也不是严格意义上的四舍五入：恰好处于中点时，它取末位为偶数的结果。</p>
+<pre><code class="language-text">round(0.5)=0；round(1.5)=2；round(2.5)=2</code></pre>
+<p>这种规则叫<strong>银行家舍入</strong>，好处是大量数据舍入时，向上和向下的偏差大致抵消。</p>
+<h3>精度随数量级变化</h3>
+<p>设规格化后的实际指数为 e。尾数有 52 位，所以相邻两个可表示数的间距是 2^(e−52)，它随数值增大而增大：</p>
+<pre><code class="language-text">1 附近相邻两个浮点数的间距: 2.220446049250313e-16
+1000000 附近相邻两个浮点数的间距: 1.1641532182693481e-10
+1000000000000000 附近相邻两个浮点数的间距: 0.125
+9007199254740992 附近相邻两个浮点数的间距: 2.0</code></pre>
+<p>2⁵³ 的实际指数 e = 53，间距正好是 2¹ = 2，所以奇数 2⁵³ + 1 无法表示，<code>float(2**53) + 1</code> 还等于 2⁵³。这正是 1.2 节大整数问题的原因。相对精度则基本不变，约为 16 位十进制有效数字。</p>
+<p>这决定了浮点数的适用范围：它适合范围大、允许微小相对误差的物理量和统计量，不适合要求每一位都精确的量。</p>
+<p>位数也直接决定了模型的大小。模型的<strong>权重</strong>是训练得到的大量数值参数，其存储约为“参数量 × 每个参数的字节数”。以 70 亿参数为例，用 16 位浮点数（2 字节）约需 14 GB，用 8 位整数（1 字节）约需 7 GB。这种降低位数以节省空间和算力的做法叫<strong>模型量化</strong>，代价是精度下降（第 7 章）。</p>
+<h3>累加：一个需要修正的常见说法</h3>
+<p>很多教材会说“0.1 累加 10 次不等于 1”。我第一次用 <code>sum</code> 做实验，结果却正好是 1.0。继续对比后得到：</p>
+<pre><code class="language-text">循环累加 0.1 共 10 次: 0.9999999999999999
+循环累加 0.1 共 100 万次: 100000.00000133288
+sum 累加 10 次: 1.0
+sum 累加 100 万次: 100000.0
+math.fsum 累加 100 万次: 100000.0</code></pre>
+<p>原因是 Python 3.12 改了 <code>sum</code>：它对浮点数使用 Neumaier 求和，用一个额外变量记录每次加法丢失的低位，最后再补回去（Python 3.12 更新说明）。所以逐次 <code>+=</code> 的误差规律没有变，只是 <code>sum</code> 在 3.12 及以后的版本中更准确。</p>
+<p>这里有两点启示：误差会随运算次数累积；同一段代码的数值结果可能取决于语言版本。写测试时不要依赖浮点数的最后几位，比较时可以用 <code>math.isclose(a, b)</code>。注意它默认只看相对误差，所以和 0 比较时要指定绝对容差：</p>
+<pre><code class="language-text">math.isclose(1e-20, 0.0)=False；abs_tol=1e-12 时 True</code></pre>
+<p><strong>真实案例：爱国者导弹的 0.1 秒。</strong> 这个案例展示了另一种积累方式。</p>
+<p>1991 年 2 月 25 日，沙特阿拉伯达兰，一枚飞毛腿导弹击中美军营房，造成 28 名士兵死亡、约 100 人受伤。拦截失败与爱国者系统的时间计算有关。</p>
+<p>系统时钟以 0.1 秒为单位计数，得到一个整数。预测目标位置时，要把这个整数乘以 1/10 转成秒。这一步在 24 位定点<strong>寄存器</strong>（处理器内部存放运算数据的小型存储单元，第 2 章讲）中进行。<strong>定点</strong>指小数点位置固定，不像浮点数那样带指数，所以这严格来说不是浮点误差，但“有限位二进制表示不了 1/10”的道理相同。1/10 是无限循环的二进制小数，只能截断。资料写的是在小数点后 24 位截断，但给出的存储值只有 23 位小数：<code>0.00011001100110011001100</code>，这里按给出的存储值复现：</p>
+<pre><code class="language-text">0.1 截断到小数点后 23 位: 0.09999990463256836；误差 9.537e-08 秒/次
+100 小时 3600000 次累计 0.3433 秒；乘 1676 米/秒 = 575 米</code></pre>
+<p>资料给出的数字是：系统已运行约 100 小时，时间误差约 0.34 秒，飞毛腿速度约每秒 1676 米，偏差超过半公里，目标因此跑出了“距离门”。<strong>距离门</strong>是系统根据目标速度和上次探测时刻，预测目标下一次会出现的区域（来源：明尼苏达大学 D. Arnold 整理的页面。这是二手资料，官方调查报告未能取得原文）。</p>
+<p>这里的误差和前面的累加不同。它不是反复相加积累的，而是一个固定的截断误差，被很大的计数值放大：<code>误差 = 计数值 × 单次截断误差</code>。计数值越大，误差越大。</p>
+<p>读到这里你可能会问：相邻两次探测的计数值很接近，偏移也几乎相同；如果预测依赖的是两个时刻之差，误差不是应该大部分抵消吗？资料提到，系统中只有部分代码改进了这个计算，其余部分没有改，误差因此没有抵消。由此可以推断：两个时刻都用同一种转换时，大部分误差会在相减时抵消；只改一部分，两个时刻的误差就不再相同（“依赖时间差”和这段推理都是我的推断，未能核对原始分析）。这对改代码的人是一个重要提醒：<strong>局部改进一个计算，可能破坏系统原本依赖的一致性。</strong></p>
+<h3>钱和用量应该怎样表示</h3>
+<p>有一种常见说法：用浮点数记账，累加下来账就会对不上。实际误差有多大？实验模拟了 100 万次调用，每次 1237 token，假设每百万 token 3 美元。为了精确记账，这里用<strong>微美元</strong>（百万分之一美元）作为整数单位：</p>
+<pre><code class="language-text">浮点累加 3710.999999940817 美元；整数累加 3711000000 微美元 = 3711.0 美元
+差 -5.918309398111887e-08 美元</code></pre>
+<p>差额只有约 0.00000006 美元，在实际账目中可以忽略。那么，账本为什么仍然不用浮点数？真正的问题有三个：</p>
+<ol><li><strong>无法精确对账。</strong> 账本要求明细之和严格等于余额。有了浮点误差，就必须定义“差多少算一致”，真正的小错误也可能藏在容差之内。</li><li><strong>结果取决于运算顺序和实现。</strong> 上一小节已经看到，同样的累加可以得到不同结果，两个系统各算一遍就可能对不上。</li><li><strong>舍入有业务含义。</strong> 少收和多收都涉及规则，应该明确写出，而不是取决于浮点数的存储值。</li></ol>
+<p>常用做法是以最小单位存整数，或者用 Python 的 <code>decimal.Decimal</code>、<code>fractions.Fraction</code>。单价除不尽时，还要决定余数怎么处理。设用量依次为 100、100、100、1、1、1，单价为 1/3：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">方案</th><th scope="col">合计</th><th scope="col">问题</th></tr></thead><tbody><tr><td data-label="方案">每次舍去</td><td data-label="合计">99</td><td data-label="问题">少收，小额调用越多，少收越多</td></tr><tr><td data-label="方案">每次进位</td><td data-label="合计">105</td><td data-label="问题">多收，用户可以发现</td></tr><tr><td data-label="方案">余数结转</td><td data-label="合计">101（总用量 303 × 1/3）</td><td data-label="问题">与总量算出的金额一致</td></tr></tbody></table></div>
+<p>上面这组教学用数字按余数结转，计算过程如下：</p>
+<pre><code class="language-text">用量 100: 本次记账 33，余数 1
+用量 100: 本次记账 33，余数 2
+用量 100: 本次记账 34，余数 0
+用量 1: 本次记账 0，余数 1
+用量 1: 本次记账 0，余数 2
+用量 1: 本次记账 1，余数 0</code></pre>
+<p><strong>这条规则什么时候不适用：</strong> 模型的概率、向量、延迟统计、成本看板上的估算，都可以用浮点数，这些场景不要求逐位精确。需要精确的只是作为权威记录的账本。</p>
+<p>计算精确还要求输入字段的含义一致。例如某计数器先后显示 10 和 15，第二次新增的是 5。把累计读数直接相加会得到 25，错误来自字段的含义。</p>
+<h2 id="section-4">1.4 文字：字符集和编码</h2>
+<h3>两层映射</h3>
+<p>计算机要存文字，必须先把文字变成数字。这一步分成两层，很多乱码问题正是因为把两层混为一谈：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">层</th><th scope="col">回答的问题</th><th scope="col">例子</th></tr></thead><tbody><tr><td data-label="层"><strong>字符集</strong>（Unicode）</td><td data-label="回答的问题">每个字符的编号是多少？这个编号叫<strong>码点（code point）</strong></td><td data-label="例子">“一”的码点是 U+4E00；😀 的码点是 U+1F600</td></tr><tr><td data-label="层"><strong>编码</strong>（UTF-8、UTF-16、GB18030）</td><td data-label="回答的问题">这个编号怎样写成字节？</td><td data-label="例子">“一”在 UTF-8 中是 <code>e4 b8 80</code></td></tr></tbody></table></div>
+<p>同一段文字可以有不同的字节：</p>
+<pre><code class="language-text">文字 &#x27;星河&#x27;: 码点 [&#x27;0x661f&#x27;, &#x27;0x6cb3&#x27;]
+  UTF-8      6 字节 e6 98 9f e6 b2 b3
+  UTF-16-LE  4 字节 1f 66 b3 6c
+  GB18030    4 字节 d0 c7 ba d3
+文字 &#x27;😀&#x27;: 码点 [&#x27;0x1f600&#x27;]
+  UTF-8      4 字节 f0 9f 98 80
+  UTF-16-LE  4 字节 3d d8 00 de
+  GB18030    4 字节 94 39 fc 36</code></pre>
+<h3>UTF-8 为什么这样设计</h3>
+<p>码点最大约 110 万，需要 21 位。最简单的做法是每个字符固定用 4 字节，但英文文本的体积会变成 4 倍，也不兼容已有的 ASCII 文本。<strong>ASCII</strong> 是早期的英文字符编码，每个字符 1 字节，大量旧程序和协议都依赖它。</p>
+<p>所以 UTF-8 采用变长设计。变长带来一个新问题：怎么知道一个字符在哪里结束？答案是把长度信息放进每个字节的开头几位：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">码点范围</th><th scope="col">字节数</th><th scope="col">位布局</th></tr></thead><tbody><tr><td data-label="码点范围">U+0000–U+007F</td><td data-label="字节数">1</td><td data-label="位布局"><code>0xxxxxxx</code></td></tr><tr><td data-label="码点范围">U+0080–U+07FF</td><td data-label="字节数">2</td><td data-label="位布局"><code>110xxxxx 10xxxxxx</code></td></tr><tr><td data-label="码点范围">U+0800–U+FFFF</td><td data-label="字节数">3</td><td data-label="位布局"><code>1110xxxx 10xxxxxx 10xxxxxx</code></td></tr><tr><td data-label="码点范围">U+10000–U+10FFFF</td><td data-label="字节数">4</td><td data-label="位布局"><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td></tr></tbody></table></div>
+<p>手算“一”（U+4E00）。它落在 3 字节范围，把码点的 16 位分成 4、6、6 三段，填入模板：</p>
+<pre><code class="language-text">码点 0100 111000 000000
+字节 1110_0100  10_111000  10_000000  =  e4 b8 80</code></pre>
+<p>这和运行结果一致。这个布局有三个重要性质：</p>
+<ol><li><strong>兼容 ASCII。</strong> 英文字母的字节不变。</li><li><strong>自同步。</strong> 后续字节一律以 <code>10</code> 开头，首字节不会这样开头。从任意位置开始读，最多跳过 3 个字节就能找到下一个字符的开头。</li><li><strong>不会误匹配。</strong> 多字节字符内部的字节都不小于 0x80，所以在 UTF-8 中查找英文字符不会误中中文字符的一部分。</li></ol>
+<p>这也是 UTF-8 成为网络和模型 API 事实标准的主要原因。</p>
+<h3>UTF-16 和“长度”的三种含义</h3>
+<p><strong>UTF-16</strong> 以 2 字节为一个<strong>编码单位</strong>，JavaScript 和 Java 的字符串内部都使用它。U+FFFF 以内的字符用一个单位。超出的字符怎么办？一个单位放不下 21 位，所以要拆成两个。把码点减去 0x10000，得到 20 位，高 10 位和低 10 位各放进一个单位。这两个单位从一段专门保留、不代表任何字符的范围里取值，叫<strong>代理对</strong>。运行结果：</p>
+<pre><code class="language-text">U+1F600 - 0x10000 = 0xf600；高 10 位 0x3d -&gt; 0xd83d；低 10 位 0x200 -&gt; 0xde00</code></pre>
+<p>0xD83D、0xDE00 按小端写出就是前面看到的 <code>3d d8 00 de</code>。</p>
+<p>下面的表由实验结果整理，比较同一段文字的三种“长度”：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">文字</th><th scope="col">Python <code>len</code>（码点）</th><th scope="col">UTF-16 编码单位</th><th scope="col">UTF-8 字节</th></tr></thead><tbody><tr><td data-label="文字"><code>A</code></td><td data-label="Python `len`（码点）">1</td><td data-label="UTF-16 编码单位">1</td><td data-label="UTF-8 字节">1</td></tr><tr><td data-label="文字"><code>星河</code></td><td data-label="Python `len`（码点）">2</td><td data-label="UTF-16 编码单位">2</td><td data-label="UTF-8 字节">6</td></tr><tr><td data-label="文字"><code>😀</code></td><td data-label="Python `len`（码点）">1</td><td data-label="UTF-16 编码单位">2</td><td data-label="UTF-8 字节">4</td></tr></tbody></table></div>
+<p>此外，用户看到的“一个字符”也可能由多个码点组成，比如部分组合表情。</p>
+<p>这对模型应用有直接影响：前端说输入限制 1000 字，后端按字节校验，模型按 token 计费，三者的“长度”不是同一个量。<strong>任何“长度”和“位置”都必须说明单位。</strong></p>
+<h3>乱码是怎样产生的</h3>
+<p><strong>乱码</strong>是用错误的编码解释了字节。对“一二三四”的 UTF-8 字节使用 GBK 解码，会按另一套规则重新分组。解码器遇到无效字节时，可以用替换字符 <code>�</code> 表示错误：</p><pre><code class="language-text">UTF-8 字节: e4 b8 80 e4 ba 8c e4 b8 89 e5 9b 9b
+按 GBK 解码: 涓�浜屼笁鍥�
+用 GBK 保存错误结果: e4 b8 3f e4 ba 8c e4 b8 89 e5 9b 3f
+再按 UTF-8 解码: �?二三�?</code></pre><p>把带有替换字符的结果写回文件会丢失原始字节。排查时应先保留原文件，再用正确的编码重新读取并比较。</p>
+<h3>流式输出里的“�”</h3>
+<p>现在可以解释本章开头的第一个问题。模型的流式回复通过网络分块到达，而网络分块不保证落在字符边界上，实际的分块位置取决于服务端和网络（第 6 章）。设 5 字节一块，每块单独解码：</p>
+<pre><code class="language-text">逐块用 errors=&#x27;replace&#x27; 解码后拼接: 模��正���回答��春���秋冬���</code></pre>
+<p>分块位置每次可能不同，所以这种错误时有时无，这也是它难查的原因。解决办法是<strong>增量解码器</strong>：它在内部保留尚不完整的字节，等后续字节到达再输出：</p>
+<pre><code class="language-python">import codecs
+decoder = codecs.getincrementaldecoder(&quot;utf-8&quot;)()
+parts = [decoder.decode(c) for c in chunks]
+parts.append(decoder.decode(b&quot;&quot;, final=True))</code></pre>
+<pre><code class="language-text">增量解码每块输出: [&#x27;模&#x27;, &#x27;型正&#x27;, &#x27;在回&#x27;, &#x27;答&#x27;, &#x27;：春&#x27;, &#x27;夏秋&#x27;, &#x27;冬&#x27;, &#x27;😀&#x27;, &#x27;&#x27;]
+增量解码拼接: 模型正在回答：春夏秋冬😀</code></pre>
+<p>注意最后的 <code>final=True</code>。如果连接在字符中途断开，它会报错，提醒你收到的内容不完整。常见的 HTTP 客户端和模型 SDK 通常已经处理了这件事，但如果你自己写网关、转发字节流，或者把字节切块后再写入消息队列，就要自己保证这一点。</p>
+<p>这个方法只能解决网络字节被切开的问题。1.5 节还会讲到另一种可能：<code>�</code> 已经写在服务端发来的文字里了，这时增量解码也无能为力。</p>
+<h3>同一份文本，两个不同的位置</h3>
+<p>用两行假设的清单看换行转换：文件原文是 <code>ABC\r\nDEF\r\n</code>。按原始字符从零数，<code>D</code> 在位置 5。Python 的文本模式默认把 <code>\r\n</code> 转为 <code>\n</code>，转完以后，<code>D</code> 在位置 4。用转换后的下标去查原文，会查到前一行的换行符。</p>
+<p>每经过一个 CRLF 换行，位置就会多差一格。两个程序交换位置时，要同时约定是按字节还是按字符计数，以及换行是否已经转换。引用定位和文本编辑都需要遵守同一条约定。</p>
+<h3>写这一章时遇到的真实错误</h3>
+<p>本章的示例代码第一次运行就失败了。它用 <code>print</code> 输出含 😀 的结果。<code>print</code> 写入<strong>标准输出</strong>，也就是程序默认的文本输出通道，通常显示在终端上。我把它<strong>重定向</strong>到文件保存（让输出写入文件而不是显示出来）。这时 Python 按操作系统的默认编码写入，在这台中文 Windows 上是 GBK，而 GBK 无法表示这个字符。</p>
+<p>我原本用环境变量 <code>PYTHONIOENCODING</code> 指定了 UTF-8，却忽略了运行时加的 <code>-I</code> 参数。这个参数让 Python 进入隔离模式，忽略这类环境变量。下面的实验复现了这一点：</p>
+<pre><code class="language-text">参数 无，设 PYTHONIOENCODING=utf-8，输出重定向: 退出码 0
+   标准输出: utf-8 | 😀
+参数 [&#x27;-I&#x27;]，设 PYTHONIOENCODING=utf-8，输出重定向: 退出码 1
+   标准输出: gbk
+   错误最后一行: UnicodeEncodeError: &#x27;gbk&#x27; codec can&#x27;t encode character &#x27;\U0001f600&#x27; in position 0: illegal multibyte sequence</code></pre>
+<p>这类错误有一个典型特点：同样的代码，在 macOS、Linux 或者不重定向时可能都正常，只在特定环境下、遇到特定字符时才失败。模型的输出什么字符都可能有，所以 Agent 的日志和工具输出更容易遇到它。<strong>不要依赖默认编码，读写文件和标准输出时都应明确指定 UTF-8。</strong></p>
+<h2 id="section-5">1.5 Token：模型看到的文字</h2>
+<h3>为什么需要 token</h3>
+<p><strong>token</strong> 是模型处理文本的基本单位。模型内部只能处理数字，所以文本要先切分成一个个单元，每个单元对应<strong>词表（vocabulary）</strong>中的一个编号。这个切分程序叫<strong>分词器（tokenizer）</strong>。注意，这里的 token 和“访问令牌”英文相同，但含义无关。</p>
+<p>为什么不直接用现成的单位？可以比较几种选择：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">单位</th><th scope="col">优点</th><th scope="col">问题</th></tr></thead><tbody><tr><td data-label="单位">字节</td><td data-label="优点">词表只有 256 项，任何文本都能表示</td><td data-label="问题">序列太长，一个汉字占 3 个位置，计算量和成本都高</td></tr><tr><td data-label="单位">字符</td><td data-label="优点">比字节短</td><td data-label="问题">常用字符数以万计；英文单词仍被拆得很碎</td></tr><tr><td data-label="单位">词</td><td data-label="优点">语义完整</td><td data-label="问题">词表巨大，新词、拼写错误、代码标识符都无法表示</td></tr><tr><td data-label="单位">子词</td><td data-label="优点">常见片段合并，罕见内容拆开</td><td data-label="问题">切分结果不直观</td></tr></tbody></table></div>
+<p>子词方案在长度和覆盖率之间做了折中，目前大多数语言模型都用这类方法。</p>
+<h3>BPE 算法</h3>
+<p><strong>字节对编码（Byte Pair Encoding，BPE）</strong>是一种常见的子词算法。它最早用于数据压缩（Gage，1994）；Sennrich 等人（2016）把它用于神经机器翻译，从字符开始合并；后来一些语言模型的分词器改为从字节开始，这样任何文本都不会出现词表外的符号。下面演示的是从字节开始的做法：</p>
+<ol><li>把训练文本表示成字节序列，词表起初是 256 个字节。</li><li>统计所有相邻单元对的出现次数。</li><li>把最频繁的一对合并成一个新单元，加入词表。</li><li>重复第 2、3 步，直到词表达到预定大小。</li></ol>
+<p>编码新文本时，按学到的合并顺序依次合并。下面用不到 60 行 Python 在一段小语料上训练了 40 次合并。语料由几句中英文重复 50 次组成：</p>
+<pre><code class="language-text">第 1 次合并: b&#x27; t&#x27; = &#x27; t&#x27;，出现 250 次，序列长度变为 6850
+第 2 次合并: b&#x27;he&#x27; = &#x27;he&#x27;，出现 200 次，序列长度变为 6650
+第 4 次合并: b&#x27;\x9e\x8b&#x27; = &#x27;��&#x27;，出现 150 次，序列长度变为 6350
+第 7 次合并: b&#x27;\xe6\xa8\xa1\xe5&#x27; = &#x27;模�&#x27;，出现 150 次，序列长度变为 5900</code></pre>
+<pre><code class="language-text">&#x27;模型调用工具&#x27;: 字符 6，字节 18，token 6: [&#x27;模型&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;用&#x27;, &#x27;工具&#x27;]
+&#x27;the tool&#x27;: 字符 8，字节 8，token 3: [&#x27;the&#x27;, &#x27; too&#x27;, &#x27;l&#x27;]
+&#x27;天气预报&#x27;: 字符 4，字节 12，token 12: [&#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;, &#x27;�&#x27;]
+&#x27;the weather&#x27;: 字符 11，字节 11，token 7: [&#x27;the&#x27;, &#x27; &#x27;, &#x27;w&#x27;, &#x27;e&#x27;, &#x27;a&#x27;, &#x27;the&#x27;, &#x27;r&#x27;]</code></pre>
+<p>这个小实验展示了三个机制：</p>
+<ol><li><strong>切分取决于训练语料。</strong> “天气预报”没有在语料中出现，所以被拆回单字节；“模型”出现得多，被合并。<code>&#x27;the weather&#x27;</code> 中的 <code>the</code> 甚至出现在单词 weather 的内部，说明分词器只看字节统计，不懂语义。</li><li><strong>token 和字符没有固定比例。</strong> 实验中 4 个汉字可以占 12 个 token，6 个汉字也可以只占 6 个。</li><li><strong>一个 token 可能不是完整字符。</strong> 第 7 次合并产生的单元包含“模”字和“型”字 UTF-8 的第 1 个字节。</li></ol>
+<h3>这些机制在实际开发中的后果</h3>
+<p><strong>成本和上下文估算。</strong> 模型按 token 计费，上下文窗口（模型一次能处理的最大长度）也按 token 计算。所以“1 个汉字约等于几个 token”只能用于粗估。准确的做法是：事前用该模型配套的分词器或计数接口；事后读取接口返回的用量字段。不同厂商的模型不能混用分词器。另外，发给模型的不只是你写的文字，消息结构、工具说明也都占 token（第 8、12 章）。这就是本章开头提到的估算偏差的来源。</p>
+<p><strong>半个字符的问题要分两层。</strong> 这一点和 1.4 节有关，但排查方向不同：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">层</th><th scope="col">问题</th><th scope="col">谁负责</th><th scope="col">处理</th></tr></thead><tbody><tr><td data-label="层">网络字节</td><td data-label="问题">分块切断 UTF-8 字符</td><td data-label="谁负责">接收字节流的一方（你的客户端或网关）</td><td data-label="处理">增量解码</td></tr><tr><td data-label="层">token 字节</td><td data-label="问题">一个 token 只有半个字符</td><td data-label="谁负责">拿到 token 字节的一方（推理服务；如果自己部署模型，也包括你）</td><td data-label="处理">累积字节，字符完整后再输出</td></tr></tbody></table></div>
+<p>模型接口通常返回的已经是文本。如果接口返回的 JSON 里已经带有 <code>�</code>，就说明问题出在上游，客户端的增量解码救不回来，要去查推理端。</p>
+<p><strong>局限：</strong> 这是教学用的小语料。真实模型的词表通常有几万到几十万项，具体算法和切分规则也因模型而异，实验数字不能外推到任何真实模型。我本来还计划用真实分词器做对比，但这台机器的 Python 没有安装 <code>pip</code>，无法安装所需的库，所以放到第 7 章再做。</p>
+<h2 id="section-6">1.6 JSON 和 Base64：模型接口上的数据</h2>
+<h3>JSON</h3>
+<p><strong>JSON</strong>（JavaScript Object Notation）是一种文本数据格式。模型接口、工具参数和结构化输出几乎都用它，因为它可读、跨语言。但它毕竟是文本，有几处需要注意：</p>
+<p><strong>文字转义。</strong> <code>json.dumps</code> 默认把非 ASCII 字符写成 <code>\u</code> 加四位十六进制的形式。U+FFFF 以内的字符，这四位就是码点；超出的字符则写成 1.4 节的代理对，也就是两组这样的转义：</p>
+<pre><code class="language-text">ensure_ascii=True: {&quot;name&quot;: &quot;\u661f\u6cb3&quot;}，24 字节
+ensure_ascii=False: {&quot;name&quot;: &quot;星河&quot;}，18 字节</code></pre>
+<p>两者解析后完全相同，只是体积和可读性不同。日志里看到 <code>\u4e00</code> 不代表编码出错。</p>
+<p><strong>NaN 和无穷大不是合法 JSON。</strong> JSON 标准不包含它们，但 Python 默认可以输出和解析，其他语言的解析器可能会拒绝：</p>
+<pre><code class="language-text">NaN 默认输出: {&quot;score&quot;: NaN}
+allow_nan=False 的报错: Out of range float values are not JSON compliant: nan
+json.loads(&#x27;1e999&#x27;) = inf</code></pre>
+<p>最后一行说明：一个合法的 JSON 数字如果超出范围，解析后会变成无穷大。如果工具的计算结果是 NaN，又被作为 JSON 字段放进请求，那么下一次模型调用可能因格式错误而失败。把结果先转成字符串放进消息，就不会有这个问题。</p>
+<p><strong>不完整的 JSON 无法解析。</strong> 模型流式返回工具参数时，是一段段字符串拼接起来的：</p>
+<pre><code class="language-text">解析 &#x27;{&quot;city&quot;: &quot;&#x27;: 失败 Unterminated string starting at: line 1 column 10 (char 9)
+解析 &#x27;{&quot;city&quot;: &quot;北京&quot;, &quot;days&quot;: 3}&#x27;: 成功 {&#x27;city&#x27;: &#x27;北京&#x27;, &#x27;days&#x27;: 3}</code></pre>
+<p>所以应该等到模型明确表示这个工具调用已结束，再解析参数。就算结束了，也要考虑解析失败的可能：模型生成的 JSON 不一定合法，也可能因为输出长度达到上限而被截断。这两种情况的处理方法不同，前者可以要求模型重写，后者要增加输出上限。第 8 章会展开。</p>
+<h3>Base64</h3>
+<p>JSON 是文本，不能直接放任意字节。而图片、声音都是任意字节，其中很多字节值不对应合法的 UTF-8 文本。<strong>Base64</strong> 用来解决这个问题：只用 64 个安全的字符表示任意字节。</p>
+<p>64 = 2⁶，所以每个字符携带 6 位。3 个字节共 24 位，正好对应 4 个字符。不足 3 字节时用 <code>=</code> 补齐：</p>
+<pre><code class="language-text">  1 字节 -&gt; AA== (4 字节)
+  2 字节 -&gt; AAE= (4 字节)
+  3 字节 -&gt; AAEC (4 字节)
+  4 字节 -&gt; AAECAw== (8 字节)</code></pre>
+<p>所以体积约增加 1/3。给模型发送图片时，这一点影响接口的大小限制：</p>
+<pre><code class="language-text">5 MiB 图片 Base64 后 6990508 字节，增加 1747628 字节</code></pre>
+<p>编码结果放进 JSON 后，还要加上字段名、引号等字节。检查体积限制时，应量完整请求体的字节数。</p>
+<p>Base64 不是加密，任何人都能还原。把密钥写成 Base64 并不会增加安全性。</p>
+<h2 id="section-7">1.7 向量：大模型应用里最常见的数值数组</h2>
+<p><strong>嵌入向量（embedding）</strong>是把一段文本映射成的一组固定长度的浮点数，语义相近的文本，其向量方向也相近。它是怎样训练出来的，第 7 章再讲；这里只讨论它作为数据的性质。下面以 1536 维为例，这只是一个常见取值。</p>
+<h3>存储成本</h3>
+<pre><code class="language-text">维度 1536：float32 6144 字节；float64 12288 字节
+100 万条 float32 向量原始数据 6.144 GB</code></pre>
+<p><code>float32</code> 是 32 位浮点数，精度约 7 位十进制有效数字，只占 <code>float64</code> 的一半。向量检索对这点精度差异通常不敏感，因此向量库多用 32 位。本章开头提到的 6 GB 就是 1536 × 4 × 10⁶ 字节，这纯粹是位数决定的，索引和元数据还要另算。</p>
+<p>传输时的体积还取决于格式：</p>
+<pre><code class="language-text">17 位有效数字 JSON: 34198 字节
+9 位有效数字 JSON: 22629 字节
+float32 原始: 6144 字节</code></pre>
+<p>Base64 后约 8192 字节。JSON 文本的体积约为 float32 原始数据的 3.7 到 5.6 倍，实际比例取决于接口输出多少位数字。如果嵌入接口提供 Base64 返回格式，批量处理时可以明显减小传输量。</p>
+<h3>相似度和浮点误差</h3>
+<p><strong>余弦相似度（cosine similarity）</strong>衡量两个向量方向的接近程度：</p>
+<pre><code class="language-text">cos(a, b) = (a·b) / (‖a‖ ‖b‖)</code></pre>
+<p>其中 a·b 是对应分量相乘再相加，叫<strong>点积</strong>；‖a‖ 是向量的长度。结果在 −1 到 1 之间。实验中 a = [1, 2, 3]，b = [2, 4, 6]，方向相同，结果是 1.0。c = [−3, 0, 1] 时，a·c = −3 + 0 + 3 = 0，二者垂直，结果是 0.0。</p>
+<p>把向量除以自身长度，使长度变成 1，这个操作叫<strong>归一化</strong>。归一化后，余弦就等于点积，可以省去除法，所以很多系统这样做。但浮点误差使得“长度是 1”只是近似成立：</p>
+<pre><code class="language-text">自身点积: float64 0.9999999999999998；float32 1.0000000042064559</code></pre>
+<p>float32 向量和自身的相似度甚至会略大于 1。如果代码用 <code>score == 1.0</code> 判断完全相同，或者用反余弦把相似度换算成夹角，就可能出错：</p>
+<pre><code class="language-text">math.acos(1.0000000042) 报错: math domain error</code></pre>
+<p>计算夹角前要先把值限制在 [−1, 1] 内。</p>
+<h3>高维空间的一个反直觉性质</h3>
+<pre><code class="language-text">两条随机 1536 维向量的余弦: -0.0197；理论标准差约 0.0255</code></pre>
+<p>设 u、v 是相互独立、方向随机的 d 维单位向量。长度为 1 意味着各分量平方之和 Σuᵢ² = 1；各分量地位相同，所以每个分量平方的期望（平均值）E[uᵢ²] = 1/d。又因为 u、v 独立，每项乘积 uᵢvᵢ 的均值为 0，方差为 E[uᵢ²]E[vᵢ²] = 1/d²。根据对称性，各项彼此不相关。点积是 d 项之和，所以总方差为 1/d，标准差为 1/√d。维度越高，随机向量越接近垂直。</p>
+<p>所以不能凭直觉解读相似度。对于这样的随机基线，0.3 已经超过十倍标准差；但真实模型的向量并不是随机分布的，不同模型的相似度范围也不同。<strong>用固定的阈值判断“是否相关”并不可靠，阈值应该针对具体模型和数据实测</strong>（第 14 章）。</p>
+<h2 id="section-8">1.8 声音：从连续信号到字节</h2>
+<p>这一节主要面向语音应用，比如实时翻译和语音助手。多模态 Agent（能处理声音、图片等多种输入的 Agent）的工具也会用到它。如果你暂时只做文本应用，可以先略读，但其中的采样和误差分析方法是通用的。</p>
+<h3>采样和量化</h3>
+<p>声音是空气压力随时间的变化，可以用一条连续曲线表示。任何这样的曲线都可以分解成不同<strong>频率</strong>（每秒振动次数，单位赫兹 Hz）的正弦波之和。要存进计算机，需要两步离散化：</p>
+<p><strong>采样</strong>是每隔固定时间测量一次幅度。<strong>量化</strong>是用有限位数的整数近似表示每次测量。这类直接存放采样值的格式叫 <strong>PCM</strong>。假设一份单声道音频每秒采样 24000 次、每个采样占 2 字节：</p><pre><code class="language-text">1 秒: 48000 字节
+50 毫秒一块: 2400 字节
+10 秒: 480000 字节</code></pre><p>这里计算的是采样数据本身。如果文件有头部，还要把头部算进去。</p>
+<h3>采样率的上限：混叠</h3>
+<p>设采样率是 fs，第 n 次采样的时刻是 t = n/fs，于是频率为 f 的正弦波的第 n 个采样值是 sin(2πfn/fs)。对频率 fs − f，有：</p>
+<pre><code class="language-text">sin(2π(fs−f)n/fs) = sin(2πn − 2πfn/fs) = −sin(2πfn/fs)</code></pre>
+<p>第二步成立的关键是 n 为整数，所以 2πn 是完整的周期。这说明，只看采样值，频率 f 和频率 fs − f 除符号外无法区分。两者关于 fs/2 对称，所以只有 fs/2 以下的频率才能被唯一确定，高于它的会被误认成低频。这种现象叫<strong>混叠（aliasing）</strong>。由此得到<strong>奈奎斯特定理</strong>的结论：要表示最高频率为 f 的信号，采样率必须大于 2f。</p>
+<p>令 fs = 16000、f = 7000，那么 9000 Hz 信号的采样值应该和取负的 7000 Hz 信号相同：</p>
+<pre><code class="language-text">9000 Hz 前 5 个采样: 0.0000, -0.3827, 0.7071, -0.9239, 1.0000
+7000 Hz 取负前 5 个采样: -0.0000, -0.3827, 0.7071, -0.9239, 1.0000
+两者 32 个采样的最大差: 1.44e-14</code></pre>
+<p>因此采样前要先用<strong>低通滤波</strong>（只让低于某频率的成分通过）去掉高于 fs/2 的成分，否则它们会混进来，且事后无法分离。16 kHz 只能保留 8 kHz 以下的频率。这个范围覆盖了语音的主要信息，所以语音识别常用它，但对音乐就不够。</p>
+<h3>位深和信噪比</h3>
+<p>量化引入的误差可以看成噪声。<strong>信噪比（SNR）</strong>衡量信号功率和噪声功率之比，通常用<strong>分贝（dB）</strong>表示。分贝是对数单位，定义为 10·log₁₀(功率比)。功率与振幅的平方成正比，所以按振幅算就是 20·log₁₀(振幅比)。</p>
+<p>这里的功率指信号值平方的平均。设满幅正弦波振幅为 A，量化位数为 N，量化步长就是 Δ = 2A/2ᴺ。假设误差在 ±Δ/2 内均匀分布，其平方的平均是 Δ²/12；sin² 在一个周期内的平均是 1/2，所以正弦波的功率是 A²/2。于是：</p>
+<pre><code class="language-text">SNR = (A²/2) / (Δ²/12) = 1.5 × 2²ᴺ
+用分贝表示：10·log₁₀(1.5 × 2²ᴺ) ≈ 6.02N + 1.76 dB</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text"> 4 位: 实测信噪比 25.09 dB；公式 6.02N+1.76 = 25.84 dB
+ 8 位: 实测信噪比 49.95 dB；公式 6.02N+1.76 = 49.92 dB
+16 位: 实测信噪比 98.08 dB；公式 6.02N+1.76 = 98.08 dB</code></pre>
+<p>4 位时的偏差有两个来源。实验以 2^(N−1)−1 为满幅，步长（1/7）比公式的 1/8 略大，这一项使信噪比降低约 1.16 dB。另外，位数低时量化误差并不严格均匀，这一项的影响方向相反，约 0.41 dB。位数增加后，两者都趋于消失。每增加 1 位，信噪比约提高 6 dB。</p>
+<p>分贝是相对量，必须说明基准。下面以满幅振幅 32768 为基准：</p>
+<pre><code class="language-text">振幅 32767: -0.0 dB
+振幅 16384: -6.0 dB
+振幅  1024: -30.1 dB</code></pre>
+<p>要描述一段信号而非一个采样，还可以用各采样平方的平均值再开平方，也就是<strong>有效值</strong>。以峰值为 32768 的正弦波为例，满幅正弦波的有效值是 32768/√2。选用峰值还是有效值作基准，会改变计算出的分贝值，所以比较时应先确认参考量。</p>
+<h3>溢出在声音中的表现</h3>
+<p>设信号幅度超过 16 位范围。处理方式不同，后果完全不同：</p>
+<pre><code class="language-text">超范围原值: [39291, 39995, 39507, 37843, 35052, 31217, 26452, 20899]
+限幅后: [32767, 32767, 32767, 32767, 32767, 31217, 26452, 20899]
+直接截断为 16 位后: [-26245, -25541, -26029, -27693, -30484, 31217, 26452, 20899]</code></pre>
+<p><strong>限幅（clipping）</strong>把超出部分压到最大值，波形顶部变平，听起来有失真。直接截断则是 1.2 节的绕回，信号从正的最大值跳到负值，会产生响亮的爆裂声。这是整数溢出在物理世界中的直接表现。</p>
+<h2 id="section-9">1.9 信息量、压缩和摘要</h2>
+<h3>熵</h3>
+<p>为什么有些数据能压缩很多，有些不能？<strong>香农熵（Shannon entropy）</strong>度量一个信息源的平均不确定性：</p>
+<pre><code class="language-text">H = −Σ pᵢ log₂ pᵢ</code></pre>
+<p>pᵢ 是第 i 个符号出现的概率。如果 256 种字节等概率出现，H = 8 位/字节；如果只有一种字节，H = 0。对于各符号相互独立的信源，H 是无损压缩平均长度的理论下限。</p>
+<p>运行结果（各 32000 字节，压缩算法 zlib）：</p>
+<pre><code class="language-text">全零: 单字节熵 -0.000 位/字节；压缩后 53 字节
+纯正弦波: 单字节熵 7.121 位/字节；压缩后 1014 字节
+正弦波加噪声: 单字节熵 7.562 位/字节；压缩后 30416 字节
+重复中文: 单字节熵 3.418 位/字节；压缩后 102 字节
+固定种子随机字节: 单字节熵 7.994 位/字节；压缩后 32016 字节</code></pre>
+<p>（全零一行的 <code>-0.000</code> 是浮点数的负零，值就是 0。）</p>
+<p>这里有三点值得分析：</p>
+<ol><li><strong>纯正弦波的单字节熵很高，压缩比却很好。</strong> 单字节熵只看各字节值的频率，不看顺序。这段正弦波每 400 个采样精确重复一次（实验已验证），zlib 正是利用了这种重复。这说明，上面的公式依赖“各字节相互独立”的假设，实际数据的相关性可以进一步压缩。</li><li><strong>加入很小的噪声，zlib 的效果就几乎消失，但这不是压缩的极限。</strong> 噪声是 ±200 的均匀分布，每采样有 log₂401 ≈ 8.65 位不确定性，16000 个采样的理论下界约 17295 字节，约为原大小的 54%。zlib 只能压到约 95%，因为它只会寻找精确重复的字节串，看不出“当前采样值接近正弦预测值”这种结构。专门的无损音频编码利用的正是这种预测关系。</li><li><strong>随机数据几乎不能压缩。</strong> n 位长的串有 2ⁿ 种，比它短的串总数只有 2ⁿ − 1 种，所以任何无损压缩都不可能把所有输入都变短。实验中多出的 16 字节，则来自 zlib 的格式开销：它的头部、块头和校验信息。</li></ol>
+<p>这一节和模型应用有两处直接联系。第一，已压缩的 JPEG 图片和 MP3 音频内容已经接近随机，再做一次通用压缩几乎没有效果，所以不要期望 HTTP 压缩能大幅减小这类 Base64 内容的主要体积。第二，第 7 章会讲到，训练语言模型的目标函数<strong>交叉熵</strong>，正是在这个概念上建立的。</p>
+<h3>摘要</h3>
+<p><strong>密码学哈希函数</strong>把任意长度的数据映射成固定长度的<strong>摘要（digest）</strong>。例如 SHA-256 输出 256 位。这里的“摘要”是固定长度的指纹，和模型生成的“文本摘要”无关。它的要点是：相同输入得到相同摘要，而且微小变化会让结果大幅改变：</p>
+<pre><code class="language-text">hello\n 的 SHA-256: 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03
+hello!\n 的 SHA-256: c8a31cb076b21999bd2cdcfa5f446a7a6644de88037087112fa18bd90cc13984
+两个哈希 256 位中不同的位数: 125</code></pre>
+<p>约一半的位发生了变化，接近随机情况下的期望值 128。</p>
+<p>按本章的计数方法，你可能会想到：输入无限多，输出只有 2²⁵⁶ 种，必然有不同的输入得到相同的摘要，这叫<strong>碰撞</strong>。那为什么还能用它判断内容是否相同？因为碰撞虽然存在，但以现有算力无法有意构造出 SHA-256 的碰撞，这个性质叫抗碰撞。普通的哈希函数（比如第 4 章字典用的那种）没有这个性质。</p>
+<p>密码学哈希常用来判断内容是否相同，比如安装包校验和模型缓存的键。Git 也用内容的哈希给对象编号，不过它默认使用的 SHA-1 已被构造出碰撞（第 17 章）。哈希不是编码，也不是加密，不能还原原文（第 16 章）。</p>
+<h2 id="section-10">1.10 容量和速率的单位</h2>
+<p>单位混淆会造成估算错误：</p>
+<pre><code class="language-text">1 KB = 1000 字节；1 KiB = 1024 字节；1 GiB / 1 GB = 1.0737
+100 Mbit/s 每秒最多 12.5 MB
+16 kHz 16 位 PCM 的码率: 256 kbit/s</code></pre>
+<ul><li>大写 B 是字节，小写 b 是位。网速常用 bit，文件大小常用 byte，两者差 8 倍。</li><li>K、M、G 是十进制（10³、10⁶、10⁹）；Ki、Mi、Gi 是二进制（2¹⁰、2²⁰、2³⁰）。工具未必严格遵守，所以数值接近上限时要查清它用的是哪一种。</li></ul>
+<h2 id="section-11">1.11 示例系统：第一段代码</h2>
+<p>从这一章开始，我们逐步构建全书的示例 Agent。<strong>Agent</strong> 是由模型决定下一步做什么、能调用工具完成任务的程序（第 9 章从零实现）。现在它还不会调用模型，但可以先写好三个部件，它们处理的都是本章讨论的问题：</p>
+<pre><code class="language-python">import codecs
+import json
+from fractions import Fraction
+
+
+class StreamText:
+    &quot;&quot;&quot;把网络送来的字节块还原成文字，不会把一个字符切成两半。&quot;&quot;&quot;
+
+    def __init__(self):
+        self._decoder = codecs.getincrementaldecoder(&quot;utf-8&quot;)()
+
+    def feed(self, chunk: bytes) -&gt; str:
+        return self._decoder.decode(chunk)
+
+    def finish(self) -&gt; str:
+        return self._decoder.decode(b&quot;&quot;, final=True)
+
+
+class Ledger:
+    &quot;&quot;&quot;用整数记账。单价用分数表示，除不尽的余数带到下一次。&quot;&quot;&quot;
+
+    def __init__(self, price_per_token: Fraction):
+        self.numerator = price_per_token.numerator
+        self.denominator = price_per_token.denominator
+        self.remainder = 0
+        self.total = 0
+
+    def charge(self, tokens: int) -&gt; int:
+        raw = tokens * self.numerator + self.remainder
+        amount, self.remainder = divmod(raw, self.denominator)
+        self.total += amount
+        return amount
+
+
+def parse_tool_arguments(text: str) -&gt; dict | None:
+    &quot;&quot;&quot;解析模型给出的工具参数。不完整、不合规或不是对象时返回 None。&quot;&quot;&quot;
+
+    def reject_constant(name: str):
+        raise ValueError(f&quot;不允许 {name}&quot;)
+
+    try:
+        value = json.loads(text, parse_constant=reject_constant)
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None</code></pre>
+<p>这段代码用到的 Python 语法（类、类型标注等）第 3 章会系统讲解，现在只需要看它们解决什么问题：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">部件</th><th scope="col">解决的问题</th><th scope="col">对应小节</th></tr></thead><tbody><tr><td data-label="部件"><code>StreamText</code></td><td data-label="解决的问题">字节块切断多字节字符</td><td data-label="对应小节">1.4</td></tr><tr><td data-label="部件"><code>Ledger</code></td><td data-label="解决的问题">账本精确相等、余数不丢失</td><td data-label="对应小节">1.3</td></tr><tr><td data-label="部件"><code>parse_tool_arguments</code></td><td data-label="解决的问题">工具参数不完整、含 NaN，或者不是对象</td><td data-label="对应小节">1.6</td></tr></tbody></table></div>
+<p>运行结果：</p>
+<pre><code class="language-text">逐块输出: [&#x27;&#x27;, &#x27;一&#x27;, &#x27;苇&#x27;, &#x27;&#x27;, &#x27;😀&#x27;] &#x27;&#x27;
+中断时已输出: &#x27;一&#x27;
+中断时 finish 报错: &#x27;utf-8&#x27; codec can&#x27;t decode byte 0xe8 in position 0: unexpected end of data
+逐次记账: [33, 33, 34, 0, 0, 1] 合计 101 余数 0
+工具参数 &#x27;{&quot;city&quot;: &quot;北京&quot;}&#x27; -&gt; {&#x27;city&#x27;: &#x27;北京&#x27;}
+工具参数 &#x27;{&quot;city&quot;: &quot;北&#x27; -&gt; None
+工具参数 &#x27;[1, 2]&#x27; -&gt; None
+工具参数 &#x27;{&quot;score&quot;: NaN}&#x27; -&gt; None</code></pre>
+<p>这是起步版本，已知有这些不足，都会在后面的章节解决：</p>
+<ul><li><code>parse_tool_arguments</code> 失败时不抛异常而返回 <code>None</code>，因为模型给出错误参数是 Agent 运行中的正常情况，不算程序错误。但 <code>None</code> 丢掉了失败原因，第 9 章要把原因反馈给模型，所以到时候会改写。另外，<code>1e999</code> 这样的数字仍能通过解析，并得到无穷大。</li><li><code>parse_tool_arguments</code> 遇到嵌套极深的 JSON 时会抛出 <code>RecursionError</code>，这个漏洞是在第 1 章完成后才发现的，第 2 章会修复。</li><li><code>Ledger</code> 没有并发保护，也没有写入数据库，重启后就会丢失（第 10、13 章）。</li></ul>
+<h2 id="section-12">1.12 判断方法</h2>
+<p>遇到数据问题时，可以按下面的顺序推理：</p>
+<ol><li><strong>先看原始字节，不看显示结果。</strong> 界面和日志可能已经做过一次解释。</li><li><strong>列出链路上的每次转换。</strong> 比如：模型 → UTF-8 字节 → 网络分块 → 解码 → JSON 解析 → Python 字符串 → 数据库。逐段检查两端的约定。</li><li><strong>确认单位和基准。</strong> 长度是字节、码点还是 token？偏移量基于哪种文本？时间是秒还是毫秒？金额的最小单位是什么？</li><li><strong>考虑边界。</strong> 类型的上限是多少，系统运行多久、累积多少次才会达到？</li><li><strong>区分表示错误和语义错误。</strong> 数字存得对，含义也可能错。</li></ol>
+<p>审查 Codex 写的相关代码时，可以重点看这些地方：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">代码特征</th><th scope="col">要问的问题</th></tr></thead><tbody><tr><td data-label="代码特征"><code>open()</code> 读写文本却没写 <code>encoding</code></td><td data-label="要问的问题">默认编码取决于系统，换环境后行为是否会变？</td></tr><tr><td data-label="代码特征">对网络字节块直接调用 <code>.decode()</code></td><td data-label="要问的问题">块边界会切断字符吗？</td></tr><tr><td data-label="代码特征"><code>errors=&quot;ignore&quot;</code> 或 <code>errors=&quot;replace&quot;</code></td><td data-label="要问的问题">是否把数据损坏藏起来了？</td></tr><tr><td data-label="代码特征">用 <code>float</code> 累计金额或用 <code>==</code> 比较小数</td><td data-label="要问的问题">这里需要精确结果吗？</td></tr><tr><td data-label="代码特征">用 <code>len(text)</code> 估算 token 或限制长度</td><td data-label="要问的问题">单位对吗？</td></tr><tr><td data-label="代码特征">记录字符位置并跨程序传递</td><td data-label="要问的问题">基准一致吗？有没有 CRLF 或多字节字符？</td></tr><tr><td data-label="代码特征">解析模型输出的 JSON 却没有处理失败</td><td data-label="要问的问题">不合法或被截断时会怎样？</td></tr><tr><td data-label="代码特征">32 位整数列保存计数、用量或编号</td><td data-label="要问的问题">多久会达到上限？</td></tr></tbody></table></div>
+<p>上表是审查线索，并非一律禁止。比如解析第三方的脏日志时，用 <code>errors=&quot;replace&quot;</code> 让程序继续运行可能是合理的；统计看板用浮点数也没问题。关键是写代码的人要能说明理由。</p>
+<h2 id="section-13">1.13 前沿研究：这些基础问题怎样出现在今天的研究中</h2>
+<p>前面讲的都是已有定论的基础知识。这一节看研究者现在正在解决什么问题。你会发现，它们用到的正是本章的知识。</p>
+<p><strong>怎么读这一节：</strong> 每项研究讲它要解决的问题、方法、关键结果、局限和对你的意义。论文都是英文，这里用中文讲解，不要求你读原文。<strong>预印本</strong>指公开在网上、未注明已通过同行评审的论文，结论比已发表的论文更需要谨慎看待。本节计算的结果来自 <code>ch01_frontier</code> 实验；每篇论文我读到了什么程度，列在本节末尾的表中。</p>
+<h3>研究一：同样的内容，不同语言的成本不同</h3>
+<p><strong>对应基础：</strong> 1.4 节 UTF-8 的变长设计，1.5 节 BPE 的切分取决于训练语料。</p>
+<p><strong>问题。</strong> 模型按 token 收费，而 token 是从训练数据中统计出来的。那么，用不同语言表达同样的内容，要付的钱一样吗？</p>
+<p><strong>方法。</strong> Ahia 等（2023）使用<strong>平行语料</strong>，也就是同一内容的多语言译文，这样信息量基本相同，差异只来自语言和分词器。他们计算每种语言平均每句的 token 数，并在 22 种语言上测试了 OpenAI 的接口。</p>
+<p><strong>结果。</strong> 拉丁字母语言的 token 数明显更少。泰卢固语、格鲁吉亚语这类使用独立文字的语言，表达相同信息最多需要约 5 倍的 token。在一项摘要任务中，泰卢固语和阿姆哈拉语的费用最多是英语的约 4 倍。这些语言的用户付得更多，得到的结果却往往更差。Petrov 等（NeurIPS 2023）从摘要看也得到一致的结论：相同文本的 token 数差距最大可达 15 倍；即使是有意为多语言训练的分词器，这种差距依然存在；就算改用字符级或字节级模型，部分语言对之间的差距也超过 4 倍。</p>
+<p><strong>局限。</strong> 数据来自 2023 年的分词器，新模型的比例可能已经变化。我没有在 Ahia 的全文中找到中文和英文的具体比值，所以不能据此说中文比英文贵多少。</p>
+<p><strong>对你的意义。</strong> 比较不同模型的价格时，不能只看每百万 token 的单价。要用你自己的中文业务数据，算出“每完成一个任务”的实际成本。</p>
+<p><strong>相关问题：故障 token。</strong> 分词器和模型通常分开训练，所以词表里可能存在训练时几乎没见过的 token。输入这种 token 可能引发异常行为，著名的例子是 <code>SolidGoldMagikarp</code>。Land 和 Bartolo（EMNLP 2024）提出了自动检测这类 token 的方法，并发现它们在多种模型中普遍存在。</p>
+<h3>研究二：人看不见的字符，模型看得见</h3>
+<p><strong>对应基础：</strong> 1.1 节“字节的含义靠约定”，1.4 节 Unicode 的字符集和编码。这里的核心是：<strong>显示给人看的内容，和程序实际处理的字节序列，是两回事。</strong></p>
+<p>Unicode 中有些字符不显示任何内容，比如<strong>零宽字符</strong>；有些字符外观几乎相同，但码点不同，叫<strong>同形字符</strong>，比如拉丁字母 x 和西里尔字母 х；还有控制显示方向的<strong>双向控制字符</strong>。这些设计本来都有正当用途。</p>
+<p><strong>Bad Characters（Boucher 等，IEEE S&amp;P 2022）。</strong> 他们把攻击分为四类：不可见字符、同形字符、重排序和删除字符。摘要报告，只注入一个这样的字符，就能显著降低有漏洞模型的表现；注入三个，多数模型基本失效。受影响的包括微软、谷歌的商用系统。在防御方面，他们把输入渲染成图片，再用文字识别（OCR）读回来，让模型看到的内容尽量接近人看到的内容。在每类攻击各 500 个对抗样本的翻译实验中，这种方法完全挡住了不可见字符、重排序和删除攻击，也明显缓解了同形字符攻击。代价是正常输入的翻译质量分数（BLEU）下降了 6.2%，算力开销也增加，论文说这未必适合所有应用。实验也只针对这一个翻译模型。</p>
+<p><strong>Trojan Source（Boucher 和 Anderson，USENIX Security 2023）。</strong> 同样的原理用在源代码上：利用双向控制字符，使代码显示的顺序和编译器读取的顺序不同，审查人肉眼看不出来。论文演示了 Python 在内的多种语言。这和你审查 Codex 或第三方代码直接相关：<strong>只看界面显示的 diff，不一定看到了真实内容。</strong></p>
+<p><strong>进入大模型时代。</strong> 下面两篇都是预印本。</p>
+<ul><li><strong>Imperceptible Jailbreaking（Gao 等，2025）。</strong> 用<strong>变体选择符</strong>（本来用于指定字形变体的不可见字符）加在恶意问题后面。屏幕上看不出变化，但分词结果变了。论文报告在四个模型上取得了较高的攻击成功率，并且能推广到提示注入。<strong>提示注入</strong>指把指令藏在模型要处理的内容中，诱使模型执行（第 16 章详讲）。</li><li><strong>Reverse CAPTCHA（Graves，2026）。</strong> 专门测试模型会不会听从不可见字符里的指令，共 5 个模型、8308 次输出。这里的条件很重要：没有任何提示也没有工具时，听从比例不超过 1.1%；允许模型运行 Python 但没有解码提示时，也只有 0–11%。比例真正升高，需要同时具备运行 Python 的能力和解码说明，明确的解码说明最多可提高 95 个百分点。所以，能把解码说明放进提示上下文的攻击者才有明显优势，单靠在网页里藏字符的效果要小得多。这是一篇 5 页的单人预印本，模型数量也少，只能当作值得留意的信号，不是定论。</li></ul>
+<p><strong>对你的意义（我的判断）。</strong> 上面的研究说明风险真实存在，但大小取决于具体条件。Agent 会读取网页、文档和工具结果，这些内容里都可能藏有人看不到的字符。可以这样应对：</p>
+<ol><li>外部文本进入模型前，检查并记录不可见字符和控制字符。</li><li>不能简单地全部删除，因为部分表情和某些语言的正常文字也会用到零宽字符。</li><li>排查时查看码点，不要只看界面显示。</li><li>最重要的是，清洗文本不能作为唯一防线。工具权限要按“输入可能被操纵”来设计（第 16 章）。</li></ol>
+<h3>研究三：温度设为 0，模型输出为什么还会变</h3>
+<p><strong>对应基础：</strong> 1.3 节的舍入误差。</p>
+<p>你可能听说过，把模型的温度参数设为 0，输出就固定了。此时模型总是选概率最高的 token，这叫<strong>贪心解码</strong>。Cooper 等（2026，预印本）指出，实际上相同的模型、提示和软件栈，在不同的 GPU 上仍可能产生不同的输出；GPU 数量和批大小（一次同时处理的请求数）不同，也可能造成差异。</p>
+<p><strong>原因：</strong> 浮点加法不满足结合律，也就是说，运算顺序会影响结果。运行结果：</p>
+<pre><code class="language-text">(0.1 + 0.2) + 0.3 = 0.6000000000000001
+0.1 + (0.2 + 0.3) = 0.6
+(1e16 + 1.0) - 1e16 = 0.0
+(1e16 - 1e16) + 1.0 = 1.0
+按 [1e+16, 1.0, -1e+16, 1.0] 的顺序累加: 1.0
+按 [1.0, 1.0, 1e+16, -1e+16] 的顺序累加: 2.0</code></pre>
+<p>第三行可以用 1.3 节的知识来解释：1e16 附近相邻浮点数的间距是 2，所以 1e16 + 1 恰好落在 1e16 和 1e16 + 2 的正中间。按 1.3 节的规则取尾数末位为偶数的数，结果是 1e16，这个 1 就丢了。同样的数，换个顺序相加，结果可能不同。</p>
+<p>模型计算的主要部分是大规模矩阵乘法，也就是海量的乘法和加法。推理框架在不同架构的 GPU 上会选用不同的矩阵乘法程序（kernel），相加顺序也不同，舍入误差因此不同。当概率最高的两个 token 几乎相等时，这点微小差别就可能改变谁排第一。一旦有一个 token 不同，后面的内容都会跟着改变。</p>
+<p><strong>方法和结果。</strong> 这篇论文固定了相加的顺序，让它只取决于矩阵的形状，与具体设备无关。他们报告，模型中做矩阵乘法的<strong>线性层</strong>，输出在三代 NVIDIA GPU 上逐位相同；完整推理的速度比现有方案快 1.17 到 3.1 倍。</p>
+<p><strong>局限。</strong> 这是预印本，结论针对他们测试的硬件和线性层，我也只读了摘要和引言部分。</p>
+<p><strong>对你的意义。</strong> 不要假设温度 0 就能完全复现。所以：测试不能依赖模型输出的精确文字（第 18 章）；评测时要考虑批大小、硬件变化带来的差异，只跑一次的结果不足为据（第 19 章）；线上和本地环境不同，结果也可能变。云端模型的这些条件你无法控制，同样要留有余地（这几条建议是我的判断）。</p>
+<h3>研究四：模型权重到底需要多少位</h3>
+<p><strong>对应基础：</strong> 1.3 节的位数决定精度和存储，1.9 节的熵。</p>
+<p>一个有 1750 亿参数的模型，存储需求如下（只算权重，运行结果）：</p>
+<pre><code class="language-text">175B 参数 float32: 700.0 GB
+175B 参数 float16: 350.0 GB
+175B 参数 int8: 175.0 GB
+175B 参数 4 位: 87.5 GB</code></pre>
+<p>问题很明确：能不能少用几位，又不明显损失效果？这方面的研究脉络如下：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">研究</th><th scope="col">位数</th><th scope="col">关键思路</th><th scope="col">报告的结果</th></tr></thead><tbody><tr><td data-label="研究">LLM.int8()（Dettmers 等，NeurIPS 2022）</td><td data-label="位数">8 位为主</td><td data-label="关键思路">少数幅度特别大的离群值单独用 16 位计算，超过 99.9% 的数值用 8 位</td><td data-label="报告的结果">推理内存减半，1750 亿参数的模型无性能损失</td></tr><tr><td data-label="研究">GPTQ（Frantar 等，ICLR 2023）</td><td data-label="位数">3–4 位</td><td data-label="关键思路">利用近似的二阶信息，逐步量化并补偿误差</td><td data-label="报告的结果">约 4 个 GPU 小时完成量化，精度损失很小，可在单张 GPU 上运行 1750 亿参数的模型</td></tr><tr><td data-label="研究">QLoRA（Dettmers 等，2023）</td><td data-label="位数">4 位</td><td data-label="关键思路">针对权重分布专门设计 4 位数据类型 NF4</td><td data-label="报告的结果">在单张 48 GB GPU 上微调 650 亿参数的模型</td></tr><tr><td data-label="研究">NVFP4 训练研究（Agrusa 等，2026，研讨会论文）</td><td data-label="位数">4 位</td><td data-label="关键思路">从推理走向直接以 4 位格式训练</td><td data-label="报告的结果">部分层必须保留较高精度，才能恢复准确率</td></tr></tbody></table></div>
+<p>这里的<strong>微调</strong>指在已训练好的模型上用少量数据继续训练，让它适应特定任务。QLoRA 并不是直接更新 4 位权重：它把模型权重冻结为 4 位，只训练一组规模很小的附加参数（LoRA 适配器），计算时使用 16 位，并配合双重量化等节省内存的技术。</p>
+<p><strong>LLM.int8() 说明了一个重要现象。</strong> 模型计算过程中的中间结果叫隐藏状态，它的每一维称为一个特征。这篇论文发现，模型达到约 67 亿参数后，隐藏状态的特定维度上会出现系统性的离群值。这些幅度极大的值会破坏量化精度，此前最精确的 8 位方法因此失效。这再次说明，<strong>位数怎么分配，要看数据的实际分布。</strong></p>
+<p><strong>NF4 把第 1 章的知识串起来了。</strong> 训练好的权重大致服从均值为 0 的正态分布。如果用 4 位，也就是 16 档，均匀地划分数值范围，那么靠近 0 的档位会挤满权重，两端的档位几乎没有权重。可以用 1.9 节的熵来计算这种浪费（教学计算，假设范围是 ±4 个标准差）：</p>
+<pre><code class="language-text">等宽分箱（-4 到 4 个标准差，16 档）: 概率最大 0.1915，最小 0.000233；每权重熵 3.062 位
+等概率分箱: 每档概率 0.0625；每权重熵 4.000 位</code></pre>
+<p>等宽分箱虽然用了 4 位来存储，实际只携带约 3.06 位信息。如果按分位数划分，让每一档的权重数量相等，4 位就能携带满 4 位信息，这正是 NF4 的思路，论文称之为针对正态分布的信息论最优数据类型。</p>
+<p>这里要避免一个推理错误：熵高只说明档位都用满了，不代表重建权重的误差更小。NF4 比普通 4 位浮点数更好，依据的是论文的实验结果（4 位浮点方案落后约 1 个百分点），不能仅由上面的熵计算推出。</p>
+<p><strong>局限。</strong> 上面的结果都针对论文所用的模型和测试任务。“无性能损失”也取决于任务，量化对长上下文或少见语言的影响，需要在你自己的场景中评测。</p>
+<p><strong>对你的意义。</strong> 调用云端模型时，你看不到这些细节，但自己部署开源模型时，显存预算和量化方式是首先要做的决定。估算公式就是“参数量 × 每参数字节数”，再加上量化常数等额外开销。</p>
+<h3>研究五：向量的维度决定了它能表达什么</h3>
+<p><strong>对应基础：</strong> 1.1 节“位数决定能区分的状态数”，1.7 节的向量和点积。这一项是本节和你的工作最相关的，也值得跟着推导一遍。</p>
+<p><strong>问题。</strong> 大家通常认为，向量检索效果不好，是因为查询太刁钻，或者模型不够好，换更大的模型、更多数据就能解决。Weller 等（ICLR 2026）问的是：<strong>即使模型完美，固定的维度本身会不会限制能检索出的结果组合？</strong></p>
+<p><strong>推导。</strong> 这里的直觉和 1.1 节一样：表示空间有限，能区分的情况就有限。设文档是 n 个单位向量 v₁…vₙ，查询也是单位向量。分数是两者的点积。如果存在一个查询 u，使 k 个文档组成的集合 S 中每个文档的分数，都比其他文档高出至少 2γ，就说集合 S 能“以间隔 γ 被检索到”。要求所有 k 元子集都能被检索到，维度 d 至少要多大？</p>
+<p>第一步：取两个不同的集合 S 和 T，选 i 属于 S 不属于 T，j 属于 T 不属于 S。根据定义：</p>
+<pre><code class="language-text">⟨u_S, v_i − v_j⟩ ≥ 2γ
+⟨u_T, v_j − v_i⟩ ≥ 2γ
+两式相加：⟨u_S − u_T, v_i − v_j⟩ ≥ 4γ</code></pre>
+<p>第二步：由柯西–施瓦茨不等式，并且单位向量之差的长度不超过 2，得到 ‖u_S − u_T‖ ≥ 2γ。也就是说，任意两个查询向量都至少相距 2γ。</p>
+<p>第三步：以每个查询向量为中心，画半径为 γ 的小球。这些小球互不重叠，并且都在半径为 1 + γ 的大球之内。d 维球的体积与半径的 d 次方成正比，所以 M 个小球的总体积不超过大球的体积，其中 M = C(n,k)，即 k 元子集的总数：</p>
+<pre><code class="language-text">C(n,k) · γ^d ≤ (1 + γ)^d
+所以：d ≥ ln C(n,k) / ln(1 + 1/γ)</code></pre>
+<p>这叫<strong>球填充论证</strong>。这里可以打个比方：在一个大房间里放互不重叠的球，房间的“维度”决定了能放多少个。这个比方只帮助理解容量的意义，并不说明向量实际如何分布。</p>
+<p>取 γ = 0.1，这个下界的数值是：</p>
+<pre><code class="language-text">n=100, k=2: C(n,k) 约 4950.0；d &gt;= 4
+n=1000, k=10: C(n,k) 约 2.634095604619702e+23；d &gt;= 23
+n=1000000, k=2: C(n,k) 约 499999500000.0；d &gt;= 12
+n=1000000, k=100: C(n,k) 约 1469 位二进制；d &gt;= 425</code></pre>
+<p>论文强调这是一个非常宽松的下界，实际需要的维度要高得多。</p>
+<p><strong>实验。</strong> 他们直接优化向量本身，不经过任何模型和语言，并且可以看到测试答案，不受真实模型的那些限制。他们逐步增加文档数，直到优化不再能解决所有两两组合（k = 2），这个点称为临界文档数，可以用三次多项式拟合。下面把论文的拟合公式代入几个维度（512 及以上的数值，论文明确称为外推；论文正文没写实验做到多少维）：</p>
+<pre><code class="language-text">d=64: 1,430
+d=512: 512,290
+d=1024: 4,031,488
+d=4096: 255,150,979</code></pre>
+<p>按这个外推，4096 维的优化大约在 2.5 亿个文档时不再成功。要注意，这是优化方法失败的临界点，不是数学上的硬上限。论文附录也提到，另一项研究改用 sigmoid 损失函数、不要求间隔时，能用更少的维度解决，这涉及“能否学出来”的问题，还没有定论。</p>
+<p><strong>真实模型的表现。</strong> 他们构造了数据集 LIMIT，查询非常简单，比如“谁喜欢夏威夷披萨”。为了评价结果，这里要用到<strong>召回率 recall@k</strong>：在返回的前 k 个结果中，找到了多少比例的正确答案。结果是：完整版 5 万个文档，多个当时领先的向量模型连 20% 的 recall@100 都很难达到；只有 46 个文档的小版本，recall@20 也解决不了。不过，小版本用自由优化的向量只要 12 维就能表示，所以真实模型的失败还有维度以外的原因；论文同时观察到，维度越高，效果越好。对比方法的表现很有启发性：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">方法</th><th scope="col">在 LIMIT 上的表现</th><th scope="col">代价</th></tr></thead><tbody><tr><td data-label="方法">单向量模型</td><td data-label="在 LIMIT 上的表现">很差</td><td data-label="代价">依赖维度</td></tr><tr><td data-label="方法"><strong>BM25</strong>（传统的关键词检索。可看作维度极高、绝大部分分量为 0 的稀疏向量）</td><td data-label="在 LIMIT 上的表现">接近满分</td><td data-label="代价">小版本把内容换成同义词后，下降超过 89%，比多数单向量模型差</td></tr><tr><td data-label="方法"><strong>多向量模型</strong>（每段文本用多个向量表示）</td><td data-label="在 LIMIT 上的表现">明显好于单向量，但离解决还差得远</td><td data-label="代价">存储和计算更多</td></tr><tr><td data-label="方法"><strong>重排序模型</strong>（让模型直接同时看查询和文档）</td><td data-label="在 LIMIT 上的表现">用长上下文大模型做实验，小版本 1000 个查询全部答对</td><td data-label="代价">太贵，不能用于全库检索的第一步</td></tr></tbody></table></div>
+<p><strong>局限。</strong> LIMIT 有意让所有两两组合都出现，作者认为这样更难，但也说未能证明它是最难的。真实业务的查询未必需要这么多组合。论文还写明，它无法事先判断哪些组合会失败，也没有给出允许部分错误时的界。所以这项研究并不是说向量检索不能用，它说明的是这种方法有根本的容量限制，不是单靠更好的模型就能解决。论文也认为向量检索仍适用于第一阶段的检索。</p>
+<p><strong>对你的意义（我的判断）。</strong> 向量检索适合快速召回候选，不要指望它独立解决所有检索问题；如果用户的查询带有复杂的条件组合，要特别当心。第 14 章会讲混合检索和重排序。这是我由此作出的推论，论文本身没有研究混合检索，并且认为各种替代方案都还没有明确的解决路径。</p>
+<p><strong>另一个方向：压缩向量。</strong> 1.7 节算过存储成本，下面是几种压缩方案的结果（100 万条 1536 维）：</p>
+<pre><code class="language-text">float32 全维度: 每条 6144 字节；共 6.144 GB
+float32 截断到 256 维: 每条 1024 字节；共 1.024 GB
+二值化 全维度: 每条 192 字节；共 0.192 GB</code></pre>
+<p><strong>二值化</strong>指每一维只保留 1 位（通常是正负号），所以 1536 维只要 192 字节。直接截断普通向量的前几维会明显损失效果。<strong>Matryoshka Representation Learning</strong>（Kusupati 等，2022）的做法是在训练时就要求向量的前若干维单独也能使用。论文报告，在 ImageNet-1K 图像分类上，同样准确率下向量可以小至 1/14。Weller 的实验也说明，部分文本模型已经在使用这种技术。</p>
+<p>向量还可以进一步量化。<strong>乘积量化（PQ）</strong>把向量切成几段，每段用预先训练的一组代表向量（<strong>码本</strong>）中最接近的编号代替，每条向量最后只存这些编号，其字节数叫<strong>码长</strong>。MRVQ（Culatana 等，2026）是另一类方法，称为残差量化，它让一份索引同时支持多种维度和码长。相对三个分别训练的 QINCo2 索引，它的内存只需 1/17.8 到 1/22；相对精简的共享模型方案，只需约 1/2；相同码长下，排序质量优于 PQ 等方法。但论文也如实报告，分别训练的 QINCo2 在一个数据集上的排序质量（nDCG@10，第 19 章讲）比它高 0.026 到 0.107，并报告了两个负面结果。论文自己的结论是，它是一种低内存方案，不是在质量上普遍胜出。这种既说收益也说代价的写法，是判断一篇论文是否可信的好线索。</p>
+<h3>研究六：声音如何变成模型的输入</h3>
+<p><strong>对应基础：</strong> 1.8 节的采样率和 PCM。</p>
+<p>语音识别模型 Whisper（Radford 等，2022）的输入不是 PCM 本身。论文说明，所有音频重采样到 16,000 Hz，再计算 80 通道的对数 Mel 频谱，窗长 25 毫秒，步长 10 毫秒。<strong>频谱</strong>记录每一小段时间内各频率的能量；<strong>Mel</strong> 是一种模仿人耳感知的频率刻度，低频分得细，高频分得粗；取对数则接近人对响度的感受。论文把音频切成 30 秒一段来处理。这个过程可以用 1.8 节的知识算出来：</p>
+<pre><code class="language-text">每个窗口 400 个采样；每个步长 160 个采样；每秒 100 帧
+30 秒: 3000 帧；80 通道共 240000 个数值；原始 PCM 960000 字节</code></pre>
+<p>论文没有说明为什么选 16 kHz。我的判断是，它覆盖了 1.8 节所说的语音主要信息，而更高的采样率会增加数据量。另一个正在发展的方向是把声音表示成离散的 token，和文字统一处理（Mousavi 等 2025 年的综述，我只读了摘要片段）。</p>
+<h3>这一节的阅读范围</h3>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">论文</th><th scope="col">状态</th><th scope="col">我读到的程度</th></tr></thead><tbody><tr><td data-label="论文">Ahia 等 2023</td><td data-label="状态">预印本页面未注明发表信息</td><td data-label="我读到的程度">全文，只核对相关部分</td></tr><tr><td data-label="论文">Petrov 等 2023</td><td data-label="状态">NeurIPS 2023</td><td data-label="我读到的程度">只有摘要，全文未取得</td></tr><tr><td data-label="论文">Land、Bartolo 2024</td><td data-label="状态">EMNLP 2024</td><td data-label="我读到的程度">只有摘要，全文未取得</td></tr><tr><td data-label="论文">Boucher 等（Bad Characters）</td><td data-label="状态">IEEE S&amp;P 2022</td><td data-label="我读到的程度">摘要和防御部分</td></tr><tr><td data-label="论文">Boucher、Anderson（Trojan Source）</td><td data-label="状态">USENIX Security 2023</td><td data-label="我读到的程度">摘要和部分正文</td></tr><tr><td data-label="论文">Gao 等 2025</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要和引言</td></tr><tr><td data-label="论文">Graves 2026</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">全文的结果和局限部分</td></tr><tr><td data-label="论文">Cooper 等 2026</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要和引言</td></tr><tr><td data-label="论文">Dettmers 等 2022（LLM.int8）</td><td data-label="状态">NeurIPS 2022</td><td data-label="我读到的程度">摘要和部分正文</td></tr><tr><td data-label="论文">Frantar 等 2022（GPTQ）</td><td data-label="状态">ICLR 2023</td><td data-label="我读到的程度">摘要和算法部分</td></tr><tr><td data-label="论文">Dettmers 等 2023（QLoRA）</td><td data-label="状态">页面注明 NeurIPS 投稿扩展版</td><td data-label="我读到的程度">摘要和数据类型部分</td></tr><tr><td data-label="论文">Agrusa 等 2026</td><td data-label="状态">ICML 2026 研讨会</td><td data-label="我读到的程度">摘要</td></tr><tr><td data-label="论文">Weller 等 2025</td><td data-label="状态">ICLR 2026</td><td data-label="我读到的程度">定理、证明、实验和讨论部分</td></tr><tr><td data-label="论文">Kusupati 等 2022（MRL）</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要</td></tr><tr><td data-label="论文">Culatana 等 2026（MRVQ）</td><td data-label="状态">页面带 NeurIPS 2026 研讨会标记，是否录用未注明</td><td data-label="我读到的程度">摘要</td></tr><tr><td data-label="论文">Radford 等 2022（Whisper）</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">模型输入部分</td></tr><tr><td data-label="论文">Mousavi 等 2025</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要片段</td></tr></tbody></table></div>
+<p>这不等于精读全部论文。如果你想深入某一篇，告诉我，我可以另写一篇完整的精读。</p>
+<h2 id="section-14">1.14 知识串联：这一章在全书中的位置</h2>
+<p>这一章的内容不是孤立的知识点，而是后面反复使用的四条线索：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">线索</th><th scope="col">本章的表现</th><th scope="col">后面还会在哪里出现</th></tr></thead><tbody><tr><td data-label="线索"><strong>含义靠约定</strong></td><td data-label="本章的表现">字节序、UTF-8、CRLF、JSON</td><td data-label="后面还会在哪里出现">HTTP 协议头（第 6 章）；分词器和模型必须配套（第 7 章）；工具参数的结构（第 8 章）；数据语义错误（第 13 章）；提示注入利用显示和处理之间的差异（第 16 章）</td></tr><tr><td data-label="线索"><strong>位数和容量有限</strong></td><td data-label="本章的表现">溢出、浮点精度、向量维度下界、权重量化</td><td data-label="后面还会在哪里出现">上下文窗口（第 7、12 章）；数据库列类型（第 13 章）；检索的容量限制（第 14 章）</td></tr><tr><td data-label="线索"><strong>信息量决定能压缩多少</strong></td><td data-label="本章的表现">熵、压缩、NF4</td><td data-label="后面还会在哪里出现">训练模型用的交叉熵（第 7 章）；上下文压缩会丢什么（第 12 章）</td></tr><tr><td data-label="线索"><strong>测量本身可能出错</strong></td><td data-label="本章的表现">换行符统计错误、温度 0 不可复现</td><td data-label="后面还会在哪里出现">测试为什么会假通过（第 18 章）；评测的统计方法（第 19 章）；监控指标的含义（第 20 章）</td></tr></tbody></table></div>
+<p>依赖关系也很明确。第 2 章讲这些字节和浮点数如何存放在内存中；第 6 章讲流式字节如何通过网络到达；第 7 章讲 token 和向量由模型如何使用；第 9 章开始，示例 Agent 正式用上本章的三个部件。</p>
+<h2 id="section-15">1.15 权威书籍：想读得更深，读什么</h2>
+<p>下面的书按“这一章对应哪部分”来列。有中文版的优先读中文版。我核实了 CS:APP 和 SLP3 的网站、Goldberg 论文和 Unicode 标准的页面都可访问。书的具体章节和中文版信息主要来自我的记忆，购买或阅读前请对照目录确认。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">书或文献</th><th scope="col">读哪里</th><th scope="col">为什么读</th></tr></thead><tbody><tr><td data-label="书或文献">Bryant、O'Hallaron《深入理解计算机系统》（CS:APP）</td><td data-label="读哪里">第 2 章 信息的表示和处理</td><td data-label="为什么读">卡内基梅隆大学的经典教材，整数、补码、浮点数讲得最系统，也是下一章的主要参考</td></tr><tr><td data-label="书或文献">Goldberg, <em>What Every Computer Scientist Should Know About Floating-Point Arithmetic</em>（1991，英文）</td><td data-label="读哪里">舍入误差部分</td><td data-label="为什么读">浮点数的经典论文。数学你没有障碍，主要门槛是英文</td></tr><tr><td data-label="书或文献">《Unicode 标准》</td><td data-label="读哪里">第 2、3 章</td><td data-label="为什么读">字符集和编码的权威定义，遇到具体问题时查阅</td></tr><tr><td data-label="书或文献">Ramalho《流畅的 Python》</td><td data-label="读哪里">文本和字节序列一章</td><td data-label="为什么读">专门讲 Python 中的 Unicode，也和第 3 章衔接</td></tr><tr><td data-label="书或文献">Kleppmann《数据密集型应用系统设计》</td><td data-label="读哪里">数据编码与演化一章</td><td data-label="为什么读">讲 JSON 等编码格式的取舍，第 13 章还会用到</td></tr><tr><td data-label="书或文献">Jurafsky、Martin, <em>Speech and Language Processing</em>（第 3 版草稿，网上免费）</td><td data-label="读哪里">第 2 章 Words and Tokens</td><td data-label="为什么读">自然语言处理的标准教材，正文是英文</td></tr><tr><td data-label="书或文献">Shannon, <em>A Mathematical Theory of Communication</em>（1948，英文）</td><td data-label="读哪里">前两部分</td><td data-label="为什么读">信息论的开山之作，看看熵最初是怎样提出的</td></tr><tr><td data-label="书或文献">Cover、Thomas《信息论基础》</td><td data-label="读哪里">第 2、5 章</td><td data-label="为什么读">熵和压缩的标准教材，比本章严格</td></tr><tr><td data-label="书或文献">Oppenheim、Schafer《离散时间信号处理》</td><td data-label="读哪里">采样一章</td><td data-label="为什么读">如果你做语音，这是采样和混叠的标准教材</td></tr></tbody></table></div>
+<p><strong>建议的顺序：</strong> 优先读 CS:APP 第 2 章，它和本章最接近。其余的可以等工作中用到再读。</p>
+<h2 id="section-16">章末自查（可选）</h2>
+<details>
+<summary>1. 16 位补码中，-1 的二进制是什么？为什么？</summary>
+<p><code>1111111111111111</code>。−1 的表示是 65536 − 1 = 65535，也就是 16 个 1。也可以用“取反加 1”验证：1 是 <code>0000000000000001</code>，取反后是 <code>1111111111111110</code>，加 1 得全 1。</p>
+</details>
+<details>
+<summary>2. 为什么 0.5 + 0.25 == 0.75 在 Python 中是 True，而 0.1 + 0.2 == 0.3 是 False？</summary>
+<p>0.5、0.25、0.75 的分母都是 2 的幂，可以用二进制精确表示，运算没有舍入。0.1、0.2、0.3 都不能精确表示，存储时已有舍入误差，相加后结果落在与 0.3 的存储值不同的浮点数上。</p>
+</details>
+<details>
+<summary>3. 一个 UTF-8 字节流从中间开始读，第一个字节是 0x8B。应该怎么处理？</summary>
+<p>0x8B 的二进制是 <code>10001011</code>，以 <code>10</code> 开头，是后续字节，不是字符的开头。向后跳过所有以 <code>10</code> 开头的字节，直到遇到一个首字节。这就是 UTF-8 的自同步性质，最多跳过 3 个字节。</p>
+</details>
+<details>
+<summary>4. 你的 Agent 服务把模型的流式字节转发给前端，部分用户偶尔看到“�”。列出排查步骤。</summary>
+<p>先保存上游发来的原始字节。如果 <code>�</code> 已经在上游的内容中，问题在推理服务或上游接口。如果原始字节没问题，再检查链路中是否有地方按块解码（比如每收到一块就 <code>.decode()</code>），把它换成增量解码或直接转发字节，由最终一端统一解码。这个问题只在块边界切到多字节字符时才发生，所以要用固定切块的方式构造测试，而不是靠偶然复现。</p>
+</details>
+<details>
+<summary>5. 一个向量库存了 500 万条 768 维 float32 向量，原始向量数据至少占多少内存？改成 float64 呢？</summary>
+<p>5×10⁶ × 768 × 4 = 15.36×10⁹ 字节，约 15.36 GB。float64 翻倍，约 30.72 GB。索引和元数据另算。</p>
+</details>
+<details>
+<summary>6. 爱国者案例中，为什么运行时间越长，误差越大？这和循环累加 0.1 的误差有什么不同？</summary>
+<p>时间由“计数值 × 截断后的 1/10”算出，单次截断误差固定，被计数值放大，所以误差和运行时长成正比。循环累加的误差来自每次加法的舍入，方向和大小随当前数值变化，累积方式不同。</p>
+</details>
+<details>
+<summary>7. 两个程序都在计算同一份文本中的位置，为什么结果会不同？</summary>
+<p>先确认一个程序是否按原始字节定位，另一个是否按解码、统一换行后的字符定位。用有两行文本的小样本对照输入、计算和最终位置，可以检验两个程序是否使用了共同的基准。</p>
+</details>
+<h2 id="section-17">参考来源</h2>
+<p>前沿研究的论文列在下方，阅读范围见 1.13 节末尾的表。</p>
+<p><strong>论文（arXiv 编号）：</strong> Ahia 等 2305.13707；Petrov 等 2305.15425；Land、Bartolo 2405.05417；Boucher 等 2106.09898；Boucher、Anderson 2111.00169；Gao 等 2510.05025；Graves 2603.00164；Cooper 等 2609.25624；Dettmers 等 2208.07339；Frantar 等 2210.17323；Dettmers 等 2305.14314；Agrusa 等 2610.24343；Weller 等 2508.21038；Kusupati 等 2205.13147；Culatana 等 2610.03651；Radford 等 2212.04356；Mousavi 等 2506.10274；Sennrich 等 1508.07909。</p>
+<p><strong>已取得原文或摘录：</strong></p>
+<ul><li>Python 官方文档：<a href="https://docs.python.org/3/tutorial/floatingpoint.html" rel="noopener">浮点数算术</a>；<a href="https://docs.python.org/3/library/functions.html#open">open 函数</a>；<a href="https://docs.python.org/3/whatsnew/3.12.html" rel="noopener">Python 3.12 更新说明</a>。</li><li>爱国者导弹：<a href="https://www-users.cse.umn.edu/~arnold/disasters/patriot.html" rel="noopener">D. Arnold 整理的页面</a>。这是二手资料，官方调查报告未能取得原文。</li><li>波音 787：<a href="https://www.engadget.com/2015-05-01-boeing-787-dreamliner-software-bug.html" rel="noopener">Engadget，2015 年 5 月</a>，引用 FAA 原话；溢出解释来自其中转引的网友评论。</li></ul>
+<p><strong>写作时未重新核对原文，依据的是公认知识：</strong> IEEE 754、Unicode 和 UTF-8 的规范内容；P. Gage, <em>A New Algorithm for Data Compression</em>, 1994；R. Sennrich, B. Haddow, A. Birch, <em>Neural Machine Translation of Rare Words with Subword Units</em>, ACL 2016；奈奎斯特定理和量化信噪比的标准推导。</p></main></div></body></html>

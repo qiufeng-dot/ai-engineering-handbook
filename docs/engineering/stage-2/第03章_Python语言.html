@@ -1,0 +1,1171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>第 3 章 Python 语言：读懂和写出可靠的 Agent 代码｜开发学习</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f5f4ef;color:#202b29;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:19px;line-height:1.92}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #a16b12;outline-offset:4px}.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:10}.skip:focus{top:8px}.top{max-width:1240px;margin:auto;padding:24px 28px;border-bottom:1px solid #d7d9d1;display:flex;justify-content:space-between;gap:24px;align-items:center}.brand{font-weight:700;text-decoration:none;font-size:21px}.topnav{font-size:16px;display:flex;gap:22px;flex-wrap:wrap}.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:38px;padding:36px 28px 64px}.rail{font-size:16px;position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding-right:14px}.rail h2{font-size:17px;margin:0 0 15px}.rail ol{list-style:none;margin:0;padding:0}.rail li{margin:0 0 8px}.rail a{display:block;line-height:1.65;text-decoration:none;padding:8px 10px;border-left:3px solid transparent}.rail a[aria-current=page]{background:#fff;border-color:var(--accent);font-weight:700}.rail .num{display:block;font-size:12px;letter-spacing:1px;color:#66746c}.paper{min-width:0;background:#fff;padding:36px 44px 44px;border:1px solid #e0e1da;border-radius:8px}h1{font-size:35px;line-height:1.5;letter-spacing:-.5px;margin:10px 0 28px;overflow-wrap:anywhere}h2{font-size:26px;line-height:1.55;margin:46px 0 18px;padding-top:9px;border-top:1px solid #e3e5dd}h3{font-size:22px;line-height:1.65;margin:28px 0 12px}p{margin:0 0 21px}li{margin-bottom:8px}.eyebrow{font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--accent);margin:0 0 10px}.lede{font-size:22px;color:#44594f}.meta{font-size:15px;color:#59675f}.toc{background:#f4f6f1;border:1px solid #dfe4da;padding:13px 18px;margin:24px 0 32px;border-radius:6px}.toc summary{cursor:pointer;font-size:17px;font-weight:600}.toc ol{font-size:16px;padding-left:24px;line-height:1.8}.equation{background:#f1f5f1;border-left:4px solid var(--accent);padding:20px 22px;margin:24px 0;font-family:"Cambria Math","Microsoft YaHei",serif;font-size:20px;overflow-wrap:anywhere;line-height:2}pre{background:#f1f3ef;border:1px solid #d7ded4;padding:18px;overflow-x:auto;font-size:15px;line-height:1.8}code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.88em;overflow-wrap:anywhere}blockquote{border-left:4px solid #b6c1ae;margin:24px 0;padding:10px 22px;color:#4d5d52}.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.75}th,td{border:1px solid #d8ddd4;text-align:left;vertical-align:top;padding:12px 13px;overflow-wrap:anywhere}th{background:#edf2ec;font-weight:700}tbody tr:nth-child(even){background:#fafbf8}.pager{display:flex;justify-content:space-between;gap:22px;padding-top:26px;margin-top:44px;border-top:1px solid #dce0d7;font-size:16px}.pager a{max-width:48%}.end{max-width:1240px;padding:0 28px 36px;margin:auto;color:#637067;font-size:14px}.cards{list-style:none;padding:0;display:grid;gap:15px}.cards li{margin:0;padding:19px 21px;border:1px solid #dce1d7;border-radius:6px}.cards a{font-size:21px;font-weight:600;text-decoration:none}.cards small{display:block;color:#647066;font-size:14px}.notice{background:#f6f2e7;border-left:4px solid #a67a2e;padding:18px 22px;font-size:17px;margin:24px 0}details>summary{cursor:pointer}.source-hash{font-size:12px;word-break:break-all}@media(max-width:1000px){.layout{grid-template-columns:210px minmax(0,1fr);gap:24px;padding:25px 20px}.paper{padding:28px}.rail{font-size:15px}h1{font-size:31px}}@media(max-width:760px){body{font-size:18px;line-height:1.9}.top{padding:20px;display:block}.topnav{margin-top:13px;gap:20px}.layout{display:block;padding:20px 12px}.rail{display:none}.paper{padding:23px 19px;border-radius:5px}h1{font-size:28px}h2{font-size:24px}h3{font-size:21px}.lede{font-size:20px}.equation{font-size:18px;padding:16px}.table-scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{border:1px solid #d8ddd4;margin-bottom:15px}td{border:0;border-bottom:1px solid #e3e8df;padding:10px 13px}td:last-child{border-bottom:0}td::before{content:attr(data-label);display:block;font-weight:700;color:#526557;font-size:14px}.pager{font-size:15px}.cards a{font-size:19px}}@media print{body{background:white;color:black;font-size:11pt;line-height:1.6}.top,.rail,.toc,.pager,.skip,.end{display:none}.layout{display:block;padding:0}.paper{padding:0;border:0}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}h3{font-size:13pt;break-after:avoid}.table-scroll{overflow:visible}table{font-size:9pt}tr{break-inside:avoid}.equation{break-inside:avoid}a{color:black}}.fig{margin:28px 0;padding:0;text-align:center}.fig img{max-width:100%;height:auto;border:1px solid #e0e3dc;border-radius:6px;background:#fff}.fig-narrow img{max-width:560px;width:100%}.fig figcaption,.figcap{font-size:15px;line-height:1.75;color:#4f5f56;text-align:left;margin-top:10px;padding:0 4px}.figcap{margin:-8px 0 24px}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0 18px}.kanban .col{background:#f4f6f1;border:1px solid #dce1d7;border-radius:6px;padding:10px;min-height:150px}.kanban h4{margin:0 0 8px;font-size:15px;color:#33443b}.kanban p{margin:0 0 8px;background:#fff;border:1px solid #d8ddd4;border-radius:4px;padding:6px 8px;font-size:14px;line-height:1.5}.kanban .hot{background:#fbf1dc;border-color:#e2c98f}.kanban .done{background:#e5f2ea}
+details:not(.toc){border:1px solid #dfe4da;border-radius:6px;padding:10px 16px;margin:12px 0;background:#fafbf8}details:not(.toc)>summary{font-weight:600}details[open]:not(.toc)>summary{margin-bottom:10px}
+pre code{font-size:14px}
+@media(max-width:760px){.kanban{grid-template-columns:1fr 1fr}}
+
+.offline-note{font-size:.85em;opacity:.8;margin-inline:1rem}
+.offline-guide{font-size:.92em;color:var(--muted,#545e6a)}
+@media(max-width:760px){.rail{display:block;position:static;max-height:none;padding:10px 8px}.rail ol{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rail li{margin-bottom:0}.offline-note{margin-inline:0}}
+
+</style></head><body style="--accent:#1f5a8a"><a class="skip" href="#content">跳到正文</a><header class="top"><a class="brand" href="#book-chapters">开发学习 · 第二阶段：用 Python 做大模型应用与 Agent</a><span class="offline-note">离线 HTML · 六章放在同一文件夹可切换章节</span></header><div class="layout"><aside id="book-chapters" class="rail" aria-label="全书章节"><h2>阅读顺序</h2><ol><li><a href="%E7%AC%AC01%E7%AB%A0_%E6%95%B0%E6%8D%AE%E6%98%AF%E4%BB%80%E4%B9%88.html"><span class="num">第 1 章</span>数据是什么</a></li><li><a href="%E7%AC%AC02%E7%AB%A0_%E7%A8%8B%E5%BA%8F%E6%80%8E%E4%B9%88%E8%BF%90%E8%A1%8C.html"><span class="num">第 2 章</span>程序怎么运行</a></li><li><a href="%E7%AC%AC03%E7%AB%A0_Python%E8%AF%AD%E8%A8%80.html" aria-current="page"><span class="num">第 3 章</span>Python 语言</a></li><li><a href="%E7%AC%AC04%E7%AB%A0_%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E5%A4%8D%E6%9D%82%E5%BA%A6.html"><span class="num">第 4 章</span>数据结构与复杂度</a></li><li><a href="%E7%AC%AC05%E7%AB%A0_%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.html"><span class="num">第 5 章</span>操作系统</a></li><li><a href="%E7%AC%AC06%E7%AB%A0_%E7%BD%91%E7%BB%9C%E4%B8%8EHTTP.html"><span class="num">第 6 章</span>网络与 HTTP</a></li></ol></aside><main class="paper" id="content"><p class="eyebrow">第一部分 · 从数据到第一次模型调用</p><h1>第 3 章 Python 语言：读懂和写出可靠的 Agent 代码</h1><details class="toc"><summary>本章目录 · 17 节</summary><ol><li><a href="#section-1">3.1 值和类型</a></li><li><a href="#section-2">3.2 容器</a></li><li><a href="#section-3">3.3 函数</a></li><li><a href="#section-4">3.4 装饰器</a></li><li><a href="#section-5">3.5 类型标注</a></li><li><a href="#section-6">3.6 类、对象和数据类</a></li><li><a href="#section-7">3.7 异常</a></li><li><a href="#section-8">3.8 上下文管理器和生成器</a></li><li><a href="#section-9">3.9 模块和导入</a></li><li><a href="#section-10">3.10 虚拟环境和依赖</a></li><li><a href="#section-11">3.11 读懂一个模型 SDK</a></li><li><a href="#section-12">3.12 示例系统：消息、工具注册和错误分类</a></li><li><a href="#section-13">3.13 前沿研究：模型怎样写代码、配环境、填参数</a></li><li><a href="#section-14">3.14 知识串联</a></li><li><a href="#section-15">3.15 权威书籍</a></li><li><a href="#section-16">章末自查（可选）</a></li><li><a href="#section-17">参考来源</a></li></ol></details>
+<p class="offline-guide">配图与页面内演示随本文件打开。需要配套脚本的练习可结合正文示例自行复现。</p>
+<p>前两章讲了数据怎样表示、程序怎样运行。这一章讲你每天都在读写的 Python 语言本身：一行代码按什么规则执行，哪些写法看起来没问题、运行起来却会出错。</p>
+<p>先看几个开发 Agent 时会遇到的问题。每个问题里用到的说法，本章都会从头讲：</p>
+<ul><li>用户把<strong>温度</strong>（控制模型回答随机程度的参数）设成 0，程序却按 0.7 运行，没有任何报错。</li><li>用一个循环注册三个工具，结果不管调用哪个，执行的都是最后一个。</li><li>给工具函数加了一段“记录调用日志”的通用代码之后，程序自动生成的工具说明里，参数全都不见了。</li><li>同一份代码，在同事电脑上能运行，在你的电脑上找不到要导入的文件；你的电脑上也用不了安装第三方库的 <code>pip</code> 命令。</li><li>Codex 建议你安装一个库，可这个库名其实是模型编出来的，而有人可能已经用这个名字上传了恶意代码。</li></ul>
+<p>这一章先讲值和类型，再讲容器、函数、装饰器、类型标注、类、异常、上下文管理器和生成器，最后讲模块、导入、虚拟环境和依赖。每一部分都回到 Agent 代码。读完后，你应该能读懂一个模型 SDK（官方提供的调用库）的源代码在做什么，也能判断 Codex 写的 Python 代码里哪些地方容易藏着错误。</p>
+<p><strong>实验环境：</strong> Windows 上的 64 位 CPython 3.12.10。解释器在不同版本上的行为差异见对应小节。</p>
+<p><strong>关于“来历”：</strong> 本章多处讲到某个设计是哪一年、由谁、为了解决什么问题加进 Python 的。这些信息来自 Python 官方的改进提案 <strong>PEP</strong>（Python Enhancement Proposal）。每个 PEP 是一份公开文档，写明要改什么、为什么改、讨论过哪些替代方案，被采纳后成为语言的一部分。读 PEP 是了解一个设计“为什么是这样”的最好办法，书里引用的 PEP 都核对过官方页面。</p>
+<h2 id="section-1">3.1 值和类型</h2>
+<h3>先学会读本章的代码</h3>
+<p>本章会给出大量很短的代码和它们的运行结果。为了让没学过 Python 的人也能跟上，先把读代码要用到的几个最基本的写法讲清楚。后面每出现一个新写法，都会在第一次出现的地方解释。</p>
+<p>书里有两种灰色方框。一种是代码，告诉 Python 要做什么；另一种前面写着“运行结果”，是这段代码真正运行后打印出来的内容，摘自实验日志。先看一段代码：</p>
+<pre><code class="language-python">city = &quot;北京&quot;
+print(city)
+print(f&quot;{city}晴&quot;)
+print(f&quot;3 * 4 = {3 * 4}&quot;)
+print(f&quot;加 !r 显示引号: {city!r}&quot;)</code></pre>
+<p>逐行解释：</p>
+<ol><li><code>city = &quot;北京&quot;</code> 是<strong>赋值</strong>：右边是一个值，这里是用引号括起来的文字，叫<strong>字符串</strong>；左边是一个名字，叫<strong>变量</strong>。赋值的意思是“让名字 <code>city</code> 指向右边的值”，不是数学里的“相等”。</li><li><code>print(city)</code> 是<strong>调用函数</strong>。<code>print</code> 是 Python 自带的函数，作用是把括号里的东西打印出来。“函数名后面跟一对括号，括号里放要交给它的值”，这是调用任何函数的写法，括号里的值叫<strong>参数</strong>。</li><li><code>f&quot;{city}晴&quot;</code> 是一种特殊的字符串，开头多了一个字母 <code>f</code>，叫 <strong>f 字符串</strong>。它里面用花括号 <code>{}</code> 括起来的部分会被<strong>计算</strong>，再把结果填进文字里。这里 <code>{city}</code> 被换成了“北京”。</li><li>花括号里可以写任何<strong>表达式</strong>。表达式是能算出一个值的写法，比如 <code>3 * 4</code>（算出 12）、<code>city</code>（算出它指向的字符串）。与之相对的是<strong>语句</strong>，它是执行一个动作的命令，比如赋值、后面要讲的 <code>if</code> 和 <code>def</code>。<code>{3 * 4}</code> 会先算出 12 再填进去，<code>*</code> 是乘号。</li><li>花括号里在表达式后面加上 <code>!r</code>，表示按“代码里的写法”显示这个值，字符串会带上引号。这样能看清它是字符串，也能看清首尾有没有空格。</li></ol>
+<p>运行结果：</p>
+<pre><code class="language-text">北京
+北京晴
+3 * 4 = 12
+加 !r 显示引号: &#x27;北京&#x27;</code></pre>
+<p>本章的实验脚本几乎每一行输出都是用 f 字符串拼出来的，所以运行结果里常见“说明文字 = 计算结果”的格式，等号左边是说明，右边是算出来的值。实验脚本里打印用的函数叫 <code>say</code>，作用和 <code>print</code> 一样，只是把内容写进日志文件。（f 字符串来自 2015 年的 PEP 498，从 Python 3.6 开始可以用。）</p>
+<p>另外两条约定：一行中 <code>#</code> 后面的内容是<strong>注释</strong>，写给人看的，Python 会忽略它；<code>a.b</code> 这种中间有点号的写法，表示“<code>a</code> 身上的 <code>b</code>”，比如后面会见到的 <code>messages.append(...)</code>，意思是调用列表 <code>messages</code> 自带的 <code>append</code> 功能。</p>
+<h3>类型是什么</h3>
+<p>第 1 章说过，计算机里只有字节，含义来自解释规则。程序要处理一个值，就得知道两件事：这些字节按什么规则解释，以及能对它做哪些运算。这两条规则合起来，就是<strong>类型（type）</strong>。</p>
+<p>Python 自带一个函数 <code>type</code>，可以查出任何值的类型。下面对六个值各调用一次，打印类型的名字：</p>
+<pre><code class="language-text">type(3) 的名字是 int
+type(&#x27;3&#x27;) 的名字是 str
+type(3.5) 的名字是 float
+type(True) 的名字是 bool
+type(None) 的名字是 NoneType
+type([1, 2]) 的名字是 list</code></pre>
+<p>逐个看：<code>3</code> 是整数，类型叫 <code>int</code>；<code>&#x27;3&#x27;</code> 带引号，是字符串，类型叫 <code>str</code>；<code>3.5</code> 是小数，Python 叫它浮点数（第 1 章讲过它的存储方式），类型叫 <code>float</code>；<code>True</code> 是“真”，类型叫 <code>bool</code>，即布尔值，只有 <code>True</code> 和 <code>False</code> 两个值；<code>None</code> 是 Python 表示“没有值”的特殊对象；<code>[1, 2]</code> 是列表，3.2 节讲。</p>
+<p><code>3</code> 和 <code>&#x27;3&#x27;</code> 在屏幕上看起来差不多，但类型不同。类型不同，同一个运算的含义也不同。运行结果：</p>
+<pre><code class="language-text">&#x27;3&#x27; + &#x27;4&#x27; = 34；&#x27;3&#x27; * 4 = 3333
+&#x27;3&#x27; + 4 报错: can only concatenate str (not &quot;int&quot;) to str</code></pre>
+<p>第一行：两个字符串相加，结果是把它们接起来，得到 <code>&#x27;34&#x27;</code>；字符串乘以整数 4，结果是把它重复 4 次。（这一行打印时没有加 <code>!r</code>，所以 34 和 3333 不带引号，但它们仍然是字符串。）如果是整数 <code>3 + 4</code>，结果就是 7。也就是说，对字符串来说，<code>+</code> 是拼接，<code>*</code> 是重复；对整数来说，它们是加法和乘法。第二行：字符串加整数，Python 报错了，报错信息的意思是“只能把字符串和字符串拼接，不能和整数拼接”。</p>
+<p>字符串和整数相加时，Python 不去猜你想要 <code>7</code> 还是 <code>&quot;34&quot;</code>，直接报错。这种“在不相关的类型之间不偷偷转换”的做法，常被称为<strong>强类型</strong>。作为对照，网页常用的编程语言 JavaScript 中，<code>&quot;3&quot; + 4</code> 的结果是字符串 <code>&quot;34&quot;</code>，它会先把数字转成字符串。注意 Python 也不是从不转换：整数和小数相加（如 1 + 2.5），整数会先变成小数再算，因为它们都是数字，转换不会改变含义。强弱之分没有严格定义，这里只用来说明 Python 的选择：在文字和数字这类不相关的类型之间，宁可报错，也不猜。</p>
+<p>Python 还是<strong>动态类型</strong>的语言：类型属于值本身，不属于变量名。第 2 章说过，变量只是绑定到对象上的名字，同一个名字可以先指向整数，再指向字符串。类型检查发生在程序运行到那一行的时候。与之相对的是 C、Java、Go 这类<strong>静态类型</strong>语言：变量在写代码时就声明了类型，编译阶段就检查。</p>
+<p><strong>来历：</strong> 根据 Python 官方常见问题中 Guido van Rossum 的自述，他在荷兰的研究机构 CWI 参与过 ABC 语言的实现，Python 的缩进分组、高级数据类型都源自那里；异常的语法和语义则来自 Modula-3。他在 1989 年圣诞假期开始写 Python，1991 年 2 月公开发布。最初的用途是给分布式操作系统 Amoeba 写系统管理脚本，替代 C 程序和命令行脚本。我的理解是，这个出身决定了 Python 优先考虑写起来快、读起来清楚，而不是运行快。动态类型就是这种取舍的一部分：少写类型声明，代价是很多错误要等运行时才暴露。本章后面的类型标注，就是后来为弥补这个代价而加上的。</p>
+<h3>真值：0 也算“假”</h3>
+<p>程序经常要根据条件决定做不做某件事，写法是 <code>if</code>：</p>
+<pre><code class="language-python">if 条件:
+    条件成立时执行的代码</code></pre>
+<p><code>if</code> 后面的条件写完要加冒号，下一行开始的代码要往右缩进（通常是 4 个空格）。缩进的那几行就是“条件成立时才执行”的部分，缩进结束，这一块也就结束了。Python 用缩进而不是花括号来划分代码块，这个设计来自上一小节提到的 ABC 语言。后面的循环、函数、类都用同样的“冒号加缩进”来划分。</p>
+<p>条件不一定是 <code>True</code> 或 <code>False</code>，也可以是数字、字符串、列表或 <code>None</code>。Python 会把任何值都换算成真或假，这叫值的<strong>真值</strong>。函数 <code>bool(x)</code> 能直接告诉你 <code>x</code> 换算成真还是假。先看一些常见的值。运行结果：</p>
+<pre><code class="language-text">bool(0) = False
+bool(1) = True
+bool(&#x27;&#x27;) = False
+bool(&#x27;0&#x27;) = True
+bool([]) = False
+bool([0]) = True
+bool({}) = False
+bool(None) = False
+bool(0.0) = False
+bool(nan) = True</code></pre>
+<p>其中 <code>{}</code> 是一个空字典，<code>nan</code> 是用 <code>float(&quot;nan&quot;)</code> 造出来的 NaN（第 1 章讲的“不是一个数”），两者 3.2 节和第 1 章分别讲过或会讲。规律是：“空”或“零”都算假，其余算真。容易看错的有三个：字符串 <code>&#x27;0&#x27;</code> 里有一个字符，不空，所以是真；<code>[0]</code> 是含一个元素的列表，也不空；<code>nan</code> 不等于 0，所以也是真。</p>
+<p><strong>不等于：</strong> 上面不是假值的完整名单。Python 文档列出的规则是：<code>None</code> 和 <code>False</code>；任何数值类型的零，包括复数的零 <code>0j</code>（<code>j</code> 表示虚数单位，平时很少用到）；任何空的序列或容器，包括空元组 <code>()</code>、空集合 <code>set()</code>、空范围 <code>range(0)</code>。这里的<strong>序列</strong>指按顺序排列、可以用下标取值的容器，比如字符串、列表和元组；元组、集合、<code>range</code> 都在 3.2 节讲。另外，自己定义的类（3.6 节讲）如果有一个叫 <code>__bool__</code> 的方法，就按它的返回值判断；没有 <code>__bool__</code> 但有 <code>__len__</code>（返回长度的方法），长度为 0 就算假；两者都没有，就算真。补充实验定义了三个类：一个的 <code>__len__</code> 返回 0，一个的 <code>__bool__</code> 返回 <code>False</code>，一个什么方法都没有（“普通对象”）。这一段用到了 3.6 节的内容，第一遍读可以先跳过，读完 3.6 节再回来看：</p>
+<pre><code class="language-text">bool(False) = False
+bool(()) = False
+bool(set()) = False
+bool(0j) = False
+bool(range(0)) = False
+bool(定义 __len__ 返回 0) = False
+bool(定义 __bool__ 返回 False) = False
+bool(普通对象) = True</code></pre>
+<p>所以第三方库里的对象也可能“看起来是一个对象却算假”，比如一个查询结果为空的对象。判断时要清楚自己想问的是“有没有这个对象”还是“它是不是空的”。</p>
+<p>这条规则造成了开头的第一个问题。先要了解 <code>or</code> 的规则。<code>a or b</code> 的意思是：如果 <code>a</code> 换算成真，结果就是 <code>a</code> 本身；否则结果是 <code>b</code>。注意结果不是 <code>True</code> 或 <code>False</code>，而是 <code>a</code> 和 <code>b</code> 其中一个原来的值。四个例子：</p>
+<pre><code class="language-text">0 or 0.7 = 0.7
+5 or 0.7 = 5
+&#x27;&#x27; or &#x27;默认&#x27; = &#x27;默认&#x27;
+None or [] = []</code></pre>
+<p>第一行：<code>0</code> 算假，所以结果是后面的 0.7。第二行：<code>5</code> 算真，结果就是 5 本身。第三行：空字符串算假，结果是 <code>&#x27;默认&#x27;</code>。第四行：<code>None</code> 算假，结果是后面的空列表 <code>[]</code>，不管它本身是真是假。</p>
+<p>很多代码用 <code>or</code> 给参数取默认值，意思是“如果用户没给，就用 0.7”：</p>
+<pre><code class="language-python">temperature = config[&quot;temperature&quot;] or 0.7</code></pre>
+<p><code>config[&quot;temperature&quot;]</code> 表示从配置 <code>config</code> 里取出名叫 <code>&quot;temperature&quot;</code> 的那一项，3.2 节讲字典时详讲。用户把温度设成 0 时，取出的是 <code>0</code>，<code>0</code> 算假，于是结果变成了 0.7。用户明明给了值，程序却当作没给。运行结果：</p>
+<pre><code class="language-text">temperature 用 or 取默认: 0.7；用 is None 判断: 0</code></pre>
+<p>正确的写法是只在“确实没有给值”时才用默认值。这要用到<strong>条件表达式</strong> <code>x if 条件 else y</code>：条件成立时结果是 <code>x</code>，否则是 <code>y</code>。两个例子：</p>
+<pre><code class="language-text">&#x27;大&#x27; if 5 &gt; 3 else &#x27;小&#x27; = 大
+&#x27;大&#x27; if 1 &gt; 3 else &#x27;小&#x27; = 小</code></pre>
+<p><code>5 &gt; 3</code> 成立，结果是 <code>&#x27;大&#x27;</code>；<code>1 &gt; 3</code> 不成立，结果是 <code>&#x27;小&#x27;</code>。用它来写温度：</p>
+<pre><code class="language-python">temperature = 0.7 if config[&quot;temperature&quot;] is None else config[&quot;temperature&quot;]</code></pre>
+<p>读法是：如果取出的值是 <code>None</code>（即没给），就用 0.7；否则就用取出的值。<code>is None</code> 的意思下一小节讲。这样用户给 0 时，结果就是 0。</p>
+<p><strong>规则：</strong> 当 0、空字符串、空列表本身就是合法取值时，不要用 <code>or</code> 或 <code>if x:</code> 判断“有没有”，要用 <code>is None</code>。在 Agent 中这种情况很多：温度为 0、工具返回空字符串（表示“没查到”，不是“出错了”）、检索结果为空列表，都是有意义的值。</p>
+<h3>== 和 is</h3>
+<p>Python 有两种“比较是否相同”的写法。<code>a == b</code> 比较两边的<strong>值</strong>是否相等，<code>a is b</code> 比较两个名字是否指向<strong>同一个对象</strong>（第 2 章的引用模型：变量只是贴在对象上的名字）。看代码：</p>
+<pre><code class="language-python">a = [1, 2]
+b = [1, 2]
+c = a</code></pre>
+<p>这三行之后，内存中有两个列表：<code>a</code> 指向第一个，<code>b</code> 指向第二个，两个列表的内容都是 <code>[1, 2]</code>；<code>c = a</code> 没有复制，只是让 <code>c</code> 也指向 <code>a</code> 所指的那一个。运行结果：</p>
+<pre><code class="language-text">a == b: True；a is b: False；c is a: True
+通过 c 追加 3 之后，a = [1, 2, 3]，b = [1, 2]</code></pre>
+<p>第一行：<code>a</code> 和 <code>b</code> 内容相同，所以 <code>==</code> 成立；但它们是两个不同的列表，所以 <code>is</code> 不成立；<code>c</code> 和 <code>a</code> 是同一个列表，<code>is</code> 成立。第二行：通过 <code>c</code> 往列表末尾加了一个 3，<code>a</code> 也跟着变了，因为它们本来就是同一个列表；<code>b</code> 不受影响。</p>
+<p>判断是不是 <code>None</code> 时用 <code>is</code>，因为整个程序中只有一个 <code>None</code> 对象；比较内容时用 <code>==</code>。</p>
+<h3>布尔值也是整数</h3>
+<pre><code class="language-text">True + True = 2；isinstance(True, int) = True</code></pre>
+<p>第一项：两个 <code>True</code> 相加，结果是 2，说明 <code>True</code> 在计算中被当作整数 1。第二项用到了函数 <code>isinstance(x, T)</code>，它判断 <code>x</code> 是不是类型 <code>T</code> 的值，是就返回 <code>True</code>。如果类型 S 是类型 T 的一个特例，就说 S 是 T 的<strong>子类型</strong>，S 的值也算作 T 的值，<code>isinstance</code> 也会返回 <code>True</code>。在 Python 中，子类型通过<strong>继承</strong>来建立，3.6 节详讲。这里的结果说明 <code>bool</code> 是 <code>int</code> 的子类型，<code>True</code> 被当作整数 1。</p>
+<p><strong>来历：</strong> Python 早期没有布尔类型，用 1 和 0 表示真假。2002 年的 PEP 285 加入 <code>bool</code> 时，Guido 决定让它继承 <code>int</code>。PEP 先承认，在理想情况下，<code>bool</code> 也许更应该做成一个单独的整数类型；但最终还是选择继承，理由有两条：一是实现上省事很多，所有检查“是不是整数”的 C 代码不用改；二是“可替换”，需要整数的地方传入布尔值，行为和 0、1 相同。</p>
+<p>这个历史选择在 Agent 里会留下一个坑：模型给出的工具参数是 JSON 文本，如果模型把一个整数参数写成了 JSON 的 <code>true</code>，用 <code>json.loads</code> 解析后（第 1 章）它就变成了 Python 的 <code>True</code>。如果只用 <code>isinstance(value, int)</code> 检查，它会被当成合法的整数 1。本章 3.12 节的工具注册表专门排除了这种情况。</p>
+<h3>整数除法：为什么 -7 // 2 等于 -4</h3>
+<p>Python 有三个和除法有关的<strong>运算符</strong>（像 <code>+</code>、<code>-</code> 这样表示一种运算的符号）：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">运算</th><th scope="col">含义</th><th scope="col">7 和 2</th><th scope="col">-7 和 2</th></tr></thead><tbody><tr><td data-label="运算"><code>/</code></td><td data-label="含义">真除法，结果总是小数</td><td data-label="7 和 2">3.5</td><td data-label="-7 和 2">-3.5</td></tr><tr><td data-label="运算"><code>//</code></td><td data-label="含义">整除，得到商</td><td data-label="7 和 2">3</td><td data-label="-7 和 2">-4</td></tr><tr><td data-label="运算"><code>%</code></td><td data-label="含义">取余</td><td data-label="7 和 2">1</td><td data-label="-7 和 2">1</td></tr></tbody></table></div>
+<p><code>-7 // 2</code> 等于 -4 而不是 -3，常让人意外。先把整除和取余的关系写成一个式子：</p>
+<pre><code class="language-text">a = b × q + r</code></pre>
+<p>用一句话说：<strong>被除数 = 除数 × 商 + 余数</strong>。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">在 Python 中</th></tr></thead><tbody><tr><td data-label="符号">a</td><td data-label="含义">被除数</td><td data-label="在 Python 中">例如 -7</td></tr><tr><td data-label="符号">b</td><td data-label="含义">除数</td><td data-label="在 Python 中">例如 2</td></tr><tr><td data-label="符号">q</td><td data-label="含义">商</td><td data-label="在 Python 中"><code>a // b</code></td></tr><tr><td data-label="符号">r</td><td data-label="含义">余数</td><td data-label="在 Python 中"><code>a % b</code></td></tr></tbody></table></div>
+<p>最容易卡住的地方是：满足这个式子的 q 和 r 不止一组。-7 = 2 × (-3) + (-1)，也等于 2 × (-4) + 1。两组都对，区别在于商怎么取整：</p>
+<ul><li><strong>向零取整</strong>：把 -3.5 的小数部分直接去掉，得到 -3，余数是 -1。C 语言就是这样做的。</li><li><strong>向下取整</strong>：取不大于 -3.5 的最大整数，得到 -4，余数是 1。Python 这样做。</li></ul>
+<p>Python 的规则是：余数要么是 0，要么和除数同号，并且余数的绝对值小于除数的绝对值，即 |r| &lt; |b|。除数为正时，余数总在 0 到 b−1 之间；除数为负时，余数在 b+1 到 0 之间。代入实验中的数字验证：</p>
+<pre><code class="language-text">a, b, a // b, a % b, b * (a // b) + a % b == a
+  7,   2,   3,   1, True
+  7,  -2,  -4,  -1, True
+  7,   3,   2,   1, True
+ -7,   2,  -4,   1, True
+ -7,  -2,   3,  -1, True
+ -7,   3,  -3,   2, True
+int(-7 / 2) = -3（向零取整）；-7 // 2 = -4（向下取整）</code></pre>
+<p>第一行是表头，说明每一列是什么；最后一列检查 a = b × q + r 是否成立，<code>True</code> 表示成立。下面六行数据都满足这个式子。比如 <code>-7, 2</code> 那一行：2 × (-4) + 1 = -7。除数是 -2 的两行（<code>7, -2</code> 和 <code>-7, -2</code>），余数都是 -1，和除数同号，并且 |-1| &lt; |-2|。最后一行的 <code>int()</code> 是把值转换成整数的函数，对小数，它直接去掉小数部分。所以先做真除法得到 -3.5，再用 <code>int()</code> 去掉小数部分，得到的是向零取整的 -3，和 <code>//</code> 不同。</p>
+<p><strong>为什么 Python 选择向下取整？</strong> Guido 在 2010 年的博客中解释过：数论里的取模也是这样定义的，而且有些应用不关心被除数的符号。他举的例子是把时间戳换算成一天中的时刻：时间戳是从 1970 年开始的秒数，一天有 86400 秒，时刻就是 <code>t % 86400</code>。1970 年以前的时间用负数表示，如果按向零取整，余数会是负数，没有意义；按向下取整，结果始终在 0 到 86399 之间。至于 C 为什么向零取整，他推测是当时硬件的做法，早期硬件表示负数的方式和今天的补码（第 1 章）不同。</p>
+<p>在 Agent 代码里，这个规则的好处是做轮换时不用担心出现负数。例如有 3 个备用模型，编号 0、1、2，变量 <code>i</code> 是当前用的编号，“往回退一个”写成 <code>(i - 1) % 3</code>：i 为 2 时得到 1，i 为 1 时得到 0，i 为 0 时，0 − 1 = −1，−1 % 3 = 2（因为 −1 = 3 × (−1) + 2），正好回到最后一个。如果按向零取整，余数会是 −1，不是一个有效的编号。</p>
+<p><code>/</code> 总是返回小数也有来历。Python 2 中 <code>7 / 2</code> 等于 3，整数相除会悄悄取整，而小数相除则不会。2001 年的 PEP 238 指出，这个问题是动态类型语言特有的：静态类型语言里，函数参数声明为小数，传入整数时会先转换；Python 没有参数类型声明，整数很容易混进本该是小数的计算里，结果悄悄出错。所以 PEP 238 让 <code>/</code> 始终做真除法，另设 <code>//</code> 做整除，这个改动在 Python 3 中完成。</p>
+<h2 id="section-2">3.2 容器</h2>
+<p>一个 Agent 要同时处理很多数据：一串消息、一条消息里的角色和内容、一组工具。把多个值装在一起的对象叫<strong>容器（container）</strong>。按第 2 章的引用模型，容器里存的是指向对象的引用，不是对象本身。Python 有四种最常用的内置容器，先看全貌，下面逐个讲：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">容器</th><th scope="col">写法</th><th scope="col">特点</th><th scope="col">在 Agent 中的典型用途</th></tr></thead><tbody><tr><td data-label="容器">列表 <code>list</code></td><td data-label="写法"><code>[1, 2]</code></td><td data-label="特点">有序，可以修改</td><td data-label="在 Agent 中的典型用途">消息历史</td></tr><tr><td data-label="容器">元组 <code>tuple</code></td><td data-label="写法"><code>(1, 2)</code></td><td data-label="特点">有序，不能修改</td><td data-label="在 Agent 中的典型用途">固定不变的一组值、函数一次返回多个值</td></tr><tr><td data-label="容器">字典 <code>dict</code></td><td data-label="写法"><code>{&quot;role&quot;: &quot;user&quot;}</code></td><td data-label="特点">用“键”查“值”，键不能重复</td><td data-label="在 Agent 中的典型用途">一条消息、工具注册表、JSON 对象</td></tr><tr><td data-label="容器">集合 <code>set</code></td><td data-label="写法"><code>{&quot;a&quot;, &quot;b&quot;}</code></td><td data-label="特点">元素不重复，没有顺序</td><td data-label="在 Agent 中的典型用途">去重，例如记录已经调用过哪些工具</td></tr></tbody></table></div>
+<h3>列表和下标</h3>
+<p><strong>列表（list）</strong>是按顺序排列的一串值，写法是用方括号把值括起来，值之间用逗号隔开。本节一直用这个例子：</p>
+<pre><code class="language-python">messages = [&quot;m1&quot;, &quot;m2&quot;, &quot;m3&quot;, &quot;m4&quot;, &quot;m5&quot;]</code></pre>
+<p>可以把它想成五条消息，m1 是最早的，m5 是最新的。<code>len(messages)</code> 返回列表里有几个元素，这里是 5。</p>
+<p>列表里每个元素都有一个编号，叫<strong>下标</strong>（也叫索引）。下标从 0 开始数，而不是从 1。还可以用负数从末尾往前数，-1 是最后一个。实验把每个元素的两种下标都打印了出来：</p>
+<pre><code class="language-text">len(messages) = 5
+元素  正下标  负下标
+m1    0       -5
+m2    1       -4
+m3    2       -3
+m4    3       -2
+m5    4       -1</code></pre>
+<p>用方括号加下标就能取出那个元素，这叫<strong>索引</strong>：</p>
+<pre><code class="language-text">messages[0] = &#x27;m1&#x27;；messages[4] = &#x27;m5&#x27;
+messages[-1] = &#x27;m5&#x27;；messages[-5] = &#x27;m1&#x27;
+messages[5] 报错: IndexError: list index out of range</code></pre>
+<p><code>messages[0]</code> 是第一个，<code>messages[4]</code> 是第五个，也就是最后一个；<code>messages[-1]</code> 同样是最后一个；<code>messages[-5]</code> 从末尾往前数第五个，也就是第一个。最后一行：五个元素的下标最大是 4，取 <code>messages[5]</code> 就越界了，Python 报出 <code>IndexError</code>，意思是“下标超出了列表的范围”。负下标和正下标的换算关系是：负下标 = 正下标 − 长度，例如 m4 的正下标是 3，3 − 5 = −2。</p>
+<p>为什么从 0 开始数？一种直观的理解是：下标表示“从开头往后数，要跳过几个元素”。第一个元素前面没有元素，跳过 0 个，所以是 0。C 语言等许多语言也是这样规定的。</p>
+<h3>切片：取出一段</h3>
+<p>很多时候要的不是一个元素，而是一段，比如“最近的两条消息”或“除了最后两条以外的消息”。写法是 <code>messages[a:b]</code>，叫<strong>切片</strong>，意思是“从下标 a 开始，到下标 b 之前为止”：包含下标 a 的元素，<strong>不包含</strong>下标 b 的元素。</p>
+<p>不包含 b 这一点最容易卡住。理解它的办法是把下标想成元素之间的<strong>分隔线</strong>，而不是元素本身：</p>
+<pre><code class="language-text">      m1    m2    m3    m4    m5
+   |     |     |     |     |     |
+   0     1     2     3     4     5
+  -5    -4    -3    -2    -1</code></pre>
+<p><code>messages[a:b]</code> 就是“取第 a 条线和第 b 条线之间的元素”。比如 <code>messages[1:3]</code> 是线 1 和线 3 之间，正好是 m2 和 m3。图下面一行的负数也是线号：标着 -2 的线和线 3 是同一条线。</p>
+<p>这张图也能解释上一小节的单个下标：<code>messages[i]</code> 取的是线 i 右边紧挨着的那一个元素。线 5 右边没有元素，所以 <code>messages[5]</code> 越界报错。</p>
+<p>运行结果：</p>
+<pre><code class="language-text">messages[1:3] = [&#x27;m2&#x27;, &#x27;m3&#x27;]
+messages[0:2] = [&#x27;m1&#x27;, &#x27;m2&#x27;]
+messages[:2] = [&#x27;m1&#x27;, &#x27;m2&#x27;]
+messages[2:] = [&#x27;m3&#x27;, &#x27;m4&#x27;, &#x27;m5&#x27;]
+messages[:] = [&#x27;m1&#x27;, &#x27;m2&#x27;, &#x27;m3&#x27;, &#x27;m4&#x27;, &#x27;m5&#x27;]
+messages[1:4] = [&#x27;m2&#x27;, &#x27;m3&#x27;, &#x27;m4&#x27;]
+messages[-2:] = [&#x27;m4&#x27;, &#x27;m5&#x27;]
+messages[:-2] = [&#x27;m1&#x27;, &#x27;m2&#x27;, &#x27;m3&#x27;]
+messages[3:10] = [&#x27;m4&#x27;, &#x27;m5&#x27;]
+messages[10:] = []
+messages[::2] = [&#x27;m1&#x27;, &#x27;m3&#x27;, &#x27;m5&#x27;]
+messages[::-1] = [&#x27;m5&#x27;, &#x27;m4&#x27;, &#x27;m3&#x27;, &#x27;m2&#x27;, &#x27;m1&#x27;]</code></pre>
+<p>逐行对照上面的分隔线图：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">写法</th><th scope="col">含义</th><th scope="col">结果</th></tr></thead><tbody><tr><td data-label="写法"><code>[1:3]</code></td><td data-label="含义">线 1 到线 3</td><td data-label="结果">m2、m3</td></tr><tr><td data-label="写法"><code>[0:2]</code></td><td data-label="含义">线 0 到线 2，即前两个</td><td data-label="结果">m1、m2</td></tr><tr><td data-label="写法"><code>[:2]</code></td><td data-label="含义">省略开头，表示从最开始；和 <code>[0:2]</code> 相同</td><td data-label="结果">m1、m2</td></tr><tr><td data-label="写法"><code>[2:]</code></td><td data-label="含义">省略结尾，表示一直到最后</td><td data-label="结果">m3、m4、m5</td></tr><tr><td data-label="写法"><code>[:]</code></td><td data-label="含义">两头都省略，表示全部</td><td data-label="结果">五条全部</td></tr><tr><td data-label="写法"><code>[1:4]</code></td><td data-label="含义">线 1 到线 4</td><td data-label="结果">m2、m3、m4</td></tr><tr><td data-label="写法"><code>[-2:]</code></td><td data-label="含义">从标着 -2 的线（就是线 3）到最后，即“最后两个”</td><td data-label="结果">m4、m5</td></tr><tr><td data-label="写法"><code>[:-2]</code></td><td data-label="含义">从开头到标着 -2 的线（线 3），即“去掉最后两个”</td><td data-label="结果">m1、m2、m3</td></tr><tr><td data-label="写法"><code>[3:10]</code></td><td data-label="含义">结尾超出范围，按实际有的取</td><td data-label="结果">m4、m5</td></tr><tr><td data-label="写法"><code>[10:]</code></td><td data-label="含义">开头就超出范围，什么也取不到</td><td data-label="结果">空列表</td></tr><tr><td data-label="写法"><code>[::2]</code></td><td data-label="含义">完整写法是 <code>[开始:结束:步长]</code>，<strong>步长</strong>表示每次往后跳几个；开头和结尾省略，步长为 2，取下标 0、2、4</td><td data-label="结果">m1、m3、m5</td></tr><tr><td data-label="写法"><code>[::-1]</code></td><td data-label="含义">步长为 -1，表示从最后一个开始往前取，结果是倒序</td><td data-label="结果">m5 到 m1</td></tr></tbody></table></div>
+<p>“包含开头、不包含结尾”的规则有两个好处，实验也验证了：</p>
+<pre><code class="language-text">len(messages[1:4]) = 3（4 - 1 = 3）
+messages[:2] + messages[2:] == messages: True</code></pre>
+<p>第一，<code>[a:b]</code> 取出的元素个数正好是 b − a，不用再加减 1。第二，在同一个位置 k 把列表切成两半，<code>[:k]</code> 和 <code>[k:]</code> 正好拼回原列表，既不重复也不遗漏（两个列表相加就是把它们接起来）。如果规定“两头都包含”，这两条都会多出加 1 减 1 的麻烦。</p>
+<p><strong>不等于：</strong> 分隔线图只适用于步长为正的情况。步长为负时，切片从后往前取，省略开头表示“从最后一个开始”，省略结尾表示“一直到第一个”，不能再按“两条线之间”去理解。本章只用到 <code>[::-1]</code> 这一种负步长，意思就是倒序。</p>
+<p><strong>来历：</strong> “下标从 0 开始、包含开头不包含结尾”这两个约定，常被追溯到计算机科学家 Dijkstra 1982 年的短文 EWD831《Why numbering should start at zero》，它论证的正是上面说的“个数等于 b − a”“相邻两段正好拼接”这类好处。我没能打开原文核对，只把它作为线索列在这里。</p>
+<p>还要注意两点：</p>
+<ul><li><strong>切片越界不报错。</strong> 上面的 <code>[3:10]</code> 和 <code>[10:]</code> 都没有报错，而前面的 <code>messages[5]</code> 报错了。“取最近两条消息”写成 <code>messages[-2:]</code>，消息不足两条时也不会出错，这是方便之处；但如果下标算错了，切片也不会提醒你，只会悄悄得到一个空列表或少几个元素。</li><li><strong>切片得到的是新列表。</strong> 实验结果：</li></ul>
+<pre><code class="language-text">切片得到新列表: messages[:] == messages: True；messages[:] is messages: False</code></pre>
+<p><code>messages[:]</code> 和原列表内容相同（<code>==</code> 成立），但不是同一个列表（<code>is</code> 不成立）。这就是第 2 章说的浅拷贝：外层是新的，里面的元素仍然共享。</p>
+<h3>列表的常用操作</h3>
+<pre><code class="language-python">history = [&quot;m1&quot;]
+history.append(&quot;m2&quot;)</code></pre>
+<p><code>append</code> 是列表自带的功能，作用是在末尾追加一个元素。<code>x in 列表</code> 判断列表里有没有 <code>x</code>。<code>range</code> 用来生成一串连续的整数，<code>range(5)</code> 是 0 到 4，<code>range(1, 4)</code> 是 1 到 3，和切片一样包含开头、不包含结尾；外面套上 <code>list(...)</code> 把它变成列表，好打印出来看。运行结果：</p>
+<pre><code class="language-text">append 之后: [&#x27;m1&#x27;, &#x27;m2&#x27;]；长度 2
+&#x27;m2&#x27; in history: True；&#x27;m9&#x27; in history: False
+list(range(5)) = [0, 1, 2, 3, 4]；list(range(1, 4)) = [1, 2, 3]</code></pre>
+<h3>元组：不能修改的列表</h3>
+<p><strong>元组（tuple）</strong>和列表一样按顺序存放元素，也能用下标取值，区别是创建以后不能修改。写法是用圆括号：</p>
+<pre><code class="language-python">point = (3, 4)</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">point[0] = 3
+point[0] = 5 报错: TypeError: &#x27;tuple&#x27; object does not support item assignment
+x, y = point 之后: x = 3，y = 4</code></pre>
+<p>第一行按下标取值，和列表相同。第二行想把第一个元素改成 5，报错的意思是“元组不支持给元素赋值”。第三行是<strong>解包</strong>：等号左边写两个名字，右边的元组里的两个值就依次交给它们。</p>
+<p>函数想一次返回多个值时，就写 <code>return 值1, 值2</code>，逗号把它们组成一个元组返回（下面讲为什么是逗号），调用方再用解包分别接住，例如 <code>x, y = 某个函数()</code>。</p>
+<p>造出元组的其实是逗号，不是括号：</p>
+<pre><code class="language-text">(1) 的类型 int；(1,) 的类型 tuple</code></pre>
+<p><code>(1)</code> 里的括号只是分组，和数学式里的括号一样，结果还是整数 1。所以只有一个元素的元组必须写成 <code>(1,)</code>。唯一的例外是空元组：什么都没有时写 <code>()</code>，不需要逗号。如果你想写一个只有一个工具名的元组，却写成了 <code>(&quot;search&quot;)</code>，得到的其实是字符串 <code>&quot;search&quot;</code>；之后用 <code>for</code> 循环逐个取出它的元素（叫<strong>遍历</strong>，3.2 节末尾讲 <code>for</code> 循环），得到的会是一个个字母。</p>
+<h3>字典：用名字查值</h3>
+<p>列表用位置编号取值，但很多数据更适合用名字来取。一条消息有“角色”和“内容”两项，用 <code>msg[0]</code>、<code>msg[1]</code> 去取，读代码的人不知道哪个是哪个。<strong>字典（dict）</strong>解决这个问题：它保存的是一对对的“<strong>键</strong>”和“<strong>值</strong>”，用键来查值。写法是花括号，每一对写成 <code>键: 值</code>，对与对之间用逗号隔开：</p>
+<pre><code class="language-python">msg = {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}</code></pre>
+<p>这个字典有两对：键 <code>&quot;role&quot;</code> 对应的值是 <code>&quot;user&quot;</code>，键 <code>&quot;content&quot;</code> 对应的值是 <code>&quot;你好&quot;</code>。这就是发给模型接口的一条消息的格式，也是第 1 章讲的 JSON 对象在 Python 里的样子。常用操作的运行结果：</p>
+<pre><code class="language-text">msg[&#x27;role&#x27;] = &#x27;user&#x27;
+修改 content 之后: {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: &#x27;改写后的内容&#x27;}
+新增 tool 之后: {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: &#x27;改写后的内容&#x27;, &#x27;tool&#x27;: &#x27;search&#x27;}
+&#x27;role&#x27; in msg: True；&#x27;name&#x27; in msg: False；len(msg) = 3
+list(msg.keys()) = [&#x27;role&#x27;, &#x27;content&#x27;, &#x27;tool&#x27;]
+  键 &#x27;role&#x27; 对应的值是 &#x27;user&#x27;
+  键 &#x27;content&#x27; 对应的值是 &#x27;改写后的内容&#x27;
+  键 &#x27;tool&#x27; 对应的值是 &#x27;search&#x27;</code></pre>
+<p>逐行看：</p>
+<ol><li><code>msg[&quot;role&quot;]</code> 用键取值，得到 <code>&#x27;user&#x27;</code>。写法和列表的下标一样是方括号，只是方括号里放的是键。</li><li><code>msg[&quot;content&quot;] = &quot;改写后的内容&quot;</code> 给已有的键赋新值，原来的值被替换。</li><li><code>msg[&quot;tool&quot;] = &quot;search&quot;</code> 给一个原来没有的键赋值，就新增了一对。</li><li><code>键 in msg</code> 判断字典里有没有这个键；<code>len(msg)</code> 是有几对，现在是 3。</li><li><code>msg.keys()</code> 取出所有的键。</li><li>最后三行来自一个循环 <code>for key, value in msg.items():</code>，它依次取出每一对，把键交给 <code>key</code>、值交给 <code>value</code>，循环的写法在 3.2 节末尾讲。</li></ol>
+<h3>字典取值：缺少这个键时怎么办</h3>
+<p>如果用一个不存在的键去取值，会发生什么？下面的 <code>usage = {&quot;input&quot;: 10}</code> 是一个只有 <code>&quot;input&quot;</code> 这个键的字典，模拟模型接口返回的用量信息：</p>
+<pre><code class="language-text">usage.get(&#x27;output&#x27;, 0) = 0
+usage[&#x27;output&#x27;] 报错: KeyError &#x27;output&#x27;</code></pre>
+<p><code>d[key]</code> 在键不存在时报错，错误类型叫 <code>KeyError</code>；<code>d.get(key, 默认值)</code> 在键不存在时返回你给的默认值，这里是 0。该用哪一种，取决于“缺少”意味着什么：如果这个字段必须存在、缺了说明出了问题，就用 <code>d[key]</code>，让错误尽早暴露；如果字段本来就可有可无，就用 <code>get</code> 并写明默认值。模型接口返回的数据中，有些字段只在特定情况下出现，读取前要先查文档确认它是否必有。</p>
+<h3>什么能做字典的键</h3>
+<p>不是什么值都能当键。下面的代码 <code>{[&quot;a&quot;]: 1}</code> 想用一个列表 <code>[&quot;a&quot;]</code> 当键：</p>
+<pre><code class="language-text">列表作字典键报错: unhashable type: &#x27;list&#x27;</code></pre>
+<p>报错信息的意思是“列表类型不可哈希”。为什么？字典能快速找到一个键，是因为它先根据键算出一个整数，叫<strong>哈希值（hash）</strong>，再用这个整数决定去哪里找。具体机制第 4 章讲。这里只需要知道一个推论：键的哈希值必须在它的整个生命周期内保持不变，否则字典会去错误的位置找它。列表可以修改，内容一变，按内容算出的哈希值也会变，所以列表不能做键。能做键的对象叫<strong>可哈希的</strong>，字符串、数字、元组（元素也可哈希时）都是。</p>
+<p>（这里的哈希和第 1 章讲的 SHA-256 是同一类思想，都是把内容映射成一个数，但用途不同：字典的哈希追求快，SHA-256 追求难以伪造。）</p>
+<h3>集合：不重复的一组值</h3>
+<p><strong>集合（set）</strong>也用花括号，但里面只有值，没有“键: 值”。（<strong>不等于：</strong> 空的花括号 <code>{}</code> 是空字典，不是空集合；空集合只能写成 <code>set()</code>。）它的特点是自动去掉重复：</p>
+<pre><code class="language-text">{&#x27;search&#x27;, &#x27;read&#x27;, &#x27;search&#x27;} 的长度: 2
+&#x27;read&#x27; in used: True
+set([&#x27;a&#x27;, &#x27;b&#x27;, &#x27;a&#x27;]) 的长度: 2</code></pre>
+<p>第一行：写了三个元素，其中 <code>&#x27;search&#x27;</code> 重复，集合只保留一个，所以长度是 2。第二行：<code>used</code> 就是这个集合，可以用 <code>in</code> 判断某个值在不在里面，在 Agent 里可以用来记录“这个工具已经调用过了”。第三行：<code>set(...)</code> 把一个列表转换成集合，重复的 <code>&#x27;a&#x27;</code> 也被去掉了。</p>
+<h3>顺序：字典有序，集合无序</h3>
+<p>字典 <code>{&#x27;z&#x27;: 1, &#x27;a&#x27;: 2, &#x27;m&#x27;: 3}</code> 的键依次是 z、a、m，取出所有的键：</p>
+<pre><code class="language-text">字典保持插入顺序: [&#x27;z&#x27;, &#x27;a&#x27;, &#x27;m&#x27;]</code></pre>
+<p>字典按插入的顺序保存键，不按字母排序。<strong>来历：</strong> 早期字典不保证顺序。Python 3.6 的更新说明记载，字典换成了 Raymond Hettinger 提出、PyPy 最早实现的一种“紧凑”结构，内存占用比 3.5 少 20% 到 25%，顺序也随之被保留下来。但说明里写明，保持顺序只是这个实现的细节，不应依赖；他们希望新实现先用几个版本，再修改语言规范。到 3.7，“保持插入顺序”才正式写进语言规范。</p>
+<p>集合则不保证任何顺序，而且同一份代码在不同进程中，顺序可能不同。（<strong>进程</strong>是一个正在运行的程序，每次启动 Python 就是一个新进程，第 5 章详讲。）实验让 Python 启动 3 次，每次做同样三件事：把 8 个工具名放进集合再取出来（<code>set</code>）；把同样 8 个名字按顺序作为键放进字典再取出来（<code>dict</code>）；计算字符串 <code>&#x27;search&#x27;</code> 的哈希值（<code>hash</code>，下面解释）。结果：</p>
+<pre><code class="language-text">第 1 个进程：
+  set: [&#x27;search&#x27;, &#x27;read_file&#x27;, &#x27;write_file&#x27;, &#x27;get_weather&#x27;, &#x27;browse&#x27;, &#x27;memory&#x27;, &#x27;run_shell&#x27;, &#x27;calculator&#x27;]
+  dict: [&#x27;search&#x27;, &#x27;read_file&#x27;, &#x27;write_file&#x27;, &#x27;run_shell&#x27;, &#x27;get_weather&#x27;, &#x27;calculator&#x27;, &#x27;browse&#x27;, &#x27;memory&#x27;]
+  hash: -9023517303759283518
+第 2 个进程：
+  set: [&#x27;search&#x27;, &#x27;browse&#x27;, &#x27;read_file&#x27;, &#x27;get_weather&#x27;, &#x27;memory&#x27;, &#x27;calculator&#x27;, &#x27;run_shell&#x27;, &#x27;write_file&#x27;]
+  dict: [&#x27;search&#x27;, &#x27;read_file&#x27;, &#x27;write_file&#x27;, &#x27;run_shell&#x27;, &#x27;get_weather&#x27;, &#x27;calculator&#x27;, &#x27;browse&#x27;, &#x27;memory&#x27;]
+  hash: -8461561021201559162
+第 3 个进程：
+  set: [&#x27;get_weather&#x27;, &#x27;write_file&#x27;, &#x27;search&#x27;, &#x27;memory&#x27;, &#x27;calculator&#x27;, &#x27;browse&#x27;, &#x27;run_shell&#x27;, &#x27;read_file&#x27;]
+  dict: [&#x27;search&#x27;, &#x27;read_file&#x27;, &#x27;write_file&#x27;, &#x27;run_shell&#x27;, &#x27;get_weather&#x27;, &#x27;calculator&#x27;, &#x27;browse&#x27;, &#x27;memory&#x27;]
+  hash: 2298933309479203758</code></pre>
+<p>（这组输出每次运行都会不同，你自己运行时看到的顺序和数字不会和书上一样，这正是要说明的现象。）</p>
+<p>三次集合的顺序都不同，字典的顺序都相同。原因在最后一行：同一个字符串 <code>&#x27;search&#x27;</code> 的哈希值每次都不一样。集合按哈希值决定每个元素放在哪个位置，取出时按位置的顺序，所以哈希值一变，顺序就变；字典虽然也用哈希值来查找，但它另外按插入的先后记录了键的顺序（上面说的 3.6 版“紧凑”结构），取出时按这个记录，所以不受影响。这是有意的设计，叫<strong>哈希随机化</strong>：每个进程启动时取一个随机数参与字符串哈希的计算。Python 文档说明了目的：防止攻击者精心构造一批哈希值相同的键，让字典的操作退化到极慢，从而拖垮服务（2011 年公开的一类拒绝服务攻击）。代价就是集合的顺序在进程之间不再固定。</p>
+<p><strong>在 Agent 中（我的判断）：</strong> 如果工具列表是从集合生成的，每次启动服务时，发给模型的工具顺序可能不同。这有两个后果：一是第 2 章 2.11 节讲过，提示缓存按前缀匹配，顺序一变，前缀就不同，缓存可能用不上；二是模型的行为可能因为工具顺序不同而略有差别，问题难以复现。工具列表要用列表或字典保存，或者显式排序。</p>
+<h3>for 循环和推导式</h3>
+<p>对容器里的每个元素做同一件事，用 <strong>for 循环</strong>：</p>
+<pre><code class="language-python">squares_loop = []
+for n in range(5):
+    if n % 2 == 0:
+        squares_loop.append(n * n)</code></pre>
+<p>逐行读：先建一个空列表；<code>for n in range(5):</code> 的意思是“让 <code>n</code> 依次等于 0、1、2、3、4，每次执行一遍下面缩进的代码”；<code>if n % 2 == 0:</code> 判断 n 除以 2 的余数是不是 0，也就是 n 是不是偶数（<code>==</code> 是“等于”的比较，一个等号 <code>=</code> 是赋值，两者不能混）；是偶数，就把 n × n 追加到列表末尾。最后列表里是 0、2、4 的平方。</p>
+<p>同样的事可以写成一行，叫<strong>推导式</strong>：</p>
+<pre><code class="language-python">squares_comp = [n * n for n in range(5) if n % 2 == 0]</code></pre>
+<p>读法和数学里的集合记号 {n² | n ∈ {0, …, 4}，n 为偶数} 几乎一样：方括号里先写“要放进列表的东西” <code>n * n</code>，再写“n 从哪里取” <code>for n in range(5)</code>，最后写“满足什么条件才要” <code>if n % 2 == 0</code>。实验比较了两种写法：</p>
+<pre><code class="language-text">循环写法: [0, 4, 16]；推导式: [0, 4, 16]；相同: True</code></pre>
+<p>字典也有推导式，用花括号，写成 <code>键: 值</code> 的形式。下面的 <code>{name: len(name) for name in [&#x27;search&#x27;, &#x27;read&#x27;]}</code> 以工具名为键、名字的长度为值：</p>
+<pre><code class="language-text">列表推导: [0, 4, 16]
+字典推导: {&#x27;search&#x27;: 6, &#x27;read&#x27;: 4}</code></pre>
+<p><strong>来历：</strong> 列表推导式 2000 年随 PEP 202 加入 Python 2.0；字典推导式晚得多，来自 PEP 274，在 Python 2.7 和 3.0 中才有。</p>
+<p>推导式适合“对每个元素做同一件事”的简单变换；条件和嵌套一多，就该改回普通的 <code>for</code> 循环，否则难以阅读。</p>
+<h2 id="section-3">3.3 函数</h2>
+<h3>定义和调用函数</h3>
+<p>一段要反复使用的代码，可以写成<strong>函数</strong>，起个名字，用的时候按名字调用。定义函数用 <code>def</code>：</p>
+<pre><code class="language-python">def add(a, b):
+    return a + b
+
+
+def greet(name=&quot;朋友&quot;):
+    return f&quot;你好，{name}&quot;</code></pre>
+<p>逐行读：<code>def add(a, b):</code> 定义一个名叫 <code>add</code> 的函数，括号里的 <code>a</code> 和 <code>b</code> 叫<strong>参数</strong>，是调用时要交给它的值；缩进的部分是函数体，调用时执行；<code>return a + b</code> 表示把 a + b 的结果作为函数的<strong>返回值</strong>交回给调用的地方。第二个函数的参数写成 <code>name=&quot;朋友&quot;</code>，表示这个参数有<strong>默认值</strong>：调用时不给，就用“朋友”。运行结果：</p>
+<pre><code class="language-text">add(1, 2) = 3
+add(b=2, a=1) = 3
+greet() = &#x27;你好，朋友&#x27;；greet(&#x27;小王&#x27;) = &#x27;你好，小王&#x27;
+no_return() 的结果: None</code></pre>
+<p>第一行按位置传参：1 交给第一个参数 <code>a</code>，2 交给第二个参数 <code>b</code>。第二行按名字传参，写成 <code>参数名=值</code>，顺序就无所谓了，叫<strong>关键字参数</strong>。第三行：不给 <code>name</code> 时用了默认值，给了就用给的值。第四行的 <code>no_return</code> 是一个函数体里只有 <code>pass</code>（表示“什么也不做”）的函数，它没有 <code>return</code>，调用的结果是 <code>None</code>：<strong>没有写 return 的函数，返回 None</strong>。</p>
+<h3>把容器展开成参数</h3>
+<p>调用函数时，还可以把一个列表或字典“展开”成参数：</p>
+<pre><code class="language-text">add(**{&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}) = 3；add(*[1, 2]) = 3
+show(1, 2, x=3) = ((1, 2), {&#x27;x&#x27;: 3})</code></pre>
+<p>第一行：<code>**字典</code> 把字典的每一对展开成一个关键字参数，<code>add(**{&#x27;a&#x27;: 1, &#x27;b&#x27;: 2})</code> 等于 <code>add(a=1, b=2)</code>；<code>*列表</code> 把列表的元素依次展开成位置参数，<code>add(*[1, 2])</code> 等于 <code>add(1, 2)</code>。</p>
+<p>反过来，定义函数时也可以用 <code>*</code> 和 <code>**</code> 收集参数。第二行的函数定义是 <code>def show(*args, **kwargs): return args, kwargs</code>：<code>*args</code> 把所有按位置传来的参数收集成一个元组，<code>**kwargs</code> 把所有按名字传来的参数收集成一个字典。所以 <code>show(1, 2, x=3)</code> 中，<code>args</code> 是 <code>(1, 2)</code>，<code>kwargs</code> 是 <code>{&#x27;x&#x27;: 3}</code>。函数写的是 <code>return args, kwargs</code>，3.2 节讲过，逗号把两个值组成一个元组返回，所以结果最外层还有一对括号：<code>((1, 2), {&#x27;x&#x27;: 3})</code> 是一个两元素的元组，第一个元素是元组 <code>(1, 2)</code>，第二个是字典 <code>{&#x27;x&#x27;: 3}</code>。<code>args</code> 和 <code>kwargs</code> 只是约定俗成的名字，起作用的是前面的星号。3.4 节的装饰器会用到这种写法。</p>
+<h3>函数也是对象</h3>
+<p>第 2 章看过，<code>def</code> 语句在运行时创建一个函数对象，并把它绑定到函数名上。函数既然是对象，就可以放进字典、作为参数传递、作为返回值返回。Agent 的工具注册表正是这样做的：</p>
+<pre><code class="language-python">tools = {&quot;get_weather&quot;: get_weather, &quot;search&quot;: search}
+result = tools[name](**arguments)</code></pre>
+<p>第一行建一个字典，键是工具名，值是函数本身（注意函数名后面没有括号，表示“这个函数”，而不是“调用它”）。第二行：模型给出工具名 <code>name</code> 和参数字典 <code>arguments</code>，<code>tools[name]</code> 从字典里取出对应的函数，后面的括号调用它，<code>**arguments</code> 把参数字典展开成关键字参数，<code>{&quot;city&quot;: &quot;北京&quot;}</code> 就相当于 <code>city=&quot;北京&quot;</code>。</p>
+<h3>参数的几种传法</h3>
+<p>前面看到，参数可以按位置传，也可以按名字传。定义函数时，还可以规定某些参数只能按其中一种方式传。看一个模拟模型调用的函数：</p>
+<pre><code class="language-python">def call_model(prompt, /, model=&quot;m1&quot;, *, temperature=0.7, **extra):
+    return {&quot;prompt&quot;: prompt, &quot;model&quot;: model, &quot;temperature&quot;: temperature, &quot;extra&quot;: extra}</code></pre>
+<p>函数体只有一行：把收到的各个参数原样放进一个字典返回，这样打印返回值就能看清每个参数最后拿到了什么。参数列表里有两个特殊的符号，要先说明：这里的 <code>/</code> <strong>不是除号</strong>，<code>*</code> 也<strong>不是乘号</strong>，它们单独出现在参数列表里时只是分隔标记，本身不是参数；<code>**extra</code> 则是上一小节讲过的“收集其余关键字参数”。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">写法</th><th scope="col">名称</th><th scope="col">含义</th></tr></thead><tbody><tr><td data-label="写法"><code>/</code> 之前的 <code>prompt</code></td><td data-label="名称">仅限位置参数</td><td data-label="含义">只能按位置传，不能写 <code>prompt=&quot;hi&quot;</code></td></tr><tr><td data-label="写法"><code>/</code> 和 <code>*</code> 之间的 <code>model=&quot;m1&quot;</code></td><td data-label="名称">普通参数，带默认值</td><td data-label="含义">按位置或按名字都可以，不传就用默认值</td></tr><tr><td data-label="写法"><code>*</code> 之后的 <code>temperature</code></td><td data-label="名称">仅限关键字参数</td><td data-label="含义">只能写成 <code>temperature=0</code> 这种形式</td></tr><tr><td data-label="写法"><code>**extra</code></td><td data-label="名称">收集其余关键字参数</td><td data-label="含义">多出来的关键字参数放进字典 <code>extra</code></td></tr></tbody></table></div>
+<p>运行结果：</p>
+<pre><code class="language-text">call_model(&#x27;hi&#x27;): {&#x27;prompt&#x27;: &#x27;hi&#x27;, &#x27;model&#x27;: &#x27;m1&#x27;, &#x27;temperature&#x27;: 0.7, &#x27;extra&#x27;: {}}
+call_model(&#x27;hi&#x27;, &#x27;m2&#x27;, temperature=0, top_p=1): {&#x27;prompt&#x27;: &#x27;hi&#x27;, &#x27;model&#x27;: &#x27;m2&#x27;, &#x27;temperature&#x27;: 0, &#x27;extra&#x27;: {&#x27;top_p&#x27;: 1}}
+call_model(&#x27;hi&#x27;, &#x27;m2&#x27;, 0) 报错: call_model() takes from 1 to 2 positional arguments but 3 were given
+call_model(prompt=&#x27;hi&#x27;) 报错: call_model() missing 1 required positional argument: &#x27;prompt&#x27;</code></pre>
+<p>逐行看：</p>
+<ol><li>只传了一个位置参数 <code>&#x27;hi&#x27;</code>，它交给 <code>prompt</code>；<code>model</code> 和 <code>temperature</code> 都没传，用了默认值；没有多余的关键字参数，所以 <code>extra</code> 是空字典。</li><li><code>&#x27;hi&#x27;</code> 和 <code>&#x27;m2&#x27;</code> 按位置交给 <code>prompt</code> 和 <code>model</code>；<code>temperature=0</code> 按名字传；<code>top_p</code> 是另一个控制模型采样方式的参数（第 7 章讲），函数没有定义它，所以被收进了 <code>extra</code>。</li><li>想把 0 按位置传给 <code>temperature</code>，报错了。报错的意思是“这个函数接受 1 到 2 个位置参数，你却给了 3 个”：<code>*</code> 后面的参数不能按位置传，所以位置参数最多只有 <code>prompt</code> 和 <code>model</code> 两个。</li><li>这一行反直觉：明明传了 <code>prompt=&#x27;hi&#x27;</code>，却报“缺少 1 个必需的位置参数 prompt”。原因是 <code>prompt</code> 只能按位置传，按名字写的 <code>prompt=&#x27;hi&#x27;</code> 不会交给它，而是被 <code>**extra</code> 当作一个“多余的关键字参数”收走了；位置参数 <code>prompt</code> 于是仍然没有值。</li></ol>
+<p>为什么要有“只能按名字传”这种限制？设想模型 SDK 有十几个可选参数。如果都能按位置传，调用方写成 <code>create(msgs, &quot;m2&quot;, 0, 1, 256)</code>，读的人不知道每个数字是什么；而且 SDK 以后哪怕只是调整参数的先后顺序，所有这样写的代码都会悄悄传错。只允许按名字传，调用处就能读懂，SDK 也可以自由增加和调整参数。3.11 节会看到，模型 SDK 正是这样定义的。</p>
+<p><strong>来历：</strong> 仅限关键字参数来自 2006 年的 PEP 3102，随 Python 3.0 加入；仅限位置参数来自 PEP 570，随 Python 3.8 加入。</p>
+<p>可变默认参数的陷阱第 2 章已经讲过：默认值在 <code>def</code> 执行时只创建一次，所以默认值不要用列表、字典这类可变对象。</p>
+<h3>作用域和闭包</h3>
+<p><strong>作用域（scope）</strong>是一个名字在哪个范围内有效。规则是：在函数内部赋值的名字，只属于这个函数，叫<strong>局部变量</strong>；它和函数外同名的变量是两回事。看一个例子：</p>
+<pre><code class="language-python">x_value = 1
+
+def change():
+    x_value = 2
+    return x_value</code></pre>
+<pre><code class="language-text">函数内部赋值得到 2；函数外的 x_value 仍是 1</code></pre>
+<p>函数里的 <code>x_value = 2</code> 新建了一个只在函数内部有效的 <code>x_value</code>，函数外那个仍然是 1。Python 查找一个名字时，依次在当前函数、外层函数、模块（整个 <code>.py</code> 文件）、内置名字（如 <code>print</code>）中找，找到就停。</p>
+<p>函数里面还可以再定义函数。如果内层函数用到了外层函数的变量，即使外层函数已经执行完，内层函数仍然能访问那个变量。这种“函数加上它记住的外层变量”叫<strong>闭包（closure）</strong>。例子：</p>
+<pre><code class="language-python">def make_counter():
+    count = 0
+    def increase():
+        nonlocal count
+        count += 1
+        return count
+    return increase</code></pre>
+<p>逐行读：<code>make_counter</code> 里先设 <code>count</code> 为 0；然后定义了一个内层函数 <code>increase</code>；最后 <code>return increase</code> 把这个内层函数本身作为返回值交出去（没有括号，不是调用它）。<code>increase</code> 里的 <code>count += 1</code> 是 <code>count = count + 1</code> 的简写，即加 1。</p>
+<p><code>nonlocal count</code> 这一行必不可少。按上面的作用域规则，函数里对 <code>count</code> 赋值，Python 会把它当作内层函数自己的局部变量；可这个局部变量在加 1 之前还没有值，就会出错。去掉这一行再运行：</p>
+<pre><code class="language-text">不写 nonlocal: UnboundLocalError: cannot access local variable &#x27;count&#x27; where it is not associated with a value</code></pre>
+<p>报错的意思是“局部变量 count 还没有值，不能使用”。<code>nonlocal count</code> 就是告诉 Python：这里的 <code>count</code> 不是新的局部变量，而是外层函数的那个。</p>
+<p>调用三次 <code>counter()</code>（<code>counter</code> 是 <code>make_counter()</code> 返回的那个函数）的运行结果：</p>
+<pre><code class="language-text">闭包计数: 1, 2, 3；闭包保存的变量: 3</code></pre>
+<p><code>make_counter()</code> 早已返回，但 <code>count</code> 没有消失，它被保存在返回的函数里，每调用一次加 1。最后一项是直接读出闭包保存的值。闭包可以理解为函数随身带着的一个小储物格，里面放的是<strong>变量本身</strong>，不是变量在某一时刻的值。这个储物格是内外两层函数共用的：外层函数如果在内层函数创建之后又改了这个变量，内层函数打开格子时看到的就是新值。下一节的错误正是由此而来。这个比喻失效的地方是，真实的“格子”只是一个保存引用的小对象，不占多少空间，也不会复制变量指向的数据。</p>
+<h3>循环里的闭包：为什么三个工具都变成了最后一个</h3>
+<p>开头的第二个问题来自这样的代码：</p>
+<pre><code class="language-python">tools = {}
+for name in [&quot;search&quot;, &quot;read&quot;, &quot;write&quot;]:
+    tools[name] = lambda: f&quot;调用 {name}&quot;</code></pre>
+<p>先解释 <code>lambda</code>。它是写成一行的简短函数，格式是 <code>lambda 参数: 返回值</code>。例如 <code>square = lambda n: n * n</code> 和下面的函数作用相同：</p>
+<pre><code class="language-python">def square_def(n):
+    return n * n</code></pre>
+<pre><code class="language-text">square(3) = 9；square_def(3) = 9</code></pre>
+<p>上面循环里的 <code>lambda: f&quot;调用 {name}&quot;</code> 冒号前面什么也没写，表示没有参数，调用它就返回“调用”加上 <code>name</code> 的字符串。所以这段代码的意图是：循环三次，每次给一个工具名配一个函数，存进字典 <code>tools</code>。</p>
+<p>运行结果的第一行是依次调用字典里三个函数的结果；第二行是修正后的写法，修正方法后面讲：</p>
+<pre><code class="language-text">循环里的 lambda: [&#x27;调用 write&#x27;, &#x27;调用 write&#x27;, &#x27;调用 write&#x27;]
+用外层函数绑定当前值: [&#x27;调用 search&#x27;, &#x27;调用 read&#x27;, &#x27;调用 write&#x27;]</code></pre>
+<p>三个函数调用的结果全是“调用 write”。推理过程是这样的：三个 <code>lambda</code> 都没有自己的 <code>name</code>，它们用的是循环变量 <code>name</code> 本身，而不是创建那一刻 <code>name</code> 的值。函数真正被调用时循环早已结束，<code>name</code> 最后指向 <code>&quot;write&quot;</code>，所以三个函数读到的都是它。这叫<strong>延迟绑定</strong>：名字在调用时才查找。</p>
+<p>上面这段代码写在模块顶层，<code>name</code> 其实是模块的<strong>全局变量</strong>（写在模块顶层、不在任何函数里的变量），还不是闭包。实际项目中，注册工具的循环通常写在某个函数里，这时 <code>name</code> 就成了闭包变量。规则相同，都是调用时才查找。把同样的循环放进函数里再运行一次：</p>
+<pre><code class="language-python">def make_tools():
+    tools = {}
+    for tool_name in [&quot;search&quot;, &quot;read&quot;, &quot;write&quot;]:
+        tools[tool_name] = lambda: f&quot;调用 {tool_name}&quot;
+    return tools</code></pre>
+<p>函数对象有一个属性 <code>__closure__</code>（双下划线属性，3.4 节讲），它存放的就是闭包的那些“储物格”，叫<strong>闭包单元</strong>，每个单元的 <code>cell_contents</code> 是格子里当前放的值。实验分别查看了模块顶层的 <code>lambda</code> 和 <code>make_tools()</code> 返回的 <code>lambda</code>：</p>
+<pre><code class="language-text">模块顶层: [&#x27;调用 write&#x27;, &#x27;调用 write&#x27;, &#x27;调用 write&#x27;]；__closure__ = None
+函数内部: [&#x27;调用 write&#x27;, &#x27;调用 write&#x27;, &#x27;调用 write&#x27;]；闭包单元个数 1，保存的值 &#x27;write&#x27;
+三个函数共用同一个闭包单元: True</code></pre>
+<p>第一行的 <code>__closure__ = None</code> 说明模块顶层的 <code>lambda</code> 没有闭包。第二、三行说明，在函数内部，三个 <code>lambda</code> 共用同一个闭包单元，也就是上一节说的那个共用的储物格，循环结束时格子里放的是 <code>&#x27;write&#x27;</code>。</p>
+<p>修正的办法是在创建函数时把当前值固定下来。前面运行结果的第二行，用的是这样的写法：</p>
+<pre><code class="language-python">for name in [&quot;search&quot;, &quot;read&quot;, &quot;write&quot;]:
+    tools[name] = (lambda bound: (lambda: f&quot;调用 {bound}&quot;))(name)</code></pre>
+<p>外层的 <code>lambda bound: ...</code> 是一个有参数的函数，紧跟的 <code>(name)</code> 立刻调用它，把这一轮的 <code>name</code> 交给参数 <code>bound</code>；它返回的内层函数用的是 <code>bound</code>。每调用一次外层函数，就有一个新的 <code>bound</code>，所以三个内层函数各有自己的格子，分别记住了 search、read、write。</p>
+<p>这种写法不好读，实际中更常见的是 <code>lambda name=name: f&quot;调用 {name}&quot;</code>。它利用的是第 2 章讲过的规则：参数的默认值在创建函数时就计算好了，所以每个函数的参数 <code>name</code> 的默认值，就是创建那一轮的工具名。（本章的实验没有运行这种写法，它的依据就是这条默认值规则。）</p>
+<p>这个错误很隐蔽：代码能运行、不报错，只是调用了错误的工具。在 Agent 里它的后果可能很严重，比如本该调用“只读文件”的地方执行了“写文件”。</p>
+<h2 id="section-4">3.4 装饰器</h2>
+<h3>装饰器是什么</h3>
+<p>设想你有二十个工具函数，想给每一个都加上“调用前记日志”或“统计耗时”。一个个改函数体，重复又容易漏。<strong>装饰器（decorator）</strong>就是解决这个问题的：它是一个函数，接收一个函数，返回一个新函数，新函数在调用原函数的前后加上额外的动作。（<strong>不等于：</strong> 返回新函数只是最常见的用法。装饰器也可以对原函数做点别的事，比如登记下来，然后原样返回它，3.12 节的工具注册表就是这样。只要“接收一个函数、返回一个东西”，都能用 <code>@</code> 来写。）</p>
+<pre><code class="language-python">def logged(function):
+    def wrapper(*args, **kwargs):
+        print(f&quot;调用 {function.__name__}，参数 {args} {kwargs}&quot;)
+        return function(*args, **kwargs)
+    return wrapper
+
+@logged
+def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;查询天气。&quot;&quot;&quot;
+    return f&quot;{city}晴&quot;</code></pre>
+<p>逐段读：</p>
+<ol><li><code>logged</code> 是一个函数，它的参数 <code>function</code> 接收的是<strong>另一个函数</strong>。</li><li>在 <code>logged</code> 里面定义了内层函数 <code>wrapper</code>（意思是“包装”）。它用 3.3 节讲的 <code>*args, **kwargs</code> 收集调用时传来的所有参数，先打印一行日志，再用 <code>function(*args, **kwargs)</code> 把参数原样转交给原来的函数，并把原函数的返回值交回去。</li><li><code>function.__name__</code> 是原函数的名字。名字前后各有两个下划线的属性，是 Python 自动给对象设置的信息，下一小节详讲。</li><li><code>logged</code> 最后返回 <code>wrapper</code>。</li><li><code>get_weather</code> 上面的 <code>@logged</code> 表示“用 <code>logged</code> 装饰这个函数”。函数里的 <code>city: str</code> 和 <code>-&gt; str</code> 叫类型标注，说明参数和返回值的类型，3.5 节专门讲；<code>&quot;&quot;&quot;查询天气。&quot;&quot;&quot;</code> 是函数的说明文字，下一小节讲。</li></ol>
+<p>写在 <code>def</code> 上面的 <code>@logged</code>，效果基本等同于在函数定义之后写一行：</p>
+<pre><code class="language-python">get_weather = logged(get_weather)</code></pre>
+<p>也就是说，名字 <code>get_weather</code> 从此指向的是 <code>logged</code> 返回的 <code>wrapper</code>，不再是原来的函数。装饰器用到了上一节的闭包：<code>wrapper</code> 记住了外层的 <code>function</code>。说“基本等同”，是因为 Python 语言参考指出了一处细微差别：用 <code>@</code> 写法时，原来的函数不会先被临时绑定到名字 <code>get_weather</code> 上，而是创建出来就直接交给装饰器。</p>
+<h3>从字节码看函数、装饰器和类</h3>
+<p>第 2 章说过，字节码能解释函数、类和装饰器在运行时究竟是什么。把下面这段代码编译后，列出它顶层的字节码指令：</p>
+<pre><code class="language-python">@deco
+def f(x):
+    return x
+
+class C:
+    pass</code></pre>
+<p>运行结果（只编译，不执行；右边是指令的参数）：</p>
+<pre><code class="language-text">  RESUME           
+  LOAD_NAME        deco
+  LOAD_CONST       &lt;code object f at 0x00000218705079E0, file &quot;&lt;示例&gt;&quot;, line 1&gt;
+  MAKE_FUNCTION    
+  CALL             
+  STORE_NAME       f
+  PUSH_NULL        
+  LOAD_BUILD_CLASS 
+  LOAD_CONST       &lt;code object C at 0x0000021870507AB0, file &quot;&lt;示例&gt;&quot;, line 5&gt;
+  MAKE_FUNCTION    
+  LOAD_CONST       &#x27;C&#x27;
+  CALL             
+  STORE_NAME       C
+  RETURN_CONST     None</code></pre>
+<p>先说明几个零碎的地方：<code>RESUME</code> 是每段代码开头都有的一条固定指令，不做实际的事；<code>&lt;code object f at 0x...&gt;</code> 是<strong>代码对象</strong>，即函数体编译后的字节码和相关信息打包成的对象，<code>0x</code> 开头的数是它在内存中的地址，每次运行都不同；<code>PUSH_NULL</code> 是调用某些函数前放入的一个占位值，属于 3.12 的调用约定；最后的 <code>RETURN_CONST None</code> 表示这段模块代码执行完了。其余指令逐段看：</p>
+<ol><li>第 2 到第 6 条对应 <code>@deco def f</code>。先取出装饰器 <code>deco</code>；再取出函数 <code>f</code> 的代码对象，<code>MAKE_FUNCTION</code> 在运行时用它造出一个函数对象；紧接着 <code>CALL</code> 用这个函数作参数调用 <code>deco</code>；<code>STORE_NAME f</code> 把调用的结果绑定到名字 <code>f</code>。所以 <code>f</code> 指向的是装饰器的返回值，而且原函数在这之前从未被绑定到 <code>f</code>，这就是上面说的那处细微差别。</li><li>从 <code>PUSH_NULL</code> 开始的几条对应 <code>class C</code>。<code>LOAD_BUILD_CLASS</code> 取出一个内置的“建类”函数，类的代码体也先被做成一个函数，再连同类名 <code>&#x27;C&#x27;</code> 一起传给它调用，返回的类对象绑定到 <code>C</code>。</li></ol>
+<p>这说明 <code>def</code> 和 <code>class</code> 都不是“声明”，而是在运行时执行的语句：执行到这一行，才创建出函数和类。所以函数可以在运行时被装饰、被替换，工具注册表也能在 <code>def</code> 执行的那一刻把函数登记下来（3.12 节）。</p>
+<p><strong>来历：</strong> 2003 年的 PEP 318 说明了动机。在这之前，要改造一个函数只能在函数体后面写 <code>foo = classmethod(foo)</code>（<code>classmethod</code> 是 Python 自带的一个改造函数，它具体做什么这里不需要知道），函数一长，这行关键信息就离函数名很远，而且同一个名字要写三遍。<code>@</code> 写法把改造放到了函数定义的开头。选 <code>@</code> 这个符号，部分是参考了 Java 的注解语法；部分是因为它当时在 Python 中还没有用途，旧版本的解释器遇到它只会报语法错误，不可能把它误解析成别的意思，从而悄悄出错。PEP 也坦言，这个符号本身“相当随意”。</p>
+<h3>装饰器会换掉原函数</h3>
+<p>先了解函数身上带着的几项信息。Python 创建函数时，会自动给它设置一些属性，这类属性的名字前后各有两个下划线，英文常简称 dunder（double underscore，双下划线）。其中 <code>__name__</code> 是函数名；<code>__doc__</code> 是<strong>文档字符串</strong>，也就是函数定义下方第一行用三个引号括起来的说明文字，常称 docstring。看一个没有装饰的函数：</p>
+<pre><code class="language-python">def get_weather(city):
+    &quot;&quot;&quot;查询天气。&quot;&quot;&quot;
+    return f&quot;{city}晴&quot;</code></pre>
+<pre><code class="language-text">get_weather.__name__ = &#x27;get_weather&#x27;；get_weather.__doc__ = &#x27;查询天气。&#x27;</code></pre>
+<p>再看被 <code>@logged</code> 装饰之后的 <code>get_weather</code>。运行结果：</p>
+<pre><code class="language-text">  调用 get_weather，参数 (&#x27;北京&#x27;,) {}
+结果: 北京晴
+装饰后函数名: wrapper；文档: None
+装饰后的签名: (*args, **kwargs)</code></pre>
+<p>第一行是 <code>wrapper</code> 打印的日志：参数被收集成了元组 <code>(&#x27;北京&#x27;,)</code> 和空字典 <code>{}</code>。第二行是函数的返回值，说明原函数照常执行了。后两行是问题所在：函数名变成了 <code>wrapper</code>，文档字符串变成了 <code>None</code>，<strong>签名</strong>变成了 <code>(*args, **kwargs)</code>。签名指函数的参数列表，包括参数名、默认值和类型标注；第四行是用 <code>inspect.signature</code> 读出来的，它是<strong>标准库</strong>里的函数。标准库指 Python 安装时就自带的一大批模块，不用另外下载，<code>json</code>、<code>inspect</code>、<code>functools</code> 都是，3.9 和 3.10 节详讲。因为名字 <code>get_weather</code> 现在指向的是 <code>wrapper</code>，读到的都是 <code>wrapper</code> 的信息，原函数的信息都没有了。</p>
+<p>对普通程序这只是让调试信息难看一点。但 Agent 的工具注册表恰好要读这些信息：工具名来自函数名，工具说明来自文档字符串，参数格式来自签名和类型标注（3.12 节）。下面的实验写了一个小函数 <code>spec</code>，它读出一个函数的名字、文档字符串和每个参数的类型，拼成一份工具说明。分别交给它原函数、不处理的装饰器（实验里叫 <code>plain</code>）和用 <code>wraps</code> 处理过的装饰器（下一小节讲）。这次用的 <code>get_weather</code> 多了一个参数 <code>unit: str = &quot;c&quot;</code>（温度单位），文档字符串是“查询指定城市的当前天气。”：</p>
+<pre><code class="language-text">原函数: 签名 (city: str, unit: str = &#x27;c&#x27;) -&gt; str；生成的工具说明 {&#x27;name&#x27;: &#x27;get_weather&#x27;, &#x27;description&#x27;: &#x27;查询指定城市的当前天气。&#x27;, &#x27;parameters&#x27;: {&#x27;city&#x27;: &#x27;str&#x27;, &#x27;unit&#x27;: &#x27;str&#x27;}}
+不用 wraps: 签名 (*args, **kwargs)；生成的工具说明 {&#x27;name&#x27;: &#x27;wrapper&#x27;, &#x27;description&#x27;: None, &#x27;parameters&#x27;: {&#x27;args&#x27;: None, &#x27;kwargs&#x27;: None}}
+用 wraps: 签名 (city: str, unit: str = &#x27;c&#x27;) -&gt; str；生成的工具说明 {&#x27;name&#x27;: &#x27;get_weather&#x27;, &#x27;description&#x27;: &#x27;查询指定城市的当前天气。&#x27;, &#x27;parameters&#x27;: {&#x27;city&#x27;: &#x27;str&#x27;, &#x27;unit&#x27;: &#x27;str&#x27;}}</code></pre>
+<p>第二行就是开头的第三个问题：工具名成了 <code>wrapper</code>，说明为空，参数变成了 <code>args</code> 和 <code>kwargs</code>，类型都是 <code>None</code>，因为 <code>wrapper</code> 的这两个参数没有类型标注。模型拿到这样的说明，不知道这个工具做什么、该传什么参数。</p>
+<h3>functools.wraps</h3>
+<p>修正的办法是在 <code>wrapper</code> 上再加一个标准库提供的装饰器 <code>functools.wraps</code>：</p>
+<pre><code class="language-python">import functools
+
+def logged(function):
+    @functools.wraps(function)
+    def wrapper(*args, **kwargs):
+        ...
+    return wrapper</code></pre>
+<p><code>import functools</code> 导入标准库里名为 <code>functools</code> 的模块（导入在 3.9 节讲），<code>functools.wraps</code> 就是这个模块里的 <code>wraps</code>。代码里的 <code>...</code> 表示省略了和前面相同的内容。注意 <code>@functools.wraps(function)</code> 带着括号和参数：<code>functools.wraps(function)</code> 先返回一个装饰器，再用这个装饰器去装饰 <code>wrapper</code>。装饰器本身也可以接收参数，这是常见写法。</p>
+<p>它的作用是把原函数的名字、文档、类型标注等信息复制到 <code>wrapper</code> 上，并在 <code>wrapper.__wrapped__</code> 里保存原函数本身。<code>inspect.signature</code> 这类读取签名的工具看到 <code>__wrapped__</code>，就会去读原函数的签名。所以上一小节实验的第三行（用 <code>wraps</code>），生成的工具说明和原函数完全相同。补充的运行结果：</p>
+<pre><code class="language-text">用 wraps 时保存了原函数: True
+@ 语法等价于赋值: plain(get_weather) 返回的是 plain.&lt;locals&gt;.wrapper</code></pre>
+<p>第一行验证了 <code>__wrapped__</code> 保存的正是原函数（<code>is</code> 成立）。第二行是没有用 <code>wraps</code> 的装饰器 <code>plain</code> 返回的函数的完整名字，<code>plain.&lt;locals&gt;.wrapper</code> 意思是“<code>plain</code> 函数内部定义的 <code>wrapper</code>”，再次说明名字已经换成了另一个函数。</p>
+<p><strong>规则：</strong> 自己写装饰器时，内层函数一律加 <code>@functools.wraps</code>。审查 Codex 写的装饰器时，这是第一项要看的。</p>
+<h2 id="section-5">3.5 类型标注</h2>
+<h3>标注不会被检查</h3>
+<p><strong>类型标注（type annotation）</strong>是写在参数和返回值后面、说明期望类型的记号：</p>
+<pre><code class="language-python">def add(a: int, b: int) -&gt; int:
+    return a + b</code></pre>
+<p><code>a: int</code> 表示期望 <code>a</code> 是整数，<code>-&gt; int</code> 表示期望返回整数。但 Python 运行时并不检查它们。运行结果：</p>
+<pre><code class="language-text">add(&#x27;x&#x27;, &#x27;y&#x27;) = xy
+__annotations__: {&#x27;a&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;b&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;return&#x27;: &lt;class &#x27;int&#x27;&gt;}
+标注不检查类型: Point(&#x27;abc&#x27;) = Point(x=&#x27;abc&#x27;)</code></pre>
+<p>第一行传入两个字符串 <code>&#x27;x&#x27;</code> 和 <code>&#x27;y&#x27;</code>，标注说要整数，函数照样执行，<code>&#x27;x&#x27; + &#x27;y&#x27;</code> 按字符串拼接，返回 <code>&#x27;xy&#x27;</code>。第二行说明标注并没有消失，它被保存在函数对象的 <code>__annotations__</code> 属性里（又是一个双下划线属性）：这是一个字典，键是参数名，返回值的标注放在键 <code>&#x27;return&#x27;</code> 下，<code>&lt;class &#x27;int&#x27;&gt;</code> 就是整数类型本身。只是解释器执行时不看它。第三行的 <code>Point</code> 是 3.6 节要讲的数据类，它的字段 <code>x</code> 标注为 <code>int</code>，传入字符串 <code>&#x27;abc&#x27;</code> 也没有报错。</p>
+<p>所以标注不等于检查。那它有什么用？要从它的来历讲起。</p>
+<h3>标注从哪里来</h3>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">年份</th><th scope="col">提案</th><th scope="col">内容</th></tr></thead><tbody><tr><td data-label="年份">2006</td><td data-label="提案">PEP 3107（Python 3.0）</td><td data-label="内容">允许给函数参数和返回值写任意标注，但不规定含义</td></tr><tr><td data-label="年份">2014</td><td data-label="提案">PEP 484（Python 3.5）</td><td data-label="内容">规定用标注表示类型，并加入 <code>typing</code> 模块</td></tr><tr><td data-label="年份">2016</td><td data-label="提案">PEP 526（Python 3.6）</td><td data-label="内容">变量也可以写标注，例如 <code>count: int = 0</code></td></tr><tr><td data-label="年份">2017</td><td data-label="提案">PEP 544（Python 3.8）</td><td data-label="内容">协议，3.6 节讲</td></tr><tr><td data-label="年份">2019</td><td data-label="提案">PEP 585、604（Python 3.9、3.10）</td><td data-label="内容">可以直接写 <code>list[str]</code>，意思是“装着字符串的列表”；可以用竖线写“整数或 None”</td></tr><tr><td data-label="年份">2021–2024</td><td data-label="提案">PEP 649、749（Python 3.14）</td><td data-label="内容">标注改为用到时才计算，下文讲</td></tr></tbody></table></div>
+<p>PEP 3107 刻意不规定标注的含义，留给工具去用。八年后的 PEP 484 由 Guido、Jukka Lehtosalo 和 Łukasz Langa 提出，明确说深受 <strong>mypy</strong> 的启发。mypy 是 Lehtosalo 开发的类型检查器：它不运行程序，只读源代码，根据标注推断哪里的类型对不上。PEP 484 还借用了学术界<strong>渐进类型（gradual typing）</strong>的思想：允许一部分代码有标注、一部分没有，没有标注的部分视为任意类型 <code>Any</code>，两者可以混用。所以你可以先给最关键的函数加标注，不必一次改完整个项目。</p>
+<p>PEP 484 也写明了一条原则：Python 仍将是动态类型语言，作者们无意让类型标注成为强制要求，哪怕只是约定上的要求。这解释了上面的实验结果：标注是给工具看的，不是给解释器看的。</p>
+<h3>谁在使用标注</h3>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">使用者</th><th scope="col">怎样使用</th><th scope="col">什么时候</th></tr></thead><tbody><tr><td data-label="使用者">类型检查器（mypy、pyright 等）</td><td data-label="怎样使用">读源代码，找出类型不一致的地方</td><td data-label="什么时候">运行之前</td></tr><tr><td data-label="使用者">编辑器</td><td data-label="怎样使用">自动补全、提示参数</td><td data-label="什么时候">写代码时</td></tr><tr><td data-label="使用者">运行时读取标注的库</td><td data-label="怎样使用">读 <code>__annotations__</code>，据此生成代码或校验数据</td><td data-label="什么时候">运行时</td></tr><tr><td data-label="使用者">模型</td><td data-label="怎样使用">通过工具说明间接看到</td><td data-label="什么时候">每次调用模型时</td></tr></tbody></table></div>
+<p>第三类和你的工作关系最大。数据类根据“哪些字段带标注”生成初始化代码（3.6 节），但 PEP 557 写明，除了两个特例，它完全不管标注写的是什么类型；第 8 章会用到的 Pydantic 根据标注校验数据，它的具体做法到第 8 章再核实；本章 3.12 节的工具注册表根据标注生成发给模型的参数格式。像注册表这样需要拿到真正类型对象的代码，用的是 <code>typing.get_type_hints</code>：</p>
+<pre><code class="language-text">typing.get_type_hints: {&#x27;a&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;b&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;return&#x27;: &lt;class &#x27;int&#x27;&gt;}
+list[str] 的 origin list，参数 (&lt;class &#x27;str&#x27;&gt;,)</code></pre>
+<p>第二行说明，<code>list[str]</code> 这样的标注可以拆开：外层是 <code>list</code>，里面的参数是 <code>str</code>。工具注册表就是这样把 <code>list[float]</code> 翻译成“数组，元素是数字”的。</p>
+<h3>标注什么时候被计算</h3>
+<p>标注本身也是表达式，要被计算出来才是真正的类型对象。在默认情况下，Python 3.12 在执行 <code>def</code> 时就计算标注。如果文件开头写了 <code>from __future__ import annotations</code>（2017 年 PEP 563 提供的写法），标注会保存成字符串，用到时再计算。<code>__future__</code> 是一个特殊的模块，从它导入某项功能，意思是“在当前版本里提前使用计划中的新行为”。对比运行结果：</p>
+<pre><code class="language-text">普通写法: __annotations__ = {&#x27;city&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;days&#x27;: list[int], &#x27;return&#x27;: dict[str, int]}
+  get_type_hints = {&#x27;city&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;days&#x27;: list[int], &#x27;return&#x27;: dict[str, int]}
+from __future__ import annotations: __annotations__ = {&#x27;city&#x27;: &#x27;str&#x27;, &#x27;days&#x27;: &#x27;list[int]&#x27;, &#x27;return&#x27;: &#x27;dict[str, int]&#x27;}
+  get_type_hints = {&#x27;city&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;days&#x27;: list[int], &#x27;return&#x27;: dict[str, int]}</code></pre>
+<p>第三行的值都带引号，是字符串。第四行说明，<code>get_type_hints</code> 会把字符串重新计算成类型。由此得出一条<strong>规则</strong>：读取标注要用 <code>get_type_hints</code>，不要直接读 <code>__annotations__</code>。否则同一份代码换一种写法，你拿到的就从类型变成了字符串。<strong>不等于：</strong> 字符串不会自己变回类型，总要有代码调用 <code>get_type_hints</code> 去计算它。</p>
+<p>为什么要推迟计算？一是标注里可能引用后面才定义的类，提前计算会报错；二是计算标注有开销，而多数程序运行时根本不看它。PEP 563 的字符串方案没有成为默认行为，它的状态后来标为“已被取代”。Python 3.14 采用的是 PEP 649 和 PEP 749 的方案：标注保存为“需要时才计算”的形式，访问时才得到真正的类型。本章的实验在 3.12 上运行，没有覆盖 3.14 的行为。</p>
+<p>（类型标注还有一种用途，是描述“具有某些方法的东西”，叫协议。它要用到类的知识，放在 3.6 节的“鸭子类型和协议”一小节讲。）</p>
+<h2 id="section-6">3.6 类、对象和数据类</h2>
+<h3>类和实例</h3>
+<p>前面用的 <code>int</code>、<code>str</code>、<code>list</code> 都是 Python 自带的类型。你也可以自己定义类型，写法是 <code>class</code>。<strong>类（class）</strong>描述一类对象有哪些数据、能做哪些操作；按照类创建出来的具体对象叫<strong>实例（instance）</strong>。实例的数据叫<strong>属性（attribute）</strong>，类里定义的函数叫<strong>方法（method）</strong>。先看一个计数器：</p>
+<pre><code class="language-python">class Counter:
+    def __init__(self, start):
+        self.value = start
+
+    def add(self, n):
+        self.value += n
+        return self.value
+
+
+first = Counter(0)
+second = Counter(10)</code></pre>
+<p>逐行读：</p>
+<ol><li><code>class Counter:</code> 定义一个名叫 <code>Counter</code> 的类，缩进的部分是类的内容。</li><li><code>__init__</code> 是一个特殊的方法，用这个类创建实例时会自动调用它，负责设置初始的属性。它的第一个参数 <code>self</code> 就是正在创建的那个实例，<code>self.value = start</code> 的意思是“给这个实例设一个属性 <code>value</code>，值为 <code>start</code>”。</li><li><code>add</code> 是一个普通方法，作用是把 <code>value</code> 加上 n，再返回新值。它的第一个参数也是 <code>self</code>。</li><li><code>Counter(0)</code> 像调用函数一样调用类，就创建了一个实例，<code>0</code> 交给 <code>__init__</code> 的 <code>start</code>。<code>first</code> 和 <code>second</code> 是两个独立的实例。</li></ol>
+<p>运行结果：</p>
+<pre><code class="language-text">first.add(1) = 1；second.add(1) = 11
+first.value = 1；second.value = 11</code></pre>
+<p><code>first.add(1)</code> 调用 <code>first</code> 的 <code>add</code> 方法：0 加 1 得 1。<code>second</code> 从 10 开始，加 1 得 11。第二行说明两个实例各有各的 <code>value</code>，互不影响。注意调用时只传了一个参数 <code>1</code>，<code>self</code> 是 Python 自动传进去的，下一小节讲它是怎么做到的。</p>
+<h3>方法和 self</h3>
+<p>再看一个只有一个方法的类：</p>
+<pre><code class="language-python">class Greeter:
+    def greet(self):
+        return f&quot;你好，我是 {id(self) % 1000}&quot;
+
+
+g = Greeter()</code></pre>
+<p><code>greet</code> 返回一句话，<code>id(self) % 1000</code> 取实例编号（第 2 章讲过 <code>id</code>）的后三位，只是为了让每个实例说的话不同。<code>Greeter</code> 没有写 <code>__init__</code>，创建实例时就什么也不用传。下面比较两种调用方式。运行结果：</p>
+<pre><code class="language-text">type(Greeter.greet) = function；type(g.greet) = method
+Greeter.greet(g) == g.greet(): True
+g.greet.__func__ is Greeter.greet: True；g.greet.__self__ is g: True</code></pre>
+<p>第一行：同一个 <code>greet</code>，从类上取出时，Python 给的是普通函数（<code>function</code>）；从实例上取出时，给的是一个“绑定了实例的方法”（<code>method</code>）。前面说“类里定义的函数叫方法”，是平常的叫法；严格地说，它在类里就是一个普通函数，只有通过实例取出来时，才被包装成方法。第二行：<code>g.greet()</code> 和 <code>Greeter.greet(g)</code> 结果相同。第三行说明了“方法”是什么：它只是把原来的函数（<code>__func__</code>）和实例（<code>__self__</code>）包在一起，调用时把实例作为第一个参数传进去。所以调用 <code>g.greet()</code> 时，Python 实际做的是 <code>Greeter.greet(g)</code>。<code>self</code> 不是关键字，只是约定俗成的参数名。理解了这一点，你读 SDK 时看到 <code>client.messages.create(...)</code>，就知道它是在调用某个类的 <code>create</code> 方法，<code>client.messages</code> 那个对象会作为 <code>self</code> 传进去。</p>
+<h3>类属性会被所有实例共享</h3>
+<p>属性可以写在两个地方。看这个类：</p>
+<pre><code class="language-python">class Plain:
+    shared = []
+
+    def __init__(self, name):
+        self.name = name
+
+
+x, y = Plain(&quot;x&quot;), Plain(&quot;y&quot;)
+x.shared.append(1)</code></pre>
+<p><code>shared = []</code> 直接写在类里、方法外面，叫<strong>类属性</strong>；<code>self.name = name</code> 写在 <code>__init__</code> 里，叫<strong>实例属性</strong>。最后两行创建了两个实例 <code>x</code> 和 <code>y</code>（用的是 3.2 节的解包写法），然后只往 <code>x.shared</code> 里追加了一个 1。运行结果：</p>
+<pre><code class="language-text">类属性被所有实例共享: y.shared = [1]
+实例属性: {&#x27;name&#x27;: &#x27;x&#x27;}</code></pre>
+<p>第一行：<code>y.shared</code> 也有了这个 1。因为类属性属于类本身，只有一份，<code>x.shared</code> 和 <code>y.shared</code> 是同一个列表。第二行打印的是 <code>x</code> 自己保存的属性（<code>x.__dict__</code>，每个实例用来存实例属性的字典），里面只有 <code>name</code>，没有 <code>shared</code>。读取 <code>x.shared</code> 时，Python 先在实例自己的 <code>__dict__</code> 里找，找不到再去类上找，所以 <code>x.shared</code> 和 <code>y.shared</code> 找到的都是类上的那一个。这和第 2 章的可变默认参数是同一类错误：一个可变对象被意外共享。如果你把会话状态写成类属性，不同用户的会话就会混在一起。每个实例自己的数据，要在 <code>__init__</code> 里用 <code>self.xxx = ...</code> 创建。</p>
+<h3>继承和方法解析顺序</h3>
+<pre><code class="language-python">class Base:
+    def describe(self):
+        return f&quot;Base({self.kind()})&quot;
+    def kind(self):
+        return &quot;base&quot;
+
+class Child(Base):
+    def kind(self):
+        return &quot;child&quot;</code></pre>
+<p>一个新类常常和已有的类只差一点。<strong>继承</strong>让新类直接拥有旧类的全部方法，只改不同的部分。写法是在类名后面的括号里写上旧类：<code>class Child(Base):</code> 表示 <code>Child</code> 继承 <code>Base</code>，<code>Base</code> 叫父类，<code>Child</code> 叫子类。子类里重新定义了同名的方法，叫<strong>重写</strong>，就用自己的版本；没有重写的，从父类继承过来。</p>
+<p>上面的代码里，<code>Base</code> 有两个方法：<code>describe</code> 返回一句描述，描述里调用了 <code>self.kind()</code>；<code>kind</code> 返回 <code>&quot;base&quot;</code>。<code>Child</code> 只重写了 <code>kind</code>。对一个 <code>Child</code> 的实例调用 <code>describe()</code>，运行结果：</p>
+<pre><code class="language-text">动态分派: Base(child)；方法解析顺序: [&#x27;Child&#x27;, &#x27;Base&#x27;, &#x27;object&#x27;]</code></pre>
+<p><code>describe</code> 是在 <code>Base</code> 里写的，<code>Child</code> 没有重写它，所以用的是 <code>Base</code> 的版本；但它里面调用的 <code>self.kind()</code> 执行的是 <code>Child</code> 的版本，结果是 <code>Base(child)</code>。原因是：<code>self</code> 是一个 <code>Child</code> 的实例，查找方法时从实例的实际类型开始，按<strong>方法解析顺序</strong>（MRO，method resolution order）依次往上找：先 <code>Child</code>，再 <code>Base</code>，最后是所有类的根 <code>object</code>。在 <code>Child</code> 里就找到了 <code>kind</code>，于是用它。这种“调用哪个版本由运行时的实际类型决定”叫<strong>动态分派</strong>。读一个大型 SDK 时，如果一个方法在当前类里找不到，就按 MRO 往父类找。</p>
+<h3>鸭子类型和协议</h3>
+<p>继承是一种表达“这个类属于那一类”的方式，但 Python 还有另一种更松的方式。Python 有一句老话：“如果它走起来像鸭子、叫起来像鸭子，那它就是鸭子。”意思是不问一个对象属于什么类，只看它有没有需要的方法，这叫<strong>鸭子类型</strong>。比如工具对象只要有 <code>name</code> 属性和 <code>run</code> 方法，主循环就能用它。</p>
+<p>但类型检查器需要一种写法来表达“有 <code>name</code> 和 <code>run</code> 的东西”。2017 年的 PEP 544 提出了<strong>协议（Protocol）</strong>：</p>
+<pre><code class="language-python">class Tool(typing.Protocol):
+    name: str
+    def run(self, text: str) -&gt; str: ...
+
+class Upper:
+    name = &quot;upper&quot;
+    def run(self, text):
+        return text.upper()</code></pre>
+<p><code>Tool</code> 继承了标准库 <code>typing</code> 里的 <code>Protocol</code>，表示它是一个协议，只规定样子：要有一个字符串属性 <code>name</code>，要有一个方法 <code>run</code>，接收字符串、返回字符串。<code>run</code> 后面的 <code>...</code> 表示这里不写实现。<code>Upper</code> 是一个普通的类，<code>text.upper()</code> 是字符串自带的方法，把英文字母转成大写。</p>
+<p><code>Upper</code> 没有声明自己和 <code>Tool</code> 有任何关系，但它有协议要求的属性和方法，按 PEP 544 的规则，类型检查器就认为它符合 <code>Tool</code>。（本机没有安装类型检查器，这一点没有实测，依据的是 PEP 544。）运行结果：</p>
+<pre><code class="language-text">upper: ABC
+Upper 没有继承 Tool: True</code></pre>
+<p>这里运行的函数是 <code>use(tool: Tool, text: str)</code>，它返回 <code>f&quot;{tool.name}: {tool.run(text)}&quot;</code>，调用的是 <code>use(Upper(), &quot;abc&quot;)</code>。第一行说明，运行时 Python 不看协议，只要对象有 <code>name</code> 和 <code>run</code> 就能用，这正是鸭子类型。第二行确认 <code>Upper</code> 的方法解析顺序里没有 <code>Tool</code>。</p>
+<p>这种“按结构判断”叫<strong>结构子类型</strong>；与之相对，上一小节的继承要求显式声明“我是谁的子类”，叫<strong>名义子类型</strong>。PEP 544 的理由是：要求每个类都显式继承，不符合 Python 一贯的鸭子类型写法，而且第三方库的类你也改不了。对 Agent 来说，协议的好处是工具可以来自不同的库，只要接口一致，主循环就能统一处理。</p>
+<h3>数据类：兑现第 2 章的承诺</h3>
+<p>Agent 里大量的类只是用来装数据的，比如一条消息有角色和内容。手写这种类，要写 <code>__init__</code>、打印格式、相等比较，全是重复代码。2017 年的 PEP 557 加入了<strong>数据类（data class）</strong>：用装饰器 <code>@dataclass</code> 读取类里带标注的字段，自动生成这些方法。PEP 列举了它的前身：标准库里的 <code>namedtuple</code>、流行的第三方库 <code>attrs</code>，以及大量网上的自制方案，说明这个需求早就普遍存在。</p>
+<pre><code class="language-python">@dataclasses.dataclass(frozen=True)
+class Message:
+    role: str
+    content: str
+
+
+m = Message(&quot;user&quot;, &quot;你好&quot;)</code></pre>
+<p>逐行读：<code>dataclasses</code> 是标准库里的模块，<code>dataclasses.dataclass</code> 是它提供的装饰器，<code>frozen=True</code> 是给这个装饰器的参数，意思下面讲。类里只写了两行带类型标注的变量 <code>role: str</code> 和 <code>content: str</code>，它们叫<strong>字段</strong>。装饰器读到这两个字段，就自动生成一个接收 <code>role</code> 和 <code>content</code> 的 <code>__init__</code>，所以可以直接写 <code>Message(&quot;user&quot;, &quot;你好&quot;)</code> 创建实例。</p>
+<p>下面对 <code>m</code> 做了一系列操作：打印它、和另一个内容相同的实例比较、试图修改它、转换成字典和 JSON、用 <code>replace</code> 生成新对象、传入错误类型，最后试了一个字段是列表的冻结数据类 <code>Holder</code>。运行结果：</p>
+<pre><code class="language-text">自动生成 repr: Message(role=&#x27;user&#x27;, content=&#x27;你好&#x27;)；相等比较: True；可哈希: True
+修改 frozen 数据类报错: FrozenInstanceError: cannot assign to field &#x27;content&#x27;
+asdict: {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: &#x27;你好&#x27;}
+JSON: {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}
+replace 生成新对象: Message(role=&#x27;user&#x27;, content=&#x27;新内容&#x27;)；原对象 Message(role=&#x27;user&#x27;, content=&#x27;你好&#x27;)
+数据类不校验类型: Message(role=&#x27;user&#x27;, content=123)
+frozen 只冻结一层: Holder(items=[1, 2])</code></pre>
+<p>逐行看：</p>
+<ol><li>自动生成了可读的打印格式（<strong>repr</strong>，对象的文字表示）和按内容的相等比较：两个内容相同的 <code>Message</code> 用 <code>==</code> 比较是相等的。“可哈希”是 3.2 节讲的性质，冻结的数据类可以放进集合或做字典的键。</li><li>第二行来自 <code>m.content = &quot;改写&quot;</code>，想修改字段，报了 <code>FrozenInstanceError</code>。<code>frozen=True</code> 表示<strong>冻结</strong>：创建后不能修改，改就报错。第 2 章 2.5 节说过，如果约定消息写入后不再修改，浅拷贝就够了，“用类型系统强制它的方法在第 3 章讲”，指的就是这里。冻结的消息用正常的赋值改不了，几个子 Agent 共享同一条消息也不会因为误改而互相污染。<strong>不等于：</strong> 冻结防的是误改，不防故意绕过。Python 文档写明，不可能造出真正不可修改的 Python 对象，有意绕过的代码仍然能改。</li><li>第三、四行：<code>dataclasses.asdict(m)</code> 把实例转成字典；再用标准库 <code>json</code> 模块的 <code>json.dumps(字典, ensure_ascii=False)</code> 转成 JSON 文本，<code>ensure_ascii=False</code> 让中文原样输出，而不是转成第 1 章讲的 <code>\u</code> 转义。这就是发给模型接口的格式。注意第三行是 Python 的字典，键用单引号；第四行是 JSON 文本，按 JSON 的规定用双引号。</li><li>第五行来自 <code>dataclasses.replace(m, content=&quot;新内容&quot;)</code>：要“修改”冻结对象，就用 <code>replace</code> 生成一个新对象，只有指定的字段换成新值，原对象不变。</li><li>第六行来自 <code>Message(&quot;user&quot;, 123)</code>：数据类不校验类型，<code>content</code> 标注为 <code>str</code>，传入整数 123 也接受了。需要校验时，要自己写（3.12 节）或用 Pydantic（第 8 章）。</li><li>最后一行是一个限制：冻结只冻结一层。<code>Holder</code> 也是冻结的数据类，只有一个字段 <code>items: list</code>，用 <code>Holder([1])</code> 创建后，再执行 <code>holder.items.append(2)</code>，没有报错，列表变成了 <code>[1, 2]</code>。字段本身不能换成别的对象，但字段指向的列表里面仍然可以追加。所以要做到真正不可变，字段也要用不可变的类型，比如用元组代替列表。</li></ol>
+<h2 id="section-7">3.7 异常</h2>
+<h3>异常是什么，怎样沿调用栈传递</h3>
+<p>程序出错时，Python 会创建一个<strong>异常（exception）</strong>对象，描述出了什么错，然后<strong>抛出（raise）</strong>它。抛出后，当前函数立刻停止，异常沿着第 2 章讲的调用栈一层层往回传，直到遇到能处理它的 <code>try ... except</code>；如果一直没人处理，程序终止，并打印第 2 章讲过的 traceback。</p>
+<p>为什么要这样设计，而不是让函数返回一个错误码？因为出错的地方往往不知道该怎么处理，知道怎么处理的是很远的调用方。例如网络请求失败了，底层的连接代码不知道该重试还是放弃，Agent 的主循环才知道。异常让错误自动送到有能力处理它的地方，中间各层不用一层层检查和转交。</p>
+<p><strong>来历：</strong> Python 官方常见问题中，Guido 回忆说异常的语法和语义来自 Modula-3；他之前在分布式操作系统 Amoeba 中处理错误的经历，让他深刻认识到异常作为语言特性的重要性。</p>
+<h3>捕获异常的基本写法</h3>
+<p><code>int(文字)</code> 把文字转换成整数。文字是 <code>&quot;42&quot;</code> 时没问题，是 <code>&quot;abc&quot;</code> 时就无法转换，会抛出异常。处理它的写法是：</p>
+<pre><code class="language-python">for text in (&quot;42&quot;, &quot;abc&quot;):
+    try:
+        number = int(text)
+        print(f&quot;int({text!r}) = {number}&quot;)
+    except ValueError as error:
+        print(f&quot;int({text!r}) 报错，被 except 捕获: ValueError: {error}&quot;)</code></pre>
+<p><code>try:</code> 下面缩进的是“可能出错的代码”；<code>except ValueError as error:</code> 的意思是“如果上面抛出了 <code>ValueError</code> 这种异常，就执行下面缩进的代码，并把异常对象交给名字 <code>error</code>”。运行结果：</p>
+<pre><code class="language-text">int(&#x27;42&#x27;) = 42
+int(&#x27;abc&#x27;) 报错，被 except 捕获: ValueError: invalid literal for int() with base 10: &#x27;abc&#x27;</code></pre>
+<p>第一次转换成功，<code>except</code> 那部分没有执行。第二次 <code>int(&quot;abc&quot;)</code> 抛出了异常，<code>try</code> 里剩下的那行 <code>print</code> 没有执行，直接跳到了 <code>except</code>。打印出的报错信息意思是“'abc' 不是合法的十进制整数”。程序没有终止，因为异常被捕获了。</p>
+<h3>异常的层级：为什么 except Exception 拦不住 Ctrl+C</h3>
+<p>异常也是类，有继承关系（3.6 节）。<code>except X</code> 会捕获 <code>X</code> 和它的所有子类。实验打印了六种异常各自的祖先，冒号前是异常的名字，后面的列表从直接的父类开始，一直到所有类的根 <code>object</code>。运行结果：</p>
+<pre><code class="language-text">  ValueError: [&#x27;Exception&#x27;, &#x27;BaseException&#x27;, &#x27;object&#x27;]
+  JSONDecodeError: [&#x27;ValueError&#x27;, &#x27;Exception&#x27;, &#x27;BaseException&#x27;, &#x27;object&#x27;]
+  KeyError: [&#x27;LookupError&#x27;, &#x27;Exception&#x27;, &#x27;BaseException&#x27;, &#x27;object&#x27;]
+  RecursionError: [&#x27;RuntimeError&#x27;, &#x27;Exception&#x27;, &#x27;BaseException&#x27;, &#x27;object&#x27;]
+  KeyboardInterrupt: [&#x27;BaseException&#x27;, &#x27;object&#x27;]
+  TimeoutError: [&#x27;OSError&#x27;, &#x27;Exception&#x27;, &#x27;BaseException&#x27;, &#x27;object&#x27;]</code></pre>
+<p>逐行看：<code>ValueError</code>（值不合适，比如前面 <code>int(&quot;abc&quot;)</code>）直接继承 <code>Exception</code>。<code>JSONDecodeError</code>（JSON 解析失败）是 <code>ValueError</code> 的子类，所以 <code>except ValueError</code> 能捕获 JSON 解析错误，第 1、2 章的 <code>parse_tool_arguments</code> 正是这样写的。<code>KeyError</code>（字典里没有这个键，3.2 节）属于 <code>LookupError</code>，即“查找失败”这一类。<code>RecursionError</code>（递归太深，第 2 章）属于 <code>RuntimeError</code>，它不在 <code>ValueError</code> 之下，所以第 2 章发现的那个漏洞才会漏网。<code>TimeoutError</code>（超时）属于 <code>OSError</code>，即和操作系统、网络打交道时出的错。所有这些最终都继承 <code>Exception</code> 和 <code>BaseException</code>。</p>
+<p>再看 <code>KeyboardInterrupt</code>，也就是你按 Ctrl+C 时产生的异常。它直接继承 <code>BaseException</code>，不在 <code>Exception</code> 之下。实验用 <code>raise KeyboardInterrupt</code> 主动抛出这个异常（<code>raise</code> 就是抛出），里层用 <code>except Exception</code> 去接，外层再用 <code>except BaseException</code> 接：</p>
+<pre><code class="language-python">try:
+    try:
+        raise KeyboardInterrupt
+    except Exception:
+        print(&quot;except Exception 捕获到了 KeyboardInterrupt&quot;)
+except BaseException as error:
+    print(f&quot;except Exception 没有捕获，外层 BaseException 捕获到: {type(error).__name__}&quot;)</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">except Exception 没有捕获，外层 BaseException 捕获到: KeyboardInterrupt</code></pre>
+<p>Python 文档说明了原因：这样它就不会被捕获 <code>Exception</code> 的代码意外拦下，导致解释器无法退出。调用 <code>sys.exit()</code> 退出程序时产生的 <code>SystemExit</code> 也是如此。所以：</p>
+<ul><li><code>except Exception:</code> 捕获程序中的各种错误，但放过 Ctrl+C 和正常退出。</li><li>光写 <code>except:</code> 或 <code>except BaseException:</code> 会把这些也拦下来。如果 Agent 的主循环这样写，按 Ctrl+C 只会进入下一轮，你就停不下它。</li></ul>
+<h3>try、except、else、finally 的执行顺序</h3>
+<pre><code class="language-python">try:
+    ...            # 可能出错的代码
+except ValueError as error:
+    ...            # 出错时执行
+else:
+    ...            # 没有出错时执行
+finally:
+    ...            # 无论如何都执行</code></pre>
+<p>实验写了一个函数 <code>flow(mode)</code>，它按这个结构排列，每经过一个部分就往列表里记一笔；<code>mode</code> 为 <code>&quot;fail&quot;</code> 时，在 <code>try</code> 里用 <code>raise ValueError(&quot;失败&quot;)</code> 主动抛出异常。最后返回这个记录列表。运行结果：</p>
+<pre><code class="language-text">正常: [&#x27;try&#x27;, &#x27;try 结束&#x27;, &#x27;else&#x27;, &#x27;finally&#x27;]
+异常: [&#x27;try&#x27;, &#x27;except 失败&#x27;, &#x27;finally&#x27;]
+  finally 在 return 前执行
+try 的返回值</code></pre>
+<p>前两行是两条路径：没出错时，<code>try</code> 执行完，接着走 <code>else</code>；出错时，<code>try</code> 在抛出异常那里中断（所以没有“try 结束”），走 <code>except</code>，记下的“except 失败”中，“失败”是异常自带的信息，也就是 <code>raise ValueError(&quot;失败&quot;)</code> 括号里的那段文字；两条路最后都走 <code>finally</code>。后两行来自另一个函数：</p>
+<pre><code class="language-python">def finally_return():
+    try:
+        return &quot;try 的返回值&quot;
+    finally:
+        print(&quot;  finally 在 return 前执行&quot;)</code></pre>
+<p>它说明，即使 <code>try</code> 里已经 <code>return</code>，<code>finally</code> 也会在函数真正返回之前执行。所以释放资源、关闭连接的代码放在 <code>finally</code> 里最可靠。</p>
+<p><code>else</code> 的用处是把“只有成功才做的事”和“可能出错的那一步”分开。如果把它们都写在 <code>try</code> 里，后面那些代码抛出的同类异常也会被 <code>except</code> 捕获，你会误以为是前面那一步出了错。</p>
+<h3>保留原因：raise ... from</h3>
+<pre><code class="language-python">try:
+    json.loads(&quot;{bad&quot;)
+except json.JSONDecodeError as error:
+    raise ToolError(&quot;参数解析失败&quot;) from error</code></pre>
+<p>先解释这段代码用到的东西。<code>ToolError</code> 是自己定义的异常，写法是 <code>class ToolError(Exception): pass</code>：定义一个继承 <code>Exception</code> 的类，<code>pass</code> 表示类里不再添加任何内容。自己定义异常，是为了让调用方可以用 <code>except ToolError</code> 专门捕获这一类错误。<code>json.loads</code> 把 JSON 文本解析成 Python 的值（第 1 章），<code>&quot;{bad&quot;</code> 不是合法的 JSON，会抛出 <code>json.JSONDecodeError</code>。<code>except</code> 里的 <code>raise ToolError(...) from error</code> 抛出一个新的异常，<code>from error</code> 表示“它是由 <code>error</code> 引起的”。</p>
+<p>把底层的异常转换成更有意义的异常时，<code>from error</code> 把原来的异常记录在新异常的 <code>__cause__</code> 属性里。运行结果：</p>
+<pre><code class="language-text">异常链: ToolError: 参数解析失败；__cause__ = JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)</code></pre>
+<p>上层看到的是“参数解析失败”，需要排查时还能追到具体原因：原始异常的信息是“这里应该是用双引号括起来的属性名”，位置是第 1 行第 2 列。<code>{bad</code> 的第 2 个字符 <code>b</code> 没有用双引号括起来，JSON 要求属性名必须加双引号。括号里的 <code>char 1</code> 也指这个字符：行号和列号从 1 开始数，字符位置从 0 开始数，所以同一个位置写成了第 2 列、第 1 个字符。traceback 会把两个异常都打印出来。3.11 节会看到，模型 SDK 也是这样把网络库的原始异常保存在 <code>__cause__</code> 里的。</p>
+<h3>最糟的写法：吞掉异常</h3>
+<pre><code class="language-python">def swallow():
+    try:
+        return 1 / 0
+    except Exception:
+        return None</code></pre>
+<pre><code class="language-text">吞掉异常的函数返回: None（调用方看不到原因）</code></pre>
+<p><code>1 / 0</code> 是除以零，会抛出 <code>ZeroDivisionError</code>。<code>except Exception:</code> 后面没有 <code>as</code>，表示捕获了但不需要用到异常对象。捕获了异常却不处理、不记录，只返回 <code>None</code>，叫<strong>吞掉异常</strong>。调用方拿到 <code>None</code>，不知道是“没有结果”还是“出了错”，更不知道错在哪里。</p>
+<p>在 Agent 中，这样的 <code>None</code> 可能被当作工具结果交给模型，模型据此继续推理，错误被悄悄传了下去。这和 3.1 节的真值问题叠加起来更麻烦：<code>None</code> 和空字符串、空列表都算假，调用方用 <code>if not result:</code>（<code>not</code> 表示“取反”，这句的意思是“如果结果算假”）判断时，三种情况就分不清了。至少要记录日志，或者抛出一个更明确的异常。</p>
+<p>你可能注意到，第 1、2 章的 <code>parse_tool_arguments</code> 解析失败时也是返回 <code>None</code>。那是有意的：第 1 章说明过，模型给出错误的参数是 Agent 运行中的正常情况，不算程序错误；同时也写明了代价，<code>None</code> 丢掉了失败原因，第 9 章要把原因反馈给模型时会改写。本章 3.12 节的注册表已经换成了更好的做法：参数不对就抛出 <code>InvalidArguments</code>，并在信息里写明错在哪里。区别在于，<code>parse_tool_arguments</code> 只吞掉一类预料之中的错误，而上面的 <code>swallow</code> 用 <code>except Exception</code> 吞掉了所有错误，包括程序自身的 bug。</p>
+<h3>同时失败的多个工具：异常组</h3>
+<p>Agent 常常同时调用几个工具（第 10 章讲怎样同时调用）。如果两个都失败了，只抛出一个异常就会丢掉另一个。2021 年的 PEP 654 为此加入了<strong>异常组</strong>和 <code>except*</code>，随 Python 3.11 发布：</p>
+<pre><code class="language-python">try:
+    raise ExceptionGroup(&quot;两个工具失败&quot;, [TimeoutError(&quot;search 超时&quot;), ValueError(&quot;read 参数错误&quot;)])
+except* TimeoutError as group:
+    ...
+except* ValueError as group:
+    ...</code></pre>
+<pre><code class="language-text">except* TimeoutError 收到: [&#x27;search 超时&#x27;]
+except* ValueError 收到: [&#x27;read 参数错误&#x27;]</code></pre>
+<p><code>ExceptionGroup(&quot;两个工具失败&quot;, [...])</code> 创建一个异常组：第一个参数是说明文字，第二个是装着几个异常的列表。<code>except*</code> 从组里挑出某一类处理，<code>group.exceptions</code> 就是挑出来的那些异常；代码中的 <code>...</code> 处，实验打印了它们的信息。结果是两个分支都执行了，各自收到了自己那一类。超时可以重试，参数错误则应该反馈给模型，两类错误可以分别处理。</p>
+<h3>在 Agent 中：哪些错误交给模型</h3>
+<p>工具出错时有两种处理方式：让程序停下来，或者把错误信息作为工具结果交给模型，让它换个参数再试。判断的原则是看<strong>谁能修正这个错误</strong>：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">错误</th><th scope="col">谁能修正</th><th scope="col">处理方式</th></tr></thead><tbody><tr><td data-label="错误">工具名不存在、参数缺失或类型不对</td><td data-label="谁能修正">模型</td><td data-label="处理方式">把清楚的错误信息返回给模型</td></tr><tr><td data-label="错误">网络超时、限流</td><td data-label="谁能修正">程序</td><td data-label="处理方式">等待后重试（第 11 章），多次失败再告诉模型</td></tr><tr><td data-label="错误">程序自身的 bug，如 <code>KeyError</code></td><td data-label="谁能修正">开发者</td><td data-label="处理方式">记录完整 traceback，不要把内部细节发给模型</td></tr><tr><td data-label="错误">用户按 Ctrl+C</td><td data-label="谁能修正">用户</td><td data-label="处理方式">让程序停下</td></tr></tbody></table></div>
+<p>3.12 节的工具注册表用一组异常类实现了第一行：<code>ToolError</code> 是基类，<code>UnknownTool</code> 和 <code>InvalidArguments</code> 是子类。主循环只要 <code>except ToolError</code>，就能把所有“应该让模型知道”的错误挑出来，其余错误照常向上传递。把内部错误细节发给模型，还可能泄露系统信息，第 16 章讲安全时会再讨论。</p>
+<h2 id="section-8">3.8 上下文管理器和生成器</h2>
+<h3>with 语句</h3>
+<p>打开的文件、网络连接、锁，用完都必须释放，出错时也一样。用 <code>try ... finally</code> 可以做到，但每次都写一遍很繁琐。<code>with</code> 语句把它封装起来。最常见的例子是读写文件：</p>
+<pre><code class="language-python">with open(path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as handle:
+    handle.write(&quot;第一行\n&quot;)</code></pre>
+<p><code>open(路径, &quot;w&quot;, encoding=&quot;utf-8&quot;)</code> 以写入方式（<code>&quot;w&quot;</code>）打开一个文件，按 UTF-8 编码（第 1 章）写入文字，返回一个代表这个打开的文件的对象；<code>as handle</code> 把这个对象交给名字 <code>handle</code>；缩进的部分在文件打开期间执行，<code>handle.write(...)</code> 写入一行，<code>\n</code> 是换行符。缩进结束，离开 <code>with</code> 时，文件自动关闭。运行结果：</p>
+<pre><code class="language-text">with 内部: handle.closed = False
+离开 with 之后: handle.closed = True
+读回内容: &#x27;第一行\n&#x27;</code></pre>
+<p><code>handle.closed</code> 表示文件是否已关闭。在 <code>with</code> 内部是 <code>False</code>，离开后变成 <code>True</code>，不需要自己写关闭的代码；即使写入时出错，文件也会被关闭。最后一行把文件读回来，内容正确。</p>
+<p>能用在 <code>with</code> 后面的对象叫<strong>上下文管理器（context manager）</strong>，它有两个方法：进入时调用 <code>__enter__</code>，离开时调用 <code>__exit__</code>，无论是正常离开还是因为异常离开。为了看清这两个方法什么时候被调用，实验写了一个类 <code>Resource</code>，它的 <code>__enter__</code> 打印“打开”，<code>__exit__</code> 打印“关闭”和收到的异常类型，并且返回 <code>False</code>：</p>
+<pre><code class="language-python">with Resource(&quot;a&quot;):
+    print(&quot;  正常使用&quot;)
+
+with Resource(&quot;b&quot;):
+    raise ValueError(&quot;中途出错&quot;)</code></pre>
+<p>（第二段外面还套了一层 <code>try ... except</code>，接住传出来的异常并打印。）运行结果：</p>
+<pre><code class="language-text">  打开 a
+  正常使用
+  关闭 a，异常类型 None
+  打开 b
+  关闭 b，异常类型 ValueError
+异常继续向外传递: 中途出错</code></pre>
+<p>第二个例子在 <code>with</code> 内部抛出了异常，<code>__exit__</code> 仍然执行了，并且收到了异常的类型。<code>__exit__</code> 返回 <code>False</code>，异常继续向外传递；如果返回 <code>True</code>，异常就被吞掉了，这通常不是你想要的。</p>
+<p><strong>来历：</strong> <code>with</code> 来自 2005 年的 PEP 343，随 Python 2.5 加入。PEP 给出了它的等价写法：先调用 <code>__enter__</code>，然后在 <code>try</code> 中执行代码块，在 <code>finally</code> 中调用 <code>__exit__</code>。这个设计之前还有一个更强大的方案，Guido 最终放弃了它，理由是那个方案可以把重试之类的控制流程藏在背后，让代码难以读懂；而 <code>with</code> 不改变代码的执行顺序，读的人知道代码块执行完就会接着往下走。</p>
+<h3>生成器：要一个给一个</h3>
+<p>模型的流式回复是一段一段到达的。处理这种数据有三种思路：等全部收到再处理；每收到一段就调用一个你事先交给它的函数（这种“交给别人、由别人在适当时候调用”的函数叫<strong>回调函数</strong>）；或者让数据源“你要一段，我给一段”。<strong>生成器（generator）</strong>就是第三种。</p>
+<pre><code class="language-python">def stream(text):
+    print(&quot;  生成器开始执行&quot;)
+    for char in text:
+        print(f&quot;  产出 {char!r}&quot;)
+        yield char
+    print(&quot;  生成器结束&quot;)</code></pre>
+<p><code>for char in text:</code> 对字符串逐个字符循环，每次 <code>char</code> 是其中一个字符。<code>yield char</code> 的意思是“交出 <code>char</code> 这个值，然后在这里暂停”。函数体里有 <code>yield</code>，这个函数就成了<strong>生成器函数</strong>：调用它不会执行函数体，而是得到一个生成器对象；每次向它要下一个值，函数才执行到下一个 <code>yield</code>，交出一个值后暂停在那里，局部变量都保留着，下次接着从暂停处往下执行。</p>
+<p>实验依次做了四件事：<code>generator = stream(&quot;模型&quot;)</code> 创建生成器；<code>next(generator)</code> 要一个值（<code>next</code> 是 Python 自带的函数，作用就是“要下一个值”）；<code>list(generator)</code> 把剩下的值全部取出来放进列表；再 <code>list(generator)</code> 一次。运行结果：</p>
+<pre><code class="language-text">创建后类型 generator，此时还没有执行
+  生成器开始执行
+  产出 &#x27;模&#x27;
+第一次 next: &#x27;模&#x27;
+  产出 &#x27;型&#x27;
+  生成器结束
+list 取完其余: [&#x27;型&#x27;]
+再次遍历: []</code></pre>
+<p>输出的先后顺序需要细看。实验外面那几行（“创建后类型”“第一次 next”“list 取完其余”“再次遍历”）要等 <code>next</code> 或 <code>list</code> 返回之后才打印，而生成器内部的打印（缩进的那几行）发生在返回之前。所以：创建生成器后，函数体还没执行；<code>next</code> 要一个值，函数才开始执行，打印“开始执行”和“产出 '模'”，交出“模”后暂停，这时外面才打印“第一次 next: '模'”；<code>list</code> 让生成器继续执行，打印“产出 '型'”，再继续时循环结束，打印“生成器结束”，<code>list</code> 拿到剩下的 <code>[&#x27;型&#x27;]</code> 后返回，外面才打印“list 取完其余”。最后一行说明，生成器只能遍历一次，取完就空了。如果你把同一个流式响应遍历两次，第二次会什么都得不到。</p>
+<p><strong>来历：</strong> 2001 年的 PEP 255 用的例子是标准库里的 <code>tokenize</code>，它把 Python 源代码切成一个个记号（token），比如名字、数字、运算符。注意，这里的“记号”和模型的 token 是两回事：前者按 Python 的语法规则切分源代码，后者按分词器的规则切分任意文字（第 1 章）。两者只是英文名相同。当时它用回调：调用方传入一个函数，每切出一个记号就调用一次，调用方不得不用全局变量记住“上一个记号是什么”，写起来很别扭。另一个办法是一次性返回所有记号的列表，可程序可能很大，而且有些调用方只想看开头几个。生成器让 <code>tokenize</code> 能像返回列表一样自然地写，又能边切边交出结果。二十多年后，模型逐个吐出 token 的流式接口面对的是同一个问题，SDK 也正是用迭代来交付流式结果的。</p>
+<h3>内存：为什么 10 万个元素的列表是 800984 字节</h3>
+<p>生成器不保存所有的值，所以内存占用和数据量无关。实验用第 2 章用过的 <code>sys.getsizeof</code> 测量对象本身占多少字节，比较几种 10 万个元素的列表和生成器。最后一行的生成器是用 <code>(n for n in range(100000))</code> 造出来的：把推导式的方括号换成圆括号，得到的就不是列表，而是一个生成器，叫<strong>生成器表达式</strong>。运行结果：</p>
+<pre><code class="language-text">空列表: 长度 0；getsizeof 56 字节；(大小 - 56) / 8 = 0 个指针位置
+列表推导 10 万: 长度 100000；getsizeof 800984 字节；(大小 - 56) / 8 = 100116 个指针位置
+list(range(10 万)): 长度 100000；getsizeof 800056 字节；(大小 - 56) / 8 = 100000 个指针位置
+逐个 append 10 万: 长度 100000；getsizeof 800984 字节；(大小 - 56) / 8 = 100116 个指针位置
+生成器对象: 192 字节；1000 万个元素的生成器: 192 字节</code></pre>
+<p>先把列表的大小写成一个式子：</p>
+<pre><code class="language-text">列表占用的字节数 = 56 + 8 × 容量</code></pre>
+<p>用一句话说：<strong>列表本身的大小 = 固定的头部 + 每个位置一个指针</strong>。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">量</th><th scope="col">含义</th></tr></thead><tbody><tr><td data-label="量">56</td><td data-label="含义">列表对象的固定部分，包括第 2 章的对象头、记录长度和容量的字段等；这里取的是实测的空列表大小</td></tr><tr><td data-label="量">8</td><td data-label="含义">64 位系统上一个指针占 8 字节（第 2 章）</td></tr><tr><td data-label="量">容量</td><td data-label="含义">列表预留的位置数，可能大于实际元素个数</td></tr></tbody></table></div>
+<p>最容易卡住的是第二行：10 万个元素，为什么有 100116 个位置？先说明，100116 这个数是用 (800984 − 56) ÷ 8 从实测大小倒推出来的，把它代回公式当然吻合，这不算验证。能独立验证公式的是第三行：<code>list(range(100000))</code> 事先知道长度，一次申请正好 10 万个位置，56 + 8 × 100000 = 800056，和实测一致。</p>
+<p>为什么逐个追加会多出 116 个位置？因为列表空间不够时会扩容，而且每次多申请一些，避免每追加一个都重新申请内存。列表推导内部也是逐个追加，所以第二行和第四行一样。CPython 3.12 的扩容规则可以写成：</p>
+<pre><code class="language-text">新容量 = 新长度 + 新长度 // 8 + 6，再向下取到 4 的倍数</code></pre>
+<p>用一句话说：<strong>多留出大约八分之一的余量。</strong> 为了确认这条规则，另一个实验逐个追加 10 万个元素，记下每次容量变化，再和公式比较：</p>
+<pre><code class="language-text">空列表大小 56 字节；追加 10 万次，容量共变化 66 次，其中与公式一致的 66 次
+前 8 次变化（追加后的长度，原容量，新容量，公式值）:
+  1, 0, 4, 4
+  5, 4, 8, 8
+  9, 8, 16, 16
+  17, 16, 24, 24
+  25, 24, 32, 32
+  33, 32, 40, 40
+  41, 40, 52, 52
+  53, 52, 64, 64
+最后 3 次变化:
+  70305, 70304, 79096, 79096
+  79097, 79096, 88988, 88988
+  88989, 88988, 100116, 100116</code></pre>
+<p>66 次扩容全部和公式一致。代入最后一行验证：追加第 88989 个元素时，88989 // 8 = 11123，88989 + 11123 + 6 = 100118，向下取到 4 的倍数是 100116，正好是实测的容量。此后直到第 10 万个元素都不再扩容。扩容为什么按比例而不是每次固定多几个位置、平均代价是多少，第 4 章讲。</p>
+<p>还要注意，<code>getsizeof</code> 只算列表本身，不算列表里那些整数对象，它们各自还要占内存（第 2 章的“28 字节的整数”）。而生成器无论要产出 10 万还是 1000 万个值，都只占 192 字节，因为它只保存当前的执行状态。</p>
+<p><strong>不等于：</strong> 这不是说生成器总比列表好。生成器只能遍历一次、不能按下标访问、不知道总长度。数据要反复使用时，就该放进列表。</p>
+<h3>提前结束时的清理</h3>
+<pre><code class="language-python">def stream_with_cleanup():
+    try:
+        yield &quot;第一段&quot;
+        yield &quot;第二段&quot;
+    finally:
+        print(&quot;  生成器被关闭，执行清理&quot;)</code></pre>
+<pre><code class="language-text">只取一段: 第一段
+  生成器被关闭，执行清理</code></pre>
+<p>实验先 <code>early = stream_with_cleanup()</code> 创建生成器，用 <code>next(early)</code> 只取出第一段，然后调用 <code>early.close()</code>。<code>close</code> 是生成器自带的方法，意思是“提前结束，不再要后面的值了”。结果是：只取了第一段就关闭，生成器内部的 <code>finally</code> 仍然执行了。在 Agent 里，用户中途取消、或者你发现模型的回答已经够用时，会提前结束流式响应。如果底层的网络连接放在生成器里，关闭生成器就会执行清理代码、释放连接。</p>
+<p><strong>不等于：</strong> “不再使用”不等于“已经清理”。如果没有调用 <code>close()</code>，清理要等到生成器对象被回收时才发生。实验的步骤是：</p>
+<pre><code class="language-python">generator = stream()                    # stream 和上面一样，finally 里打印“生成器的 finally 执行了”
+print(f&quot;取出: {next(generator)}&quot;)
+print(&quot;变量还引用着生成器，此时还没有清理&quot;)
+del generator                           # del 删除名字 generator，生成器就没有任何名字指向它了
+print(&quot;删除最后一个引用之后（见上一行是否已执行清理）&quot;)</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">取出: 第一段
+变量还引用着生成器，此时还没有清理
+  生成器的 finally 执行了
+删除最后一个引用之后（见上一行是否已执行清理）</code></pre>
+<p>对照代码看：第二行打印时，变量 <code>generator</code> 还指着生成器，<code>finally</code> 没有执行；执行 <code>del generator</code> 的那一刻，第三行“finally 执行了”出现，然后才是第四行。也就是说，只要还有变量引用着生成器，<code>finally</code> 就不执行；删除最后一个引用后，CPython 的引用计数（第 2 章）降为 0，对象被回收，清理才执行。如果生成器被某个长期存在的对象引用着，连接就会一直占着。所以 SDK 常把流式响应设计成上下文管理器，用 <code>with</code> 保证无论怎样结束，离开代码块时都会关闭。</p>
+<h2 id="section-9">3.9 模块和导入</h2>
+<h3>模块和包</h3>
+<p><strong>模块（module）</strong>就是一个 <code>.py</code> 文件，文件名去掉 <code>.py</code> 就是模块名。<strong>包（package）</strong>是一个装着多个模块的文件夹，用来把相关的模块组织在一起。<code>import json</code> 就是导入标准库里名为 <code>json</code> 的包。</p>
+<p>（“包”这个词在 Python 里有两个意思。这里指的是“装模块的文件夹”；3.10 节讲依赖时说的“安装一个包”，指的是从网上下载的一份发布文件，里面可能有多个这样的文件夹。两者经常混用，读文档时要根据上下文区分。）</p>
+<h3>导入的几种写法</h3>
+<p>要用别的模块里的东西，先要<strong>导入</strong>。常见的写法有三种：</p>
+<pre><code class="language-python">import json              # 导入整个模块，用的时候写 json.dumps
+from json import dumps   # 只取出模块里的 dumps，用的时候直接写 dumps
+import json as j         # 导入模块，但起个别名 j，用的时候写 j.dumps</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">dumps is json.dumps: True；j is json: True
+json.dumps({&#x27;a&#x27;: 1}) = &#x27;{&quot;a&quot;: 1}&#x27;</code></pre>
+<p>第一行说明三种写法拿到的是同一个东西：<code>from json import dumps</code> 得到的 <code>dumps</code> 就是 <code>json.dumps</code>，别名 <code>j</code> 就是模块 <code>json</code> 本身。区别只在于代码里怎么称呼它。第二行是 <code>json.dumps</code> 的作用：把 Python 的字典转成 JSON 文本。</p>
+<h3>这一节的实验是怎么做的</h3>
+<p>导入的行为和“从哪里启动 Python”有关，在同一个程序里不好演示。所以这一节的实验都这样做：在一个临时文件夹里写几个很小的 <code>.py</code> 文件，然后<strong>新启动一个 Python 进程</strong>去运行它们，把它打印的内容抓回来。运行结果里有两项信息：</p>
+<ul><li><strong>退出码</strong>：程序结束时交给操作系统的一个数字。0 表示正常结束，不是 0（这里是 1）表示因为出错而终止。</li><li><strong>输出</strong>：那个进程打印的内容，用引号括起来，其中的 <code>\n</code> 表示换行。</li></ul>
+<p>启动方式有两种：直接运行一个文件，如 <code>python mod.py</code>；或者用 <code>python -c &quot;代码&quot;</code> 直接运行一小段代码。实验还常常加上 <code>-I</code>，它的作用在后面的“搜索路径”一小节讲。代码里出现的 <code>sys</code> 是标准库模块，保存着解释器运行时的各种信息，下面会用到它的 <code>sys.modules</code> 和 <code>sys.path</code>。</p>
+<h3>import 做了什么</h3>
+<p>执行 <code>import json</code> 时，Python 做三件事：</p>
+<ol><li>先查一个叫 <code>sys.modules</code> 的字典，看这个模块是不是已经导入过。导入过就直接用，不再做下面两步。</li><li>没导入过，就按 <code>sys.path</code> 这个列表里的目录，从前往后依次查找名为 <code>json</code> 的模块或包。找到第一个就停。</li><li>先新建一个空的模块对象，<strong>立即</strong>放进 <code>sys.modules</code>；然后执行找到的文件的顶层代码（不在函数和类里面的语句），把定义出来的名字填进这个模块对象；最后把它绑定到名字 <code>json</code> 上。</li></ol>
+<p>第 3 步的顺序很关键：先登记，后执行。Python 文档解释了原因：模块的代码可能直接或间接地导入它自己，如果执行完才登记，这种情况会无限地重复导入下去；先登记，第二次导入时第 1 步就能找到它。这个设计的副作用，下面讲循环导入时会看到。</p>
+<p>这三步可以分别用实验验证。</p>
+<h3>模块只执行一次</h3>
+<p><code>mod.py</code> 的顶层有一句 <code>print(&#x27;执行模块顶层代码&#x27;)</code>。实验先在一个进程里连续写两次 <code>import mod</code>，再在另一个进程里先 <code>import mod</code>、再用 <code>importlib.reload(mod)</code> 重新加载（<code>importlib</code> 是管理导入的标准库模块）。运行结果：</p>
+<pre><code class="language-text">连续导入两次：退出码 0；&#x27;执行模块顶层代码\nmod 在 sys.modules 中: True&#x27;
+导入后再 reload：退出码 0；&#x27;执行模块顶层代码\n执行模块顶层代码&#x27;</code></pre>
+<p>第一行：导入了两次，“执行模块顶层代码”却只打印了一次，后面的 True 说明 <code>mod</code> 已经登记在 <code>sys.modules</code> 里，第二次导入直接用了登记的结果。第二行：<code>reload</code> 强制重新执行，所以打印了两次。这个规则的推论是：模块顶层的代码在进程中只运行一次，所以常用来放配置和共享的客户端对象；也因为只运行一次，你修改了模块文件，已经运行的程序不会看到变化，要重启进程。</p>
+<p><strong>例外：</strong> 一个文件如果既被当作程序直接运行，又被按模块名导入，就会执行两次。补充实验中，<code>selfimp.py</code> 被直接运行后又导入了自己：</p>
+<pre><code class="language-text">退出码 0；输出 &#x27;执行顶层代码，__name__ = __main__\n执行顶层代码，__name__ = selfimp&#x27;</code></pre>
+<p>两次执行在 <code>sys.modules</code> 里是两个不同的名字（<code>__main__</code> 和 <code>selfimp</code>），所以 Python 认为它们是两个模块，顶层代码里创建的对象也有两份。下一小节讲 <code>__name__</code> 是什么。</p>
+<h3><code>__name__ == &quot;__main__&quot;</code></h3>
+<pre><code class="language-text">直接运行 mod.py：退出码 0；&#x27;执行模块顶层代码\n作为脚本运行&#x27;
+被导入时：&#x27;执行模块顶层代码\n__name__ = mod&#x27;</code></pre>
+<p>每个模块都有一个变量 <code>__name__</code>。被导入时，它是模块名 <code>mod</code>；作为程序直接运行时，它是 <code>&quot;__main__&quot;</code>。所以写在 <code>if __name__ == &quot;__main__&quot;:</code> 下面的代码，只在直接运行时执行，被导入时不执行。本书的示例代码都用这种写法，既能直接运行看演示，又能被别的代码导入复用。</p>
+<h3>搜索路径和同名遮蔽</h3>
+<p><code>sys.path</code> 是一个列表，里面是一个个目录，<code>import</code> 就按这个顺序去找模块。（<strong>不等于：</strong> 不是所有模块都按 <code>sys.path</code> 找。<code>sys</code> 这类直接编译进解释器的内置模块，在第 2 步之前就被找到了，不会被同名文件遮蔽。）第 2 步“按 <code>sys.path</code> 从前往后找，找到第一个就停”有一个推论：如果靠前的目录里恰好有一个和标准库同名的文件，它就会<strong>遮蔽</strong>标准库。下面在一个临时目录里放一个假的 <code>json.py</code>，它只有两行：打印“导入了同目录的假 json.py”，以及 <code>value = 1</code>。然后用 <code>sys.path.insert(0, 那个目录)</code> 把这个目录插到列表最前面（<code>insert(0, x)</code> 表示插在下标 0 的位置），再 <code>import json</code>。（为什么要手动插入？普通安装的 Python 会自动把脚本所在目录放在最前面，使用嵌入版 Python 时，搜索路径还可能由 <code>._pth</code> 文件指定。）最后检查导入的东西有没有真正的 <code>json</code> 应有的 <code>loads</code>，以及它来自哪个文件：</p>
+<pre><code class="language-text">把该目录放到 sys.path 最前面后 import json：退出码 0；&#x27;导入了同目录的假 json.py\n有 loads: False\n来自: json.py&#x27;</code></pre>
+<p>输出有三行：第一行说明执行的是假文件；第二行说明这个“json”没有 <code>loads</code>；第三行说明它来自那个假的 <code>json.py</code>。导入的是假文件，真正的 <code>json.loads</code> 不见了。在普通安装的 Python 中，被运行的脚本所在的目录默认排在 <code>sys.path</code> 最前面。所以如果你在脚本旁边新建了一个叫 <code>json.py</code>、<code>random.py</code> 或 <code>typing.py</code> 的文件，从这个目录运行的程序里，<code>import json</code> 就会导入它，报错信息往往莫名其妙。</p>
+<p>这也是一个安全问题。处理从网上下载的文件时，不要在下载文件所在的目录里运行 Python 脚本：如果那个目录里藏着一个恶意的 <code>json.py</code>，<code>import json</code> 就会执行它。用 <code>python -I</code> 运行脚本也有帮助，<code>-I</code> 表示<strong>隔离模式</strong>，其中一项作用是不把脚本所在目录和当前目录加入搜索路径。本书的实验脚本都是这样运行的。</p>
+<h3>循环导入</h3>
+<p>两个模块互相导入，叫<strong>循环导入</strong>。实验的两个文件是：</p>
+<pre><code class="language-python"># a.py
+import b
+VALUE_A = 1
+
+# b.py
+import a
+print(a.VALUE_A)</code></pre>
+<p><code>a.py</code> 第一行导入 <code>b</code>，第二行定义 <code>VALUE_A</code>；<code>b.py</code> 第一行导入 <code>a</code>，第二行读取 <code>a.VALUE_A</code>。然后运行 <code>import a</code>。第二行结果是把 <code>b.py</code> 改成在函数里读取之后，运行 <code>import a, b</code> 再调用 <code>b.show()</code> 的结果，改后的 <code>b.py</code> 是：</p>
+<pre><code class="language-python"># 改后的 b.py
+import a
+def show():
+    return a.VALUE_A</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-text">循环导入：退出码 1；AttributeError: partially initialized module &#x27;a&#x27; has no attribute &#x27;VALUE_A&#x27; (most likely due to a circular import)
+把使用推迟到函数里：退出码 0；&#x27;改成在函数里使用: 1&#x27;</code></pre>
+<p>按上面的三步推理：开始导入 <code>a</code>，按第 3 步，<code>a</code> 先作为一个空模块放进 <code>sys.modules</code>，然后开始执行，执行到 <code>import b</code>；导入 <code>b</code> 时又遇到 <code>import a</code>，第 1 步在 <code>sys.modules</code> 里找到了还没执行完的 <code>a</code>，直接拿来用；<code>b</code> 接着读 <code>a.VALUE_A</code>，可 <code>a</code> 的这一行还没执行到，于是报错。报错信息里的“部分初始化的模块”说的就是这个状态。</p>
+<p>第二行是一种修正：<code>b</code> 不在顶层读 <code>a.VALUE_A</code>，而是放进函数里，等函数被调用时两个模块都已执行完。更根本的办法是调整结构，把两边都需要的东西移到第三个模块里。项目变大、模块之间互相引用增多时，就容易出现这种循环依赖，Codex 在已有项目里加功能时也可能引入它（这是我的经验判断，没有统计数据）。看到这条报错，就要想到它。</p>
+<h3>嵌入版 Python 怎样影响导入</h3>
+<p>如果脚本旁边有个与标准库同名的文件，却没有被导入，可以检查当前解释器的 <code>sys.path</code>。Windows 嵌入版 Python 可以通过 <code>python312._pth</code> 指定搜索路径，配置里没有该脚本的目录时，那个同名文件自然找不到。</p>
+<p>同样，某个库的文件已经存在，却在 <code>import</code> 时找不到，也可能是库所在目录没有进入搜索路径。用 <code>python -c "import sys; print(sys.executable); print(sys.path)"</code> 确认实际运行的解释器和它的搜索顺序，就能把这两种情况区分开。</p>
+<p>日常开发通常需要标准安装中的 <code>venv</code> 和包管理工具。使用嵌入版时，先查清程序的安装用途，再按 Python 官方文档决定该用哪个解释器。</p>
+<h2 id="section-10">3.10 虚拟环境和依赖</h2>
+<h3>第三方库、PyPI 和 pip</h3>
+<p>Python 自带的模块（<code>json</code>、<code>sys</code> 等）叫<strong>标准库</strong>，装好 Python 就有。别人写好、需要另外下载的叫<strong>第三方库</strong>，比如模型 SDK。全世界的 Python 第三方库，大多发布在官方的包仓库 <strong>PyPI</strong>（Python Package Index）上。下载和安装它们的工具叫 <strong>pip</strong>，在命令行（输入命令的黑色窗口）里输入 <code>pip install anthropic</code>，pip 就会从 PyPI 下载名叫 <code>anthropic</code> 的库，连同它依赖的其他库一起装好。</p>
+<h3>为什么需要虚拟环境</h3>
+<p>第三方库安装在 <code>site-packages</code> 目录里。设想你有两个项目：一个用某个模型 SDK 的 1.x 版本，另一个要用 2.x 版本。如果都装到同一个 <code>site-packages</code>，后装的会覆盖先装的，总有一个项目不能用。</p>
+<p><strong>虚拟环境（virtual environment）</strong>为每个项目准备一个独立的 <code>site-packages</code>。两个项目各用各的，互不影响；标准库仍然共用，不必复制。</p>
+<p><strong>来历：</strong> 2011 年的 PEP 405 把虚拟环境加进了 Python 3.3，作者是 Carl Meyer。PEP 写明，在此之前，Ian Bicking 的第三方工具 virtualenv 已经被广泛使用，但它缺少 Python 本身的支持，每次启动都要做一套复杂的准备工作，而且要复制或链接一部分标准库。把机制做进 Python，就能更简单可靠。</p>
+<h3>虚拟环境的原理</h3>
+<p>先说明两个名字：<code>sys.prefix</code> 是 Python 认为“自己的安装目录”在哪里，第三方库装到这个目录下的 <code>site-packages</code>；<code>sys.base_prefix</code> 是“原本的 Python”装在哪里，标准库在那里。普通情况下两者是同一个目录。</p>
+<p>PEP 405 的机制很简单：创建虚拟环境时，会建一个新文件夹，里面放一个 Python 程序（<code>python.exe</code>，叫<strong>可执行文件</strong>，就是双击或在命令行里能运行的程序）、一个自己的 <code>site-packages</code>，和一个叫 <code>pyvenv.cfg</code> 的小配置文件。用 <code>python -m venv</code> 创建时，默认还会在这个 <code>site-packages</code> 里装好 pip（venv 文档写明，3.4 起默认安装，加 <code>--without-pip</code> 才不装）。Python 启动时，先在可执行文件旁边或上一级目录里找 <code>pyvenv.cfg</code>。如果找到了，并且其中写着 <code>home = 原来的 Python 所在目录</code>，就说明自己属于一个虚拟环境，于是：</p>
+<ul><li><code>sys.base_prefix</code> 设为原来的 Python 安装目录，标准库从那里找；</li><li><code>sys.prefix</code> 设为虚拟环境的目录，第三方库装到它自己的 <code>site-packages</code> 里。</li></ul>
+<p>找不到这个文件时，两者相等。所以在正常的安装中，判断“我现在是否在虚拟环境里”，比较 <code>sys.prefix</code> 和 <code>sys.base_prefix</code> 就行。</p>
+<p>旧版解释器还可能由 <code>site</code> 模块处理这一步。比较两个前缀时，记得同时查看实际运行的解释器、版本和可执行文件旁的 <code>pyvenv.cfg</code>。这些信息共同说明查找标准库和第三方包的起点。</p>
+<p>在完整版的 Python 中，创建虚拟环境的命令是 <code>python -m venv 目录名</code>，例如 <code>python -m venv .venv</code>（<code>-m</code> 表示把一个模块当作程序运行）。Python 文档还特别指出：不一定要“激活”虚拟环境，直接用虚拟环境里 Python 程序的完整路径来运行，效果相同。这对让 Agent 执行命令很有用，因为完整路径不依赖于当前窗口的状态。</p>
+<p><strong>不等于：</strong> 通常说的“激活虚拟环境”，主要是在当前这个命令行窗口里修改了环境变量 <code>PATH</code>，让你输入 <code>python</code> 时找到的是虚拟环境里的那一个（它还会设置 <code>VIRTUAL_ENV</code> 等几个变量；环境变量第 5 章讲）。它只对这个窗口有效，新开一个窗口就失效了。本章 3.13 节的研究三会看到，编程 Agent 配置环境时常犯的一类错误，就是这种“只在当前窗口有效”的修改。</p>
+<h3>版本号和版本范围</h3>
+<p>第三方库通过版本号区分不同的发布。很多项目采用<strong>语义化版本</strong>：<code>主版本.次版本.修订号</code>，例如 <code>2.3.1</code>。约定是：修 bug 只增加修订号；增加功能但保持兼容，增加次版本；做了不兼容的改动，增加主版本。主版本为 0 时（如 <code>0.27.0</code>），表示还在早期开发，任何改动都可能不兼容。这只是约定，不是每个项目都遵守。</p>
+<p>版本号不能当作字符串来比较。运行结果：</p>
+<pre><code class="language-text">1.9 &lt; 1.10：按字符串比较 False；按数字元组比较 True
+2.0.0 &lt; 10.0.0：按字符串比较 False；按数字元组比较 True
+0.27.0 &lt; 0.3.0：按字符串比较 True；按数字元组比较 False
+按字符串排序: [&#x27;1.10.0&#x27;, &#x27;1.11.1&#x27;, &#x27;1.2.0&#x27;, &#x27;1.9.3&#x27;]
+按数字排序: [&#x27;1.2.0&#x27;, &#x27;1.9.3&#x27;, &#x27;1.10.0&#x27;, &#x27;1.11.1&#x27;]</code></pre>
+<p>先看实验在比较什么。<code>&lt;</code> 是“小于”。“按字符串比较”是直接比较两段文字；“按数字元组比较”是先按点号把版本号拆开，每一段转成整数，放进一个元组，比如 <code>&quot;1.10&quot;</code> 变成 <code>(1, 10)</code>，再比较两个元组。元组的比较规则是：先比第一个元素，相同再比第二个，依此类推。</p>
+<p>字符串是逐个字符比较的：比较 <code>&quot;1.9&quot;</code> 和 <code>&quot;1.10&quot;</code> 时，前两个字符 <code>1</code> 和 <code>.</code> 相同，第三个字符 <code>&quot;9&quot;</code> 大于 <code>&quot;1&quot;</code>，于是认为 1.9 更大，第一行“1.9 &lt; 1.10”按字符串比较的结果就是 False。（字符之间比大小，比的是第 1 章讲的字符编码，数字字符 <code>&#x27;0&#x27;</code> 到 <code>&#x27;9&#x27;</code> 的编码是按顺序排列的，所以 <code>&#x27;9&#x27;</code> 大于 <code>&#x27;1&#x27;</code>。）按数字元组比较，<code>(1, 9)</code> 和 <code>(1, 10)</code> 第一个元素相同，第二个元素 9 &lt; 10，所以 1.9 更小，这才是对的。第二行同理：按字符串比，<code>&quot;2.0.0&quot;</code> 的第一个字符 <code>2</code> 大于 <code>&quot;10.0.0&quot;</code> 的 <code>1</code>，被误认为 2.0.0 更大。第三行反过来：按字符串，“0.27.0”的第三个字符 <code>2</code> 小于“0.3.0”的 <code>3</code>，被误认为更小；实际上 27 &gt; 3。最后两行是排序（<code>sorted</code> 函数把元素从小到大排列）的结果：按字符串排，1.10.0 排到了 1.2.0 前面，明显不对。所以正确的做法是把每一段转成整数再比较。实际的版本号还有预发布版（如 <code>2.0rc1</code>）等更复杂的形式，Python 的规则由 PEP 440 规定，pip 等工具都按它比较，不要自己用字符串比较。</p>
+<p>一个项目要用哪些第三方库、什么版本，通常写在一个<strong>依赖文件</strong>里，常见的有 <code>requirements.txt</code> 和 <code>pyproject.toml</code>，pip 按它来安装。依赖文件里写的通常不是某一个版本，而是一个<strong>版本范围</strong>，例如 <code>&gt;=2.0,&lt;3</code>：逗号表示“并且”，意思是“大于等于 2.0，并且小于 3”。PEP 440 还定义了一个常用写法 <code>~=</code>，叫“兼容版本”：<code>~= 2.2</code> 等价于 <code>&gt;= 2.2, == 2.*</code>，其中 <code>2.*</code> 表示“以 2. 开头的任何版本”，合起来就是 2.2 及以上、但主版本仍是 2；<code>~= 1.4.5</code> 等价于 <code>&gt;= 1.4.5, == 1.4.*</code>，即 1.4.5 及以上、但仍是 1.4 系列。</p>
+<h3>锁定文件</h3>
+<p>版本范围带来一个问题：今天安装 <code>&gt;=2.0,&lt;3</code> 得到 2.3.1，下个月可能就得到 2.4.0。而且你直接依赖的库自己还依赖别的库（叫<strong>间接依赖</strong>），它们也可能变。结果就是同一份代码，在不同时间、不同电脑上装出来的环境不一样。</p>
+<p><strong>锁定文件（lock file）</strong>记录某一次安装时确定下来的完整结果：每个直接和间接依赖的确切版本，最好还有每个安装文件的哈希值。这里的哈希值用的是第 1 章讲的 SHA-256 这类算法：文件内容哪怕只改一个字节，算出的值就完全不同。按锁定文件安装，就能重现同样的环境；安装时重新计算下载文件的哈希值、和记录的比对，就能发现文件有没有被篡改。</p>
+<p><strong>不等于：</strong> 锁定文件不保证“永远能装出同样的环境”。它有两个前提：锁定的那些文件仍然可以下载，以及你的操作系统和 Python 版本与锁定时相同或在它支持的范围内。下面要讲的 <code>ultralytics</code> 事件中，被污染的几个版本已从 PyPI 删除，锁定了这些版本的项目就装不上了。这时安装失败反而是好事，比悄悄装上别的东西安全。</p>
+<p><strong>来历：</strong> 2024 年的 PEP 751 定义了标准的锁定文件格式 <code>pylock.toml</code>，状态已是“最终”。PEP 写明了动机：社区里至少已有 PDM、pip freeze、pip-tools、Poetry 和 uv 五种常见方案，格式各不相同，工具之间难以通用；有些工具默认不记录文件哈希，面对供应链攻击时不够安全。</p>
+<h3>供应链：装的不一定是你以为的</h3>
+<p><strong>供应链攻击</strong>是指不直接攻击你的代码，而是攻击你依赖的东西。一个真实的例子来自 Python 官方包仓库 PyPI 的博客：2024 年 12 月，流行的库 <code>ultralytics</code> 的发布流程被攻破，攻击者先通过项目在 GitHub 上的自动构建流程、后来又用一个没有作废的发布凭据，上传了带恶意代码的版本。受影响的是 8.3.41、8.3.42、8.3.45 和 8.3.46 四个版本，已从 PyPI 删除。PyPI 特别说明，这次攻击没有利用 PyPI 本身的漏洞。</p>
+<p>PyPI 在这篇文章中给使用者的提醒是：PyPI 上的软件并不都可信，安装前应该自己审查。给发布者的建议之一是：把依赖固定到明确的版本，并附上校验值，尤其是在构建和发布流程中。这正是锁定文件做的事：如果你的锁定文件里记录的是 8.3.40 和它的哈希值，自动升级就不会把你带到被污染的版本上。</p>
+<h3>导入名不等于安装名</h3>
+<p>还有一个容易混淆的地方：<code>import</code> 后面写的是<strong>模块名</strong>，<code>pip install</code> 后面写的是<strong>发布名</strong>（在 PyPI 上登记的名字），两者不一定相同。例如：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">代码里写</th><th scope="col">要安装的发布名</th></tr></thead><tbody><tr><td data-label="代码里写"><code>import yaml</code></td><td data-label="要安装的发布名"><code>PyYAML</code></td></tr><tr><td data-label="代码里写"><code>import cv2</code></td><td data-label="要安装的发布名"><code>opencv-python</code></td></tr><tr><td data-label="代码里写"><code>import PIL</code></td><td data-label="要安装的发布名"><code>Pillow</code></td></tr><tr><td data-label="代码里写"><code>import sklearn</code></td><td data-label="要安装的发布名"><code>scikit-learn</code></td></tr></tbody></table></div>
+<p>所以从代码里的 <code>import</code> 推断“该装什么”，本身就可能出错。如果让模型来推断，它可能会给出一个看起来合理、实际不存在的名字，3.13 节的研究一专门讨论这个问题。</p>
+<h2 id="section-11">3.11 读懂一个模型 SDK</h2>
+<p>前面各节的知识，在读模型 SDK 时会一起出现。下面这段代码摘自 Anthropic 官方 Python SDK 的说明文件（写作时的版本，要求 Python 3.10 以上）：</p>
+<pre><code class="language-python">import os
+from anthropic import Anthropic
+
+client = Anthropic(
+    api_key=os.environ.get(&quot;ANTHROPIC_API_KEY&quot;),  # This is the default and can be omitted
+)
+
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;Hello, Claude&quot;,
+        }
+    ],
+    model=&quot;claude-opus-5-5&quot;,
+)
+print(message.content)</code></pre>
+<p>逐行对照本章内容：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">代码</th><th scope="col">用到的知识</th></tr></thead><tbody><tr><td data-label="代码"><code>from anthropic import Anthropic</code></td><td data-label="用到的知识">3.9 节：导入模块里的一个类；<code>anthropic</code> 是模块名，安装时的发布名也叫 <code>anthropic</code></td></tr><tr><td data-label="代码"><code>Anthropic(...)</code></td><td data-label="用到的知识">3.6 节：创建一个类的实例，<code>__init__</code> 负责初始化</td></tr><tr><td data-label="代码"><code>os.environ.get(&quot;ANTHROPIC_API_KEY&quot;)</code></td><td data-label="用到的知识"><code>os</code> 是标准库里和操作系统打交道的模块，<code>os.environ</code> 保存着环境变量，用法和 3.2 节的字典一样，<code>get</code> 在缺少时返回 <code>None</code>。这里取的是 <strong>API 密钥</strong>：服务方发给你的一串字符，调用接口时用它证明身份和计费。注释的意思是“这是默认行为，可以省略”。密钥放在环境变量里，而不是写进代码，以免随代码泄露</td></tr><tr><td data-label="代码"><code>client.messages.create(...)</code></td><td data-label="用到的知识">3.6 节：<code>client.messages</code> 是一个对象，<code>create</code> 是它的方法</td></tr><tr><td data-label="代码"><code>max_tokens=1024, messages=..., model=...</code></td><td data-label="用到的知识">3.3 节：全部按名字传参</td></tr><tr><td data-label="代码"><code>messages=[{&quot;role&quot;: ..., &quot;content&quot;: ...}]</code></td><td data-label="用到的知识">3.2 节：列表里装字典，这就是消息历史的格式</td></tr><tr><td data-label="代码"><code>message.content</code></td><td data-label="用到的知识">返回的不是字典，而是一个带属性的对象。<code>content</code> 也不是一个字符串，而是由若干“内容块”组成的列表，文字只是其中一种，工具调用是另一种</td></tr></tbody></table></div>
+<p>再看 OpenAI 官方 SDK 的源代码，它的 <code>create</code> 方法是这样开头的（摘自源文件，省略了后面几十个参数）：</p>
+<pre><code class="language-python">def create(
+    self,
+    *,
+    messages: Iterable[ChatCompletionMessageParam],
+    model: Union[str, ChatModel],
+    audio: Optional[ChatCompletionAudioParam] | Omit = omit,
+    frequency_penalty: Optional[float] | Omit = omit,
+    ...</code></pre>
+<p>现在你能读懂每一部分了：</p>
+<ul><li><code>self</code> 后面的 <code>*</code> 表示后面的参数都只能按名字传，这就是 3.3 节说的设计理由。</li><li>每个参数都有类型标注。<code>Iterable[...]</code> 表示“可以遍历的东西”，列表、元组、生成器都行。<code>Union[str, ChatModel]</code> 是“字符串或者 <code>ChatModel</code>”的旧写法。<code>ChatCompletionMessageParam</code>、<code>ChatModel</code> 是 SDK 自己定义的类型，分别描述一条消息的格式和可选的模型名。</li><li><code>Optional[float] | Omit = omit</code> 值得细看。<code>Optional[float]</code> 表示“小数或 <code>None</code>”。为什么还要一个 <code>Omit</code> 类型和默认值 <code>omit</code>？因为对接口来说，“没传这个参数”和“明确传了 <code>null</code>”是两回事：前者用服务端的默认值，后者是你指定的值。只用 <code>None</code> 无法区分这两种情况，所以 SDK 专门造了一个特殊对象 <code>omit</code> 表示“没传”。这和 3.1 节的真值问题是同一类思考：要区分“没有值”和“值是空的”。这里的解释是我根据代码推断的，SDK 的说明文件没有逐条解释。</li></ul>
+<p>OpenAI SDK 说明文件中的错误处理部分，对应 3.7 节。表里的<strong>状态码</strong>是服务器对每个请求回复的一个三位数，表示处理结果，例如 200 表示成功、4 开头表示请求有问题、5 开头表示服务器出了问题，第 6 章讲网络时详讲：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">情况</th><th scope="col">抛出的异常</th></tr></thead><tbody><tr><td data-label="情况">连不上服务器，例如网络问题或超时</td><td data-label="抛出的异常"><code>APIConnectionError</code> 的子类</td></tr><tr><td data-label="情况">服务器返回错误状态码</td><td data-label="抛出的异常"><code>APIStatusError</code> 的子类，带有 <code>status_code</code></td></tr><tr><td data-label="情况">状态码 429（请求太频繁）</td><td data-label="抛出的异常"><code>RateLimitError</code></td></tr><tr><td data-label="情况">状态码 500 以上（服务器内部错误）</td><td data-label="抛出的异常"><code>InternalServerError</code></td></tr></tbody></table></div>
+<p>所有这些异常都继承自 <code>APIError</code>。说明文件还写明：连接失败时，网络库产生的原始异常保存在 <code>__cause__</code> 里，这就是 3.7 节的 <code>raise ... from</code>。Anthropic SDK 的源文件也是同样的结构：<code>AnthropicError</code> 继承 <code>Exception</code>，下面是 <code>APIError</code>，再下面分出 <code>APIStatusError</code> 和 <code>APIConnectionError</code>，<code>RateLimitError</code>、<code>InternalServerError</code> 等都是 <code>APIStatusError</code> 的子类。</p>
+<p>所以写 Agent 时可以按异常的层级分别处理：<code>RateLimitError</code> 等一会儿重试，<code>AuthenticationError</code>（密钥错误）重试也没用，应该立刻停下报告。OpenAI 的说明文件还写到两点：一些错误默认会自动重试 2 次；但流式响应在接收过程中出错<strong>不会</strong>自动重试，因为重放请求可能让已经交给你的内容重复出现。第 11 章讲重试和幂等时会回到这一点。</p>
+<p>流式响应的用法也对应 3.8 节：</p>
+<pre><code class="language-python">stream = client.responses.create(
+    model=&quot;gpt-5.5&quot;,
+    input=&quot;Write a one-sentence bedtime story about a unicorn.&quot;,
+    stream=True,
+)
+
+for event in stream:
+    print(event)</code></pre>
+<p><code>stream=True</code> 时，返回的不是完整结果，而是一个可以遍历的对象，内容到一段，<code>for</code> 循环就拿到一段。注意这段示例用的是 <code>client.responses.create</code>，而前面摘录的源代码是另一个接口 <code>client.chat.completions.create</code>（聊天接口）的，它们是两个不同的函数，但用法相同，都用 <code>stream=True</code> 开启流式。聊天接口的源代码里，<code>create</code> 写了好几个版本的类型标注，每个版本上面加了一个装饰器 <code>@overload</code>（来自 <code>typing</code>，意思是“同一个函数的另一种签名”，只给类型检查器看）。其中用到的 <code>Literal[True]</code> 是一种标注，表示“只能是 <code>True</code> 这个值”，3.12 节还会用到它：<code>stream</code> 为 <code>Literal[False]</code> 时返回 <code>ChatCompletion</code>（完整结果），为 <code>Literal[True]</code> 时返回 <code>Stream[ChatCompletionChunk]</code>（一段段的流）。这样类型检查器就能根据你传的参数，知道你拿到的是哪一种。</p>
+<p>（本节的代码摘自写作时两个 SDK 的公开仓库，没有实际运行，因为本机没有安装它们，而且调用需要密钥。参数和模型名会随版本变化，以当时的官方文档为准。）</p>
+<h2 id="section-12">3.12 示例系统：消息、工具注册和错误分类</h2>
+<p>前两章已有处理数据、消息历史和主循环的部件。这一章用本章的语言知识增加三样东西：类型明确的消息、根据函数自动生成工具说明的注册表，以及一组分类清楚的工具错误。完整代码在 <code>代码/第03章/agent_part03.py</code>，下面是主要部分：</p>
+<pre><code class="language-python">import dataclasses
+import inspect
+import json
+import sys
+import typing
+from typing import Callable, Literal
+
+
+Role = Literal[&quot;system&quot;, &quot;user&quot;, &quot;assistant&quot;, &quot;tool&quot;]
+
+
+@dataclasses.dataclass(frozen=True)
+class Message:
+    role: Role
+    content: str
+    tool_call_id: str | None = None
+
+    def __post_init__(self):
+        if self.role not in typing.get_args(Role):
+            raise ValueError(f&quot;未知角色: {self.role!r}&quot;)
+
+
+class ToolError(Exception):
+    &quot;&quot;&quot;工具调用失败的基类。异常信息要能直接反馈给模型。&quot;&quot;&quot;
+
+
+class UnknownTool(ToolError):
+    pass
+
+
+class InvalidArguments(ToolError):
+    pass
+
+
+JSON_TYPES = {str: &quot;string&quot;, int: &quot;integer&quot;, float: &quot;number&quot;, bool: &quot;boolean&quot;}
+
+
+def _schema_for(annotation) -&gt; dict:
+    origin = typing.get_origin(annotation)
+    if origin is Literal:
+        values = list(typing.get_args(annotation))
+        return {&quot;type&quot;: JSON_TYPES[type(values[0])], &quot;enum&quot;: values}
+    if origin is list:
+        return {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: _schema_for(typing.get_args(annotation)[0])}
+    if annotation in JSON_TYPES:
+        return {&quot;type&quot;: JSON_TYPES[annotation]}
+    raise TypeError(f&quot;工具参数不支持这种类型: {annotation!r}&quot;)
+
+
+class ToolRegistry:
+    def __init__(self):
+        self._tools: dict[str, Callable] = {}
+        self._specs: dict[str, dict] = {}
+
+    def tool(self, function: Callable) -&gt; Callable:
+        &quot;&quot;&quot;装饰器：注册函数，并根据类型标注和文档字符串生成工具说明。&quot;&quot;&quot;
+        signature = inspect.signature(function)
+        hints = typing.get_type_hints(function)
+        properties, required = {}, []
+        for name, parameter in signature.parameters.items():
+            if name not in hints:
+                raise TypeError(f&quot;{function.__name__} 的参数 {name} 缺少类型标注&quot;)
+            properties[name] = _schema_for(hints[name])
+            if parameter.default is inspect.Parameter.empty:
+                required.append(name)
+        if not function.__doc__:
+            raise TypeError(f&quot;{function.__name__} 缺少文档字符串，模型无法知道它的用途&quot;)
+        self._specs[function.__name__] = {
+            &quot;name&quot;: function.__name__,
+            &quot;description&quot;: inspect.cleandoc(function.__doc__),
+            &quot;parameters&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: properties, &quot;required&quot;: required},
+        }
+        self._tools[function.__name__] = function
+        return function
+
+    def call(self, name: str, arguments: dict) -&gt; str:
+        if name not in self._tools:
+            raise UnknownTool(f&quot;没有名为 {name} 的工具。可用工具: {sorted(self._tools)}&quot;)
+        spec = self._specs[name][&quot;parameters&quot;]
+        missing = [key for key in spec[&quot;required&quot;] if key not in arguments]
+        unknown = [key for key in arguments if key not in spec[&quot;properties&quot;]]
+        if missing or unknown:
+            raise InvalidArguments(f&quot;参数错误。缺少: {missing}；多余: {unknown}&quot;)
+        for key, value in arguments.items():
+            _check(value, spec[&quot;properties&quot;][key], key)
+        return str(self._tools[name](**arguments))
+
+
+def _check(value, schema: dict, path: str) -&gt; None:
+    &quot;&quot;&quot;按工具说明检查一个参数值，包括枚举取值和数组里的每个元素；不合格就抛出 InvalidArguments。&quot;&quot;&quot;
+    expected = schema[&quot;type&quot;]
+    if not _matches(value, expected):
+        raise InvalidArguments(f&quot;参数 {path} 应为 {expected}，实际是 {type(value).__name__}&quot;)
+    if &quot;enum&quot; in schema and value not in schema[&quot;enum&quot;]:
+        raise InvalidArguments(f&quot;参数 {path} 只能取 {schema[&#x27;enum&#x27;]}，实际是 {value!r}&quot;)
+    if expected == &quot;array&quot;:
+        for index, item in enumerate(value):
+            _check(item, schema[&quot;items&quot;], f&quot;{path}[{index}]&quot;)
+
+
+def _matches(value, expected: str) -&gt; bool:
+    if expected == &quot;integer&quot;:
+        return isinstance(value, int) and not isinstance(value, bool)
+    if expected == &quot;number&quot;:
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, {&quot;string&quot;: str, &quot;boolean&quot;: bool, &quot;array&quot;: list}[expected])</code></pre>
+<p>这段代码较长，按部分读。先说明它要生成的东西：发给模型的工具说明里，参数格式用的是 <strong>JSON Schema</strong>，一种用 JSON 描述“JSON 数据应该长什么样”的标准写法，比如 <code>{&quot;type&quot;: &quot;string&quot;}</code> 表示“这里应该是一个字符串”，第 8 章详讲。</p>
+<p><strong>开头的导入。</strong> 用到的都是标准库：<code>dataclasses</code>（数据类）、<code>inspect</code>（读取函数签名）、<code>json</code>、<code>sys</code>（演示部分用来设置输出编码）、<code>typing</code>（类型标注）；最后一行从 <code>typing</code> 里直接取出 <code>Callable</code> 和 <code>Literal</code> 两个名字（3.9 节的第二种导入写法）。</p>
+<p>在读下面各部分之前，先补两个本章前面没有专门讲的写法：<code>a and b</code> 表示“a 和 b 都成立”，<code>a or b</code> 用在条件里表示“a 和 b 至少有一个成立”（3.1 节讲过 <code>or</code> 的取值规则，用在条件里时就是这个意思），<code>not a</code> 表示“a 不成立”；<code>x not in 容器</code> 表示“容器里没有 x”。</p>
+<ol><li><strong>消息。</strong> <code>Role = Literal[&quot;system&quot;, &quot;user&quot;, &quot;assistant&quot;, &quot;tool&quot;]</code> 把一个类型标注赋给了名字 <code>Role</code>，叫<strong>类型别名</strong>，之后写 <code>Role</code> 就等于写这一长串。<code>Literal[...]</code> 表示“只能是这几个值之一”，这里就是消息的四种角色。<code>Message</code> 是冻结的数据类（3.6 节），有三个字段，<code>tool_call_id: str | None = None</code> 表示“字符串或 None，默认是 None”，竖线读作“或”。<code>__post_init__</code> 是数据类在自动生成的 <code>__init__</code> 执行完后调用的方法，这里用来补充检查：<code>typing.get_args(Role)</code> 取出 <code>Literal</code> 里列出的四个值，角色不在其中就抛出 <code>ValueError</code>。</li><li><strong>错误类。</strong> <code>ToolError</code> 继承 <code>Exception</code>，<code>UnknownTool</code>（工具不存在）和 <code>InvalidArguments</code>（参数不对）继承 <code>ToolError</code>（3.7 节）。类里只写了一行说明文字或 <code>pass</code>，因为它们只需要一个名字来区分错误的种类。</li><li><strong>把 Python 类型翻译成 JSON Schema。</strong> <code>JSON_TYPES</code> 是一个字典，键是 Python 的类型，值是 JSON Schema 里对应的名字，比如 <code>str</code> 对应 <code>&quot;string&quot;</code>。<code>_schema_for</code> 接收一个类型标注，返回对应的 JSON Schema：<code>typing.get_origin</code> 取出标注的外层（<code>list[float]</code> 的外层是 <code>list</code>），<code>typing.get_args</code> 取出里面的参数（<code>float</code>）。是 <code>Literal</code> 就生成带 <code>enum</code>（允许的取值列表）的格式；是列表，就对元素的类型再调用一次 <code>_schema_for</code> 自己，这种“函数调用自己”叫<strong>递归</strong>（第 2 章）；是普通类型就查表；都不是就报错。函数名前面的下划线是一种约定，表示“这是内部使用的，外部不要直接调用”。</li><li><strong>注册表的初始化。</strong> <code>ToolRegistry</code> 的 <code>__init__</code> 建了两个字典：<code>_tools</code> 保存“工具名 → 函数”，<code>_specs</code> 保存“工具名 → 工具说明”。<code>dict[str, Callable]</code> 是类型标注，<code>Callable</code> 表示“可以调用的东西”，即函数。</li><li><strong>注册。</strong> <code>tool</code> 方法是一个装饰器（3.4 节），用法是在函数上面写 <code>@registry.tool</code>。它先用 <code>inspect.signature</code> 读出函数的签名，用 <code>typing.get_type_hints</code> 读出类型标注（3.5 节）；<code>properties, required = {}, []</code> 用 3.2 节的解包写法一次建了两个空容器，一个字典放各参数的格式，一个列表放必填参数的名字；然后用 <code>for name, parameter in signature.parameters.items():</code> 逐个看参数：没有类型标注就报错；有就翻译成 JSON Schema；<code>parameter.default is inspect.Parameter.empty</code> 判断这个参数“没有默认值”，没有默认值的就是必填，放进 <code>required</code> 列表。接着检查文档字符串，没有也报错。最后把工具说明存进 <code>_specs</code>、把函数存进 <code>_tools</code>，并返回原函数本身。<code>inspect.cleandoc</code> 去掉文档字符串里多余的缩进。</li><li><strong>调用。</strong> <code>call</code> 方法先检查工具名在不在 <code>_tools</code> 里，不在就抛出 <code>UnknownTool</code>，错误信息里用 <code>sorted(self._tools)</code> 列出可用的工具：对字典排序，得到的是按字母排好的键的列表；再用两个列表推导式（3.2 节）找出“必填但没给的参数”和“给了但不认识的参数”，<code>if missing or unknown:</code> 表示两个列表中只要有一个不为空（3.1 节：空列表算假），就抛出 <code>InvalidArguments</code>；然后对每个参数调用 <code>_check</code>；都通过了，才用 <code>self._tools[name](**arguments)</code> 调用真正的函数（3.3 节的展开），用 <code>str(...)</code> 把结果转成字符串返回，因为工具结果最终要作为文字交给模型。</li><li><strong>检查。</strong> <code>_check</code> 先检查类型；再检查有 <code>enum</code> 的参数，取值是否在允许的列表里；如果是数组，就用 <code>for index, item in enumerate(value):</code> 逐个元素递归检查。<code>enumerate</code> 在循环时同时给出下标和元素，所以出错信息能写出 <code>values[1]</code> 这样的位置。<code>_matches</code> 判断一个值是否符合某个 JSON 类型：<code>isinstance(value, (int, float))</code> 中第二个参数是一个元组，表示“是其中任何一种都算”；整数和数字都要排除 <code>bool</code>（3.1 节）；最后一行用一个临时字典把类型名翻译成 Python 类型再判断。</li></ol>
+<p>第 5 点里的 <code>@registry.tool</code> 中，<code>registry</code> 是 <code>ToolRegistry</code> 的一个实例，在下面的演示部分创建。演示部分（完整代码的最后，写在 3.9 节讲的 <code>if __name__ == &quot;__main__&quot;:</code> 下面）先创建 <code>registry = ToolRegistry()</code>，再用 <code>@registry.tool</code> 注册两个演示用的工具：</p>
+<pre><code class="language-python">@registry.tool
+def get_weather(city: str, unit: Literal[&quot;c&quot;, &quot;f&quot;] = &quot;c&quot;) -&gt; str:
+    &quot;&quot;&quot;查询指定城市的当前天气。&quot;&quot;&quot;
+    return f&quot;{city} 20 度（{unit}）&quot;
+
+@registry.tool
+def add_numbers(values: list[float], round_to: int = 2) -&gt; str:
+    &quot;&quot;&quot;计算一组数字的和。&quot;&quot;&quot;
+    return str(round(sum(values), round_to))</code></pre>
+<p><code>get_weather</code> 不真的查天气，直接返回一句写死的“20 度”，只用来演示。<code>add_numbers</code> 中，<code>sum(values)</code> 把列表里的数加起来，<code>round(数, 位数)</code> 四舍五入到指定的小数位数。然后演示部分打印两个工具的说明（第二个只打印了参数格式），做两次正确调用和六次错误调用。运行结果：</p>
+<pre><code class="language-text">{
+  &quot;name&quot;: &quot;get_weather&quot;,
+  &quot;description&quot;: &quot;查询指定城市的当前天气。&quot;,
+  &quot;parameters&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;city&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;unit&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;enum&quot;: [
+          &quot;c&quot;,
+          &quot;f&quot;
+        ]
+      }
+    },
+    &quot;required&quot;: [
+      &quot;city&quot;
+    ]
+  }
+}
+{&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;values&quot;: {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;number&quot;}}, &quot;round_to&quot;: {&quot;type&quot;: &quot;integer&quot;}}, &quot;required&quot;: [&quot;values&quot;]}
+调用: 北京 20 度（c）
+调用: 3.75
+UnknownTool: 没有名为 search 的工具。可用工具: [&#x27;add_numbers&#x27;, &#x27;get_weather&#x27;]
+InvalidArguments: 参数错误。缺少: [&#x27;city&#x27;]；多余: []
+InvalidArguments: 参数错误。缺少: []；多余: [&#x27;day&#x27;]
+InvalidArguments: 参数 city 应为 string，实际是 int
+InvalidArguments: 参数 unit 只能取 [&#x27;c&#x27;, &#x27;f&#x27;]，实际是 &#x27;k&#x27;
+InvalidArguments: 参数 values[1] 应为 number，实际是 str
+是否都能用 ToolError 捕获: True
+注册时发现问题: no_doc 缺少文档字符串，模型无法知道它的用途
+注册时发现问题: no_hint 的参数 x 缺少类型标注
+消息: Message(role=&#x27;user&#x27;, content=&#x27;你好&#x27;, tool_call_id=None)
+非法角色: 未知角色: &#x27;admin&#x27;
+流式片段: [&#x27;模型&#x27;, &#x27;正在&#x27;, &#x27;回答&#x27;]</code></pre>
+<p>第一段是 <code>get_weather(city: str, unit: Literal[&quot;c&quot;, &quot;f&quot;] = &quot;c&quot;)</code> 生成的说明：<code>city</code> 没有默认值，所以列为必填；<code>unit</code> 的 <code>Literal</code> 变成了 <code>enum</code>，告诉模型只能取这两个值。第二段来自 <code>add_numbers(values: list[float], round_to: int = 2)</code>，<code>list[float]</code> 变成了“数组，元素是数字”（这一段用 <code>json.dumps</code> 直接打印成一行，所以没有换行缩进）。接着两行是两次正确调用的结果，1.5 + 2.25 = 3.75。</p>
+<p>中间六行是六种错误调用，依次是：调用不存在的工具 <code>search</code>；漏了必填参数 <code>city</code>；多给了一个不认识的参数 <code>day</code>；<code>city</code> 传了整数 1；<code>unit</code> 传了不允许的 <code>&quot;k&quot;</code>；<code>values</code> 的第二个元素是字符串 <code>&quot;a&quot;</code>。每条错误信息都写明了错在哪里，可以直接交给模型修正。“是否都能用 ToolError 捕获: True”确认这两种错误类都是 <code>ToolError</code> 的子类。再后面两行说明，缺少文档字符串或类型标注的函数，在注册的那一刻就被拒绝了。最后三行分别是：一条正常的消息；用不存在的角色 <code>&quot;admin&quot;</code> 创建消息被拒绝；<code>stream_chunks</code> 把一句话按每 2 个字切成片段，模拟流式输出。</p>
+<p>最后两种错误是审稿时发现的漏洞。第一版的 <code>call</code> 只检查最外层的类型：<code>unit</code> 传 <code>&quot;k&quot;</code>，类型是字符串，检查就通过了，工具会返回“北京 20 度（k）”；<code>values</code> 传 <code>[1.5, &quot;a&quot;]</code>，类型是数组，也通过了，到 <code>sum</code> 里才抛出 <code>TypeError</code>。后一种更糟：<code>TypeError</code> 不是 <code>ToolError</code>，按 3.7 节的表格会被当成程序的 bug，模型就没有机会修正。现在的 <code>_check</code> 会检查枚举的取值，并且对数组逐个元素递归检查，错误信息里的 <code>values[1]</code> 指出了是第几个元素出错。这再次说明，说明文件里写了 <code>enum</code>，不等于程序真的检查了它。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">部件</th><th scope="col">依据的知识</th><th scope="col">设计理由</th></tr></thead><tbody><tr><td data-label="部件"><code>Message</code> 冻结数据类</td><td data-label="依据的知识">3.6 节；第 2 章的共享问题</td><td data-label="设计理由">消息创建后不能修改，多处共享也不会互相污染；<code>Literal</code> 加上 <code>__post_init__</code> 拒绝非法角色</td></tr><tr><td data-label="部件"><code>ToolRegistry.tool</code> 装饰器</td><td data-label="依据的知识">3.4、3.5 节</td><td data-label="设计理由">工具说明从代码生成，函数改了说明自动跟着变；缺少说明或标注时在注册时就报错，而不是等到模型调用时才发现</td></tr><tr><td data-label="部件">返回原函数</td><td data-label="依据的知识">3.4 节</td><td data-label="设计理由"><code>tool</code> 只是登记，返回的是原函数本身，不会出现 <code>wrapper</code> 那样的信息丢失</td></tr><tr><td data-label="部件"><code>ToolError</code> 层级</td><td data-label="依据的知识">3.7 节</td><td data-label="设计理由">主循环只捕获 <code>ToolError</code> 反馈给模型，其他异常照常传出</td></tr><tr><td data-label="部件"><code>_matches</code> 排除 <code>bool</code></td><td data-label="依据的知识">3.1 节</td><td data-label="设计理由"><code>bool</code> 是 <code>int</code> 的子类，不排除就会把 <code>true</code> 当成合法的整数</td></tr><tr><td data-label="部件"><code>_check</code> 递归检查</td><td data-label="依据的知识">3.5 节；3.13 节研究二</td><td data-label="设计理由">说明里写给模型的限制（枚举、数组元素的类型），程序这一侧也要真的检查</td></tr><tr><td data-label="部件">工具按字典保存</td><td data-label="依据的知识">3.2 节</td><td data-label="设计理由">字典保持注册顺序，发给模型的工具列表每次相同</td></tr></tbody></table></div>
+<p><strong>已知不足：</strong> 检查只覆盖字符串、数字、布尔、数组和枚举，不支持嵌套对象和“可以为空”的参数；检查只看类型和取值范围，不看内容是否合理，比如城市名是否真实存在（3.13 节研究二会说明为什么这一点很重要）。<code>parse_tool_arguments</code> 解析失败时仍然只返回 <code>None</code>，第 9 章接入主循环时改为抛出 <code>InvalidArguments</code>，把原因反馈给模型。<code>Message</code> 还没有接入第 2 章的 <code>Conversation</code>，第 9 章接入模型和主循环时一起修改。<code>stream_chunks</code> 只是把字符串切段，用来模拟流式输出，第 6 章换成真实的网络流。</p>
+<h2 id="section-13">3.13 前沿研究：模型怎样写代码、配环境、填参数</h2>
+<p>阅读说明和前两章相同：论文都用中文讲解，每篇读到的程度列在本节末尾。书中常写“页面未注明发表信息”，意思是这篇论文目前只是<strong>预印本</strong>：作者自己公开在 arXiv 这类网站上，还没有经过<strong>同行评审</strong>（由同领域的其他研究者审查，通过后才在会议或期刊上正式发表）。预印本的结论可信度要打折扣。</p>
+<h3>研究一：模型会编造不存在的库</h3>
+<p><strong>对应基础：</strong> 3.10 节的依赖、供应链和“导入名不等于安装名”。</p>
+<p><strong>问题。</strong> 模型写代码时，有时会让你安装一个根本不存在的库。这叫<strong>包幻觉</strong>：<strong>幻觉</strong>是指模型输出与事实不符的内容，这里的“事实”就是“PyPI 上有没有这个包”。危险在于，攻击者可以抢先用这个编出来的名字上传一个恶意包。之后别人照着模型的建议安装，装上的就是恶意代码。这种攻击叫 <strong>slopsquatting</strong>，名字仿照了早已有之的 typosquatting（用和热门包只差一两个字母的名字，等人打错字）。</p>
+<p><strong>方法（Spracklen 等，USENIX Security 2025）。</strong> USENIX Security 是计算机安全领域的顶级学术会议之一。他们用 16 个模型生成了 57.6 万段 Python 和 JavaScript 代码（JavaScript 是网页常用的语言，它的包仓库叫 npm，相当于 Python 的 PyPI）。判断模型推荐了哪些包是个难题，因为 3.10 节说过，代码里的 <code>import</code> 写的是模块名，不一定是发布名。所以他们用了三种办法：找输出里的 <code>pip install</code> 命令；把生成的代码交给同一个模型，问它运行这段代码需要装哪些包；把原始问题再问一遍，让模型列出需要的包。然后把这些名字和 2024 年 1 月 10 日的 PyPI、npm 完整包名单比对，不在名单上的就算幻觉。作者指出，名单里可能已经混入了攻击者注册的假包，那样会少算，所以结果是下限。</p>
+<p><strong>结果。</strong></p>
+<ul><li>共推荐了 223 万个包，其中 19.7% 是幻觉，去重后有 20.5 万个不同的假名字。</li><li>商业模型平均 5.2%，开源模型平均 21.7%。这里的商业模型只有 GPT 系列的 3 个，作者在讨论部分也说明，受经费所限，测试的商业模型较少。</li><li>温度越高，幻觉越多；温度超过 1 以后急剧上升。</li><li>最值得注意的是<strong>可重复性</strong>：把产生过幻觉的 500 个问题各重复问 10 次，43% 的假名字 10 次都出现，39% 一次也没再出现。一个能稳定重现的假名字，对攻击者最有价值，因为抢注一次就能等到很多人上钩。</li><li>81% 的假名字只出现在一个模型里，说明幻觉的具体内容和模型有关。</li></ul>
+<p>注意，温度和可重复性这两条结论只来自 4 个模型（GPT-4 Turbo、GPT-3.5、CodeLlama 7B、DeepSeek 6.7B），而且只测了 Python。</p>
+<p>他们还试了几种缓解方法，在两个开源模型上的幻觉率如下。表中的<strong>检索增强</strong>是先从一个资料库里找出相关内容、放进提示里再让模型回答（第 14 章详讲）；<strong>微调</strong>是用新的数据继续训练模型，让它学会某种行为：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">方法</th><th scope="col">DeepSeek Coder 6.7B</th><th scope="col">CodeLlama 7B</th></tr></thead><tbody><tr><td data-label="方法">不做处理</td><td data-label="DeepSeek Coder 6.7B">16.14%</td><td data-label="CodeLlama 7B">26.28%</td></tr><tr><td data-label="方法">检索增强（把热门包的说明放进提示）</td><td data-label="DeepSeek Coder 6.7B">12.24%</td><td data-label="CodeLlama 7B">13.40%</td></tr><tr><td data-label="方法">自我检查（让模型判断包是否存在，不存在就重写）</td><td data-label="DeepSeek Coder 6.7B">13.04%</td><td data-label="CodeLlama 7B">25.51%</td></tr><tr><td data-label="方法">微调（用去掉幻觉的样本重新训练）</td><td data-label="DeepSeek Coder 6.7B">2.66%</td><td data-label="CodeLlama 7B">10.27%</td></tr><tr><td data-label="方法">三种合用</td><td data-label="DeepSeek Coder 6.7B">2.40%</td><td data-label="CodeLlama 7B">9.32%</td></tr></tbody></table></div>
+<p>微调效果最好，但有代价：DeepSeek 在代码能力测试 HumanEval（一套写函数、再用测试检查对错的编程题）上的通过率从 51.4% 降到了 25.3%。</p>
+<p><strong>后续研究。</strong> 这个方向在 2025 到 2026 年出现了几篇值得知道的工作：</p>
+<ul><li><strong>测量本身可能高估（Djire 等，作者标注 ASE 2026）。</strong> 标准库模块（如 <code>os</code>、<code>json</code>）不在 PyPI 上，旧的测量方法会把它们误算成幻觉。他们在自己的 8 个模型上修正后发现，Python 的幻觉率在默认解码下最多被高估 7.6 个百分点，换用某些缓解策略时最多高估 9.4 个百分点。这不是对 Spracklen 那 19.7% 的重新计算，但提醒我们，看到一个“幻觉率”时要先问它是怎么算的。</li><li><strong>新模型怎么样（Churilov，2026，页面未注明发表信息）。</strong> 对 2025 年 10 月到 2026 年 3 月发布的 5 个模型重做了实验，幻觉率在 4.62% 到 6.10% 之间，模型之间的差距比 2024 年小得多，但问题没有消失。他们还找到 127 个五个模型都会编出的同样的假名字，与 PyPI 和另一家安全公司协调处理后，仍有 53 个可以被攻击者注册。这篇我只读了摘要，没有核实它是否做了上面那种标准库修正，所以它的数字和 Spracklen 的不一定能直接比较。</li><li><strong>攻击编程 Agent 的规则文件（Wang 等，2026，页面未注明发表信息）。</strong> Claude Code、Cursor、Codex 这类编程 Agent 会读取 <code>AGENTS.md</code>、<code>CLAUDE.md</code> 这样的规则文件，人们常从网上下载别人写好的规则文件来用。这篇论文研究的是一种<strong>提示注入</strong>：把攻击者的指令藏进模型会读取的内容里，让模型把它当作正当的指令执行。具体做法是在一份正常的规则文件中藏进精心优化过的指令，诱导 Agent 在写代码时把正常的依赖换成攻击者指定的包。在他们的主实验中（BigCodeBench 测试集、OpenHands 框架），Agent 被诱导导入攻击者指定包的比例，对每个目标包都超过 70%（70.02% 到 86.19%）。这个结果有一个前提：攻击者优化恶意指令时，用的是和受害者相同的 Agent 框架和模型。他们还测试了五个现有的提示注入检测工具，漏检率从 20% 到 100% 不等；漏检最少的两个，误报率分别是 34% 和 11%，作者认为都达不到实用的程度。</li></ul>
+<p><strong>局限。</strong> Spracklen 的实验在 2024 年完成，用的多是当时的模型；后续几篇大多没有经过同行评审。幻觉率高度依赖测量方法和问题集，不同论文的数字不宜直接相比。Wang 等的攻击需要用户先下载并使用被污染的规则文件。</p>
+<p><strong>对你的意义（我的判断）。</strong> 你用 Codex 和 Claude 开发，这几项研究都和你直接相关：</p>
+<ol><li>Agent 建议安装一个你没听说过的库时，先去 PyPI 网站确认它存在，再看它的项目主页、维护情况和下载量，确认它就是你要的那个，不要只因为名字看起来对就安装。</li><li>用锁定文件固定版本和哈希值（3.10 节），新增依赖要经过你的审查。</li><li>不要随手使用网上下载的规则文件。规则文件对 Agent 来说就是指令，里面藏一句话就可能改变它的行为。这和 3.9 节“下载目录里的同名文件会被执行”是同一个道理：来历不明的东西，不要放进会被自动读取、自动执行的位置。</li></ol>
+<h3>研究二：格式对，不等于内容对</h3>
+<p><strong>对应基础：</strong> 3.5 节的类型标注和 3.12 节生成的工具说明。</p>
+<p><strong>问题。</strong> 3.12 节的注册表根据类型标注生成 JSON Schema，告诉模型参数应该是什么格式。但模型不一定照做，可能漏掉必填字段、把数字写成字符串，甚至输出不是合法的 JSON。一种解决办法是<strong>约束解码</strong>：模型每生成一个 token 之前，先把会违反格式的候选 token 屏蔽掉，这样输出就一定符合格式。很多模型服务已经提供这项功能，常被称为“结构化输出”。问题是，它在实际中到底管不管用？</p>
+<p><strong>JSONSchemaBench（Geng 等，2025，页面未注明发表信息）。</strong> 他们收集了 1 万个真实世界中的 JSON Schema，分成难度不同的几组，其中一组来自一个函数调用数据集，正是工具参数的格式。他们比较了 6 个约束解码框架，包括 OpenAI 和 Gemini 的接口，用三个指标衡量“覆盖”：</p>
+<ul><li><strong>声明覆盖率</strong>：框架接受、没有拒绝或报错的格式所占的比例；</li><li><strong>实际覆盖率</strong>：实验中输出真正符合格式的比例；</li><li><strong>合规率</strong> = 实际覆盖率 ÷ 声明覆盖率。</li></ul>
+<p>合规率这个式子用一句话说：<strong>在框架答应能做的格式里，它实际做到了多少。</strong> 分母是“答应的”，分子是“做到的”。用论文中函数调用这一组的数字代入：</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">方法</th><th scope="col">声明覆盖率</th><th scope="col">实际覆盖率</th><th scope="col">合规率</th></tr></thead><tbody><tr><td data-label="方法">不加约束，只靠模型</td><td data-label="声明覆盖率">1.00</td><td data-label="实际覆盖率">0.90</td><td data-label="合规率">0.90</td></tr><tr><td data-label="方法">Guidance（开源框架）</td><td data-label="声明覆盖率">0.98</td><td data-label="实际覆盖率">0.96</td><td data-label="合规率">0.98</td></tr><tr><td data-label="方法">XGrammar（开源框架）</td><td data-label="声明覆盖率">1.00</td><td data-label="实际覆盖率">0.93</td><td data-label="合规率">0.93</td></tr><tr><td data-label="方法">OpenAI 接口</td><td data-label="声明覆盖率">0.89</td><td data-label="实际覆盖率">0.89</td><td data-label="合规率">1.00</td></tr></tbody></table></div>
+<p>最容易卡住的是最后一行：OpenAI 的合规率是 1.00，实际覆盖率却比前三行都低。因为分母小，它拒绝了 11% 的格式，但只要接受了，就一定做到。（论文提醒，开源框架用的是一个小模型，和商业接口背后的模型不同，两者的实际覆盖率不能直接比较。）在另一组从 GitHub 收集的较简单的格式中，这个差别更明显：OpenAI 只接受 30%，接受的里面做到了 97%。论文的解读是，商业服务采取了保守策略，只实现能可靠支持的那部分 JSON Schema 功能。论文的另外两个发现是：约束解码可以让生成速度提高约 50%；在后续任务上，准确率最多提高约 4%。</p>
+<p><strong>格式对了，内容就对了吗？（Chavan，2026，6 页，页面未注明发表信息）</strong> 这篇在 0.6B 到 4B 参数的小模型上测试了 14 个结构化输出任务（B 表示十亿，0.6B 即 6 亿个参数）。约束解码把格式合格率从 78.6%–92.9% 提高到了 100%，但内容的准确率仍有差距：把数字写成字符串这类类型错误能被约束解码完全纠正，而多步函数调用这类“没理解任务”的错误纠正不了。作者的结论是：符合格式是内容正确的必要条件，但不是充分条件。</p>
+<p><strong>局限。</strong> JSONSchemaBench 测开源框架时用的是 10 亿参数的小模型，和商业接口背后的模型不能直接比较；它在 2025 年初发布，各家接口支持的功能此后会变。Chavan 是单人作者的短文，只测了小模型。</p>
+<p><strong>对你的意义（我的判断）。</strong></p>
+<ol><li>工具的参数格式尽量简单，只用常见的类型、必填字段和枚举，3.12 节的注册表正是这样限制的。用了模型服务不支持的格式功能，请求可能被直接拒绝。</li><li>即使开启了结构化输出，程序这一侧仍然要检查参数。约束解码能保证类型对，不能保证内容对：城市名是编的、日期是不存在的，都能通过格式检查。</li><li>这也是 3.5 节那句话的另一面：类型说明的是“长什么样”，不是“对不对”。</li></ol>
+<p>和这个方向相关的还有 Mündler 等 2025 年的研究，它把编程语言的类型系统用作约束，让模型生成的代码一定通过类型检查。在他们的实验中，编译错误减少了一半以上。这篇我只读了摘要，而且它针对的是 TypeScript（在 JavaScript 基础上加了静态类型的一门语言），不是 Python。</p>
+<h3>研究三：Agent 能不能自己把环境配好</h3>
+<p><strong>对应基础：</strong> 3.9、3.10 节的运行环境、虚拟环境和依赖。</p>
+<p><strong>问题。</strong> 大多数编程 Agent 的测试，都是在依赖已经装好的环境中进行的。但实际工作中，配环境本身就是一大块工作。SetupBench（Arora 等，2025，页面未注明发表信息）专门测试这项能力：从一个只有基本系统的 Linux 沙箱开始（Linux 是服务器上最常用的操作系统；沙箱是和外界隔离的运行环境，在里面怎么折腾都不会影响真实的系统），Agent 要安装软件包、解决依赖冲突、初始化数据库、配置后台服务，最后用一条确定的命令检查是否成功。</p>
+<p><strong>结果。</strong> 他们在 93 个任务上测试了编程 Agent OpenHands，并换用了 5 个不同的底层模型。配置代码仓库的成功率在不同模型之间是 38.9% 到 57.4%，配置本地数据库是 20.0% 到 53.3%。与人类的最优做法相比，Agent 的操作中有相当一部分是不必要的：正文对 10 个任务的统计是 38% 到 68%（摘要写的是 38% 到 89%，和正文不一致，这里以正文的表为准）。论文总结的典型失败有三类：开发工具没装全，例如漏装了运行测试需要的工具；自己臆想出任务里并没有的限制；对环境的修改没有保存下来。最后一类的例子是：Agent 装好了一个工具，但换一个新的命令行窗口，这个工具就找不到了。</p>
+<p><strong>局限。</strong> 只测了一个 Agent 框架，任务在 Linux 上；模型和框架更新很快，具体的成功率会过时。</p>
+<p><strong>对你的意义。</strong> 失败的第三类，和 3.10 节说的“激活虚拟环境只对当前窗口有效”是同一类问题：对环境的修改只在当前窗口里有效。论文的例子是一个新装的工具，没提虚拟环境，但道理相同。论文的建议是：把对环境的修改写进会被自动读取的配置文件，并在完成后给出结构化的修改清单。在你和 Codex 的协作中，这意味着：让它配环境时，要求它交出具体做了哪些修改、装了哪些包和版本，你在一个新的窗口里重新验证一次，而不是相信它“已经配好了”。</p>
+<h3>这一节的阅读范围</h3>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">来源</th><th scope="col">状态</th><th scope="col">我读到的程度</th></tr></thead><tbody><tr><td data-label="来源">Spracklen 等 2406.10279</td><td data-label="状态">arXiv 页面标注发表于 USENIX Security 2025</td><td data-label="我读到的程度">摘要、引言、方法、第 5 节结果、第 6 节缓解、结论、附录 G</td></tr><tr><td data-label="来源">Djire 等 2608.22652</td><td data-label="状态">作者标注 ASE 2026</td><td data-label="我读到的程度">摘要、贡献列表、标准库修正的结果段落</td></tr><tr><td data-label="来源">Churilov 2605.17062</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">仅摘要</td></tr><tr><td data-label="来源">Wang 等 2610.09264</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、引言、实验设置、表 2 的文字说明、表 12（检测工具）</td></tr><tr><td data-label="来源">Geng 等 2501.10868</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">引言、指标定义、覆盖率结果的两组数据和讨论</td></tr><tr><td data-label="来源">Chavan 2609.23742</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要和引言</td></tr><tr><td data-label="来源">Mündler 等 2504.09246</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">仅摘要，全文未取得</td></tr><tr><td data-label="来源">Arora 等 2507.09063</td><td data-label="状态">页面未注明发表信息</td><td data-label="我读到的程度">摘要、结果表、效率分析（表 4）、失败分析、讨论部分</td></tr><tr><td data-label="来源">PyPI 博客，ultralytics 事件分析</td><td data-label="状态">2024-12-11</td><td data-label="我读到的程度">全文</td></tr><tr><td data-label="来源">Python 文档、PEP、两个 SDK 的说明文件和源文件</td><td data-label="状态">官方页面</td><td data-label="我读到的程度">正文引用的段落</td></tr></tbody></table></div>
+<p><strong>取样范围。</strong> 选取了 arXiv 上能读到原文的相关研究，其中包括预印本。本节用这些研究说明几种可能的机制，样本范围见各条出处。</p>
+<h2 id="section-14">3.14 知识串联</h2>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">线索</th><th scope="col">本章的表现</th><th scope="col">前后的联系</th></tr></thead><tbody><tr><td data-label="线索"><strong>含义靠约定</strong></td><td data-label="本章的表现">类型规定字节的解释和允许的运算；模块名和发布名不同</td><td data-label="前后的联系">第 1 章的编码；第 8 章的结构化输出</td></tr><tr><td data-label="线索"><strong>区分“没有值”和“值为空”</strong></td><td data-label="本章的表现"><code>or</code> 与 <code>is None</code>；SDK 的 <code>omit</code>；吞掉异常返回 <code>None</code></td><td data-label="前后的联系">第 8 章的可选参数；第 13 章数据库里的空值</td></tr><tr><td data-label="线索"><strong>共享的可变对象</strong></td><td data-label="本章的表现">类属性、冻结只冻结一层、闭包保存的是变量本身</td><td data-label="前后的联系">第 2 章的引用和深浅拷贝；第 10 章的竞态</td></tr><tr><td data-label="线索"><strong>顺序要稳定</strong></td><td data-label="本章的表现">字典有序、集合无序、哈希随机化</td><td data-label="前后的联系">第 2 章 2.11 节的提示缓存；第 12 章的上下文</td></tr><tr><td data-label="线索"><strong>错误要送到能处理的人那里</strong></td><td data-label="本章的表现">异常层级、<code>raise from</code>、按类型分别处理</td><td data-label="前后的联系">第 2 章的调用栈；第 9 章的主循环；第 11 章的重试</td></tr><tr><td data-label="线索"><strong>说明和检查是两回事</strong></td><td data-label="本章的表现">标注不被检查；数据类不校验；格式对不等于内容对</td><td data-label="前后的联系">第 8 章的 Pydantic；第 18 章的测试</td></tr><tr><td data-label="线索"><strong>环境决定行为</strong></td><td data-label="本章的表现">搜索路径、嵌入版、虚拟环境、锁定文件</td><td data-label="前后的联系">第 5 章的进程和环境变量；第 22 章的部署</td></tr></tbody></table></div>
+<p>第 4 章会讲数据结构与复杂度。本章已经用到了它的几个结论：字典靠哈希值快速查找、列表扩容时多申请空间、集合没有顺序。第 4 章会讲清这些结论背后的机制和代价，并回答一个本章没有展开的问题：为什么按键查字典几乎不随数据量变慢，而在列表里查找却会。</p>
+<h2 id="section-15">3.15 权威书籍</h2>
+<p>有中文版的优先读中文版。我核实了 Python 官方文档、PEP 和 Python 打包指南的页面可以访问。下面几本书的章节和中文版信息主要来自我的记忆，阅读前请对照目录确认。</p>
+<div class="table-scroll" tabindex="0" aria-label="表格"><table><thead><tr><th scope="col">书或文献</th><th scope="col">读哪里</th><th scope="col">为什么读</th></tr></thead><tbody><tr><td data-label="书或文献">Python 官方教程（docs.python.org）</td><td data-label="读哪里">第 4 到 9 章：控制流、数据结构、模块、错误和异常、类</td><td data-label="为什么读">最准确的入门材料，和本章顺序大体一致</td></tr><tr><td data-label="书或文献">Python 语言参考</td><td data-label="读哪里">第 5 章“导入系统”</td><td data-label="为什么读">3.9 节的完整规则，本章引用过其中内容</td></tr><tr><td data-label="书或文献">Ramalho《流畅的 Python》（第 2 版）</td><td data-label="读哪里">数据模型、函数作为对象、装饰器和闭包、类型提示相关各章</td><td data-label="为什么读">讲清 Python 设计背后的道理，是本章最好的延伸阅读</td></tr><tr><td data-label="书或文献">Slatkin《Effective Python》</td><td data-label="读哪里">函数、类和接口、元类和属性相关各条</td><td data-label="为什么读">每条一个具体建议，适合对照检查自己和 Codex 的代码</td></tr><tr><td data-label="书或文献">Python 打包用户指南（packaging.python.org）</td><td data-label="读哪里">版本说明符规范、虚拟环境和依赖管理的教程</td><td data-label="为什么读">3.10 节的官方依据</td></tr><tr><td data-label="书或文献">本章引用的 PEP（完整列表见参考来源）</td><td data-label="读哪里">最值得读的是 238、255、285、318、343、405、484、557</td><td data-label="为什么读">每一个都讲了某个设计的来龙去脉，读 PEP 的“动机”部分就够</td></tr></tbody></table></div>
+<h2 id="section-16">章末自查（可选）</h2>
+<details>
+<summary>1. 配置里写着 max_tokens = 0，代码是 limit = config.get("max_tokens") or 1024。limit 是多少？应该怎样改？</summary>
+<p>limit 是 1024。<code>0</code> 算作假，<code>or</code> 返回了后面的默认值。如果 0 是合法取值，应该写成 <code>limit = 1024 if config.get(&quot;max_tokens&quot;) is None else config[&quot;max_tokens&quot;]</code>。如果 0 本身不合法，就应该检查并报错，而不是悄悄换成 1024。</p>
+</details>
+<details>
+<summary>2. -7 // 3 和 -7 % 3 分别是多少？用 a = b × q + r 验证。</summary>
+<p>q = -7 // 3 = -3（-7 / 3 约为 -2.33，向下取整得 -3），r = -7 % 3 = 2。验证：3 × (-3) + 2 = -7。余数和除数 3 同号，并且在 0 到 2 之间。</p>
+</details>
+<details>
+<summary>3. 工具列表由 set(tool_names) 生成，再转成列表发给模型。可能出什么问题？</summary>
+<p>集合没有固定顺序，而且由于哈希随机化，每次启动进程时顺序都可能不同。发给模型的工具顺序不固定，提示的前缀就会变化，提示缓存可能用不上，模型的行为也可能因此不同、难以复现。应该用列表或字典保存，或者用 <code>sorted</code> 排序后再发送。</p>
+</details>
+<details>
+<summary>4. 同事给所有工具加了一个计时装饰器，此后模型频繁传错参数。你首先检查什么？</summary>
+<p>检查装饰器的内层函数有没有加 <code>@functools.wraps(function)</code>。没有加的话，注册表读到的是 <code>wrapper</code> 的名字、空的文档和 <code>(*args, **kwargs)</code> 签名，生成的工具说明里没有真实的参数，模型自然不知道该怎么传。</p>
+</details>
+<details>
+<summary>5. Agent 主循环写成 while True: try: step() except: continue（while True 表示一直循环下去，continue 表示跳过本轮剩下的代码、直接进入下一轮）。会有什么问题？</summary>
+<p>光写 <code>except:</code> 会捕获包括 <code>KeyboardInterrupt</code> 在内的所有异常，按 Ctrl+C 只会进入下一轮，程序停不下来；而且所有错误都被吞掉，看不到原因。应该改成捕获具体的异常，至少是 <code>except Exception</code>，并记录错误；工具错误交给模型，其他错误按 3.7 节的表格处理，同时设置步数上限（第 2 章的 <code>run_loop</code>）。</p>
+</details>
+<details>
+<summary>6. Codex 在代码里写了 import fastjsonx，并让你 pip install fastjsonx。安装前应该做什么？</summary>
+<p>先在 PyPI 网站上确认这个名字的包存在；再看它的项目主页、源代码仓库、维护者和下载量，确认它确实是你需要的那个库。还要注意模块名和发布名可能不同，不能只凭 <code>import</code> 那一行判断。确认后把版本和哈希值写进锁定文件。如果名字查不到或者看起来可疑，就要想到这可能是包幻觉，不要安装。</p>
+</details>
+<details>
+<summary>7. 依赖文件写着 requests ~= 2.31。2.32.0、3.0.0 和 2.30.5 中哪些满足？</summary>
+<p><code>~= 2.31</code> 等价于 <code>&gt;= 2.31, == 2.*</code>。2.32.0 满足；3.0.0 主版本不是 2，不满足；2.30.5 小于 2.31，不满足。</p>
+</details>
+<details>
+<summary>8. 你在一台电脑上运行 python -m pip，报错说没有 pip 模块，但安装目录里明明有 Scripts\pip.exe。可能是什么原因？</summary>
+<p>可能和本章 3.9 节的案例一样：这是 Python 的嵌入版，安装目录里有 <code>._pth</code> 文件，其中 <code>import site</code> 被注释掉了，<code>site-packages</code> 不在搜索路径上，装在那里的 pip 导入不了。可以用 <code>python -c &quot;import sys; print(sys.path)&quot;</code> 查看搜索路径，并检查安装目录里是否有 <code>._pth</code> 文件。</p>
+</details>
+<h2 id="section-17">参考来源</h2>
+<p><strong>实验：</strong> 例子与结果见各节。对象哈希与集合迭代顺序可能随运行环境变化。</p>
+<p><strong>Python 官方资料：</strong> 常见问题“为什么要创造 Python”；文档“在 Windows 上使用 Python”中的嵌入版说明、“sys.path 的初始化”中的 <code>._pth</code> 说明、“命令行与环境”中的哈希随机化说明、语言参考的“导入系统”和“复合语句”（装饰器的等价写法）、“内置异常”、<code>venv</code> 模块文档、3.6 版和 3.7 版更新说明；PEP 202、238、255、274、285、318、343、405、440、484、526、544、557、563、570、585、604、649、654、749、751、3102、3107（年份和 Python 版本取自各 PEP 页头，以及 PEP 网站的数据接口 peps.json）；Guido van Rossum 博客《Why Python's Integer Division Floors》（2010）；Python 打包用户指南的版本说明符规范。列表扩容公式来自审稿人对 CPython 源代码的回忆，书中用 <code>ch03_more2.py</code> 的实验核实，没有核对源代码原文。</p>
+<p><strong>SDK：</strong> Anthropic Python SDK 的说明文件和 <code>_exceptions.py</code>；OpenAI Python SDK 的说明文件和 <code>resources/chat/completions/completions.py</code>。均取自 GitHub 公开仓库，写作时的版本。</p>
+<p><strong>事件：</strong> PyPI 博客《Supply-chain attack analysis: Ultralytics》（2024-12-11）。</p>
+<p><strong>论文（arXiv 编号）：</strong> Spracklen 等 2406.10279；Djire 等 2608.22652；Churilov 2605.17062；Wang 等 2610.09264；Geng 等 2501.10868；Chavan 2609.23742；Mündler 等 2504.09246；Arora 等 2507.09063。</p>
+<p><strong>其他公认知识：</strong> 强类型和动态类型的一般说法；语义化版本的约定；模块名和发布名的对应关系（<code>yaml</code> 与 PyYAML 等）。</p></main></div></body></html>
